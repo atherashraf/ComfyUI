@@ -1,5 +1,5 @@
 @echo off
-title ComfyUI - RTX 4070 Laptop (8GB VRAM) - Optimized
+title ComfyUI - RTX 4070 Laptop (8GB VRAM) - Flux2 Compatible
 
 echo ======================================
 echo   Activating Virtual Environment
@@ -11,7 +11,6 @@ call ".venv\Scripts\activate.bat"
 
 if %errorlevel% neq 0 (
     echo ❌ Failed to activate .venv!
-    echo Make sure the .venv folder exists.
     pause
     exit /b
 )
@@ -24,63 +23,30 @@ echo     Setting CUDA / VRAM Options
 echo ======================================
 echo.
 
-REM ---- Select GPU (if multiple GPUs exist)
+REM ---- Force single GPU
 set CUDA_VISIBLE_DEVICES=0
 
-REM ---- Reduce CUDA memory fragmentation (safe)
-set PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:64,garbage_collection_threshold:0.6
+REM ---- CRITICAL: Aggressive memory management for Flux2
+set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True,max_split_size_mb:32
 
-REM ---- Allow gradual memory growth (safe)
-set TORCH_FORCE_GPU_ALLOW_GROWTH=true
+REM ---- Disable memory growth (causes fragmentation with Flux2)
+set TORCH_FORCE_GPU_ALLOW_GROWTH=false
 
-REM ---- LOW VRAM hint (ComfyUI reads this)
-set COMFYUI_LOWVRAM=1
-
-REM ---- CPU offloading for VAE and attention
-set COMFYUI_CPU_OFFLOAD=1
+REM ---- Force FP16 for all operations
+set TORCH_DTYPE=float16
 
 echo ======================================
-echo       Cleaning TEMP (optional)
+echo       Starting ComfyUI
 echo ======================================
 echo.
 
-if exist temp (
-    rmdir /s /q temp
-)
-mkdir temp
+REM ---- MOST AGGRESSIVE SETUP FOR 8GB + FLUX2
+REM ---- --novram: Keep NOTHING in VRAM between steps (slower but works)
+REM ---- --cpu-vae: VAE on CPU (saves 1-2GB)
+REM ---- --reserve-vram 1.0: Keep 1GB free for system
+REM ---- --force-fp16: Use half precision everywhere
 
-echo ======================================
-echo     System Memory Optimization
-echo ======================================
-echo.
-
-REM ---- Set high priority for ComfyUI process
-wmic process where name="python.exe" call setpriority "high priority" 2>nul
-
-REM ---- Display current page file info (requires admin)
-echo Current Page File Settings:
-wmic pagefile list /format:list 2>nul
-echo.
-
-echo ======================================
-echo        Starting ComfyUI
-echo ======================================
-echo.
-
-REM ---- AGGRESSIVE MEMORY SAVING MODE (best for 8GB VRAM)
-REM ---- Options explained:
-REM ---- --lowvram: Keep models in VRAM only when needed
-REM ---- --cpu-vae: Run VAE on CPU (saves 1-2GB VRAM)
-REM ---- --use-split-cross-attention: Optimized attention (for SDXL)
-REM ---- --disable-smart-memory: More aggressive offloading
-REM ---- --reserve-vram 0.5: Reserve 0.5GB for system (adjust as needed)
-
-python main.py --lowvram --cpu-vae --use-split-cross-attention --disable-smart-memory
-
-@REM python main.py --novram --cpu-vae --use-split-cross-attention --highvram
-
-REM ---- Alternative if above fails (slower but more stable):
-REM ---- python main.py --novram --cpu-vae --use-split-cross-attention
+python main.py --novram --cpu-vae --reserve-vram 1.0 --force-fp16
 
 echo.
 echo ======================================
