@@ -1,0 +1,50 @@
+{
+  "last_node_id": 10,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [50, 50],
+      "size": [315, 98],
+      "inputs": [{"name": "ckpt_name", "type": "COMBO", "widget": {"name": "ckpt_name"}}],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1]}, {"name": "CLIP", "type": "CLIP", "links": [2]}, {"name": "VAE", "type": "VAE", "links": []}],
+      "widgets_values": ["sd_xl_base_1.0.safetensors"]
+    },
+    {
+      "id": 2,
+      "type": "RealtimeLoraTraining",
+      "pos": [450, 50],
+      "size": [400, 300],
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "clip", "type": "CLIP", "link": 2},
+        {"name": "images", "type": "IMAGE", "link": null}
+      ],
+      "outputs": [{"name": "lora_path", "type": "STRING", "links": []}],
+      "widgets_values": {
+        "lora_name": "judi_sdxl_comfy",
+        "trigger_word": "ohwx",
+        "steps": 2500,
+        "learning_rate": 0.0004,
+        "save_every": 500,
+        "dataset_path": "D:\\lora_training\\judi_dataset\\40_ohwx"
+      }
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [50, 200],
+      "size": [300, 100],
+      "widgets_values": ["Make sure to point 'dataset_path' to your folder: D:\\lora_training\\judi_dataset\\40_ohwx"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 1, 1, 2, 1, "CLIP"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

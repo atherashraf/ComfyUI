@@ -1,0 +1,21 @@
+{
+    "Comfy.InstalledVersion": "1.26.13",
+    "Comfy.TutorialCompleted": true,
+    "Comfy.Minimap.NodeColors": true,
+    "Comfy.Minimap.Visible": false,
+    "Comfy.ColorPalette": "dark",
+    "Comfy.Extension.Disabled": [
+        "pysssss.Locking",
+        "pysssss.SnapToGrid",
+        "pysssss.FaviconStatus",
+        "KJNodes.browserstatus"
+    ],
+    "Comfy.Workflow.WorkflowTabsPosition": "Topbar",
+    "Comfy.DevMode": true,
+    "Comfy.Queue.History.Expanded": false,
+    "Comfy.Templates.SortBy": "default",
+    "Comfy.Templates.SelectedModels": [],
+    "Comfy.Templates.SelectedUseCases": [],
+    "Comfy.Templates.SelectedRunsOn": [],
+    "Comfy.LinkRenderMode": 2
+}
