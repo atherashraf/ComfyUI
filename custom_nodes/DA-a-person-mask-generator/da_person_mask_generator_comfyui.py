@@ -41,11 +41,10 @@ def get_a_person_mask_generator_model_path() -> str:
 class DAPersonMaskGenerator:
 
     def __init__(self):
-        # download the model if we need it
         get_a_person_mask_generator_model_path()
 
     @classmethod
-    def INPUT_TYPES(self):
+    def INPUT_TYPES(cls):
         false_widget = (
             "BOOLEAN",
             {"default": False, "label_on": "enabled", "label_off": "disabled"},
@@ -74,86 +73,60 @@ class DAPersonMaskGenerator:
         }
 
     CATEGORY = "A Person Mask Generator - David Bielejeski"
-    RETURN_TYPES = ("MASK",)
-    RETURN_NAMES = ("masks",)
+    RETURN_TYPES = ("IMAGE", "MASK", "IMAGE")
+    RETURN_NAMES = ("images", "masks", "clipped_images")
 
     FUNCTION = "generate_mask"
 
-    def get_mediapipe_image(self, image: Image) -> mp.Image:
-        # Convert image to NumPy array
+    def get_mediapipe_image(self, image: Image.Image) -> mp.Image:
         numpy_image = np.asarray(image)
 
-        image_format = mp.ImageFormat.SRGB
-
-        # Convert BGR to RGB (if necessary)
         if numpy_image.shape[-1] == 4:
             image_format = mp.ImageFormat.SRGBA
-        elif numpy_image.shape[-1] == 3:
+        else:
             image_format = mp.ImageFormat.SRGB
-            numpy_image = cv2.cvtColor(numpy_image, cv2.COLOR_BGR2RGB)
 
         return mp.Image(image_format=image_format, data=numpy_image)
 
-    def get_bbox_for_mask(self, mask_image: Image):
-        # Convert the image to grayscale
+    def get_bbox_for_mask(self, mask_image: Image.Image):
         grayscale = mask_image.convert("L")
-
-        # Create a binary mask where non-black pixels are white (255)
         mask_for_bbox = grayscale.point(lambda p: 255 if p > 0 else 0)
-
-        # Get the bounding box of the non-black areas
         bbox = mask_for_bbox.getbbox()
 
-        if bbox != None:
-            left = bbox[0]
-            upper = bbox[1]
-            right = bbox[2]
-            lower = bbox[3]
-
+        if bbox is not None:
+            left, upper, right, lower = bbox
             bbox_width = right - left
             bbox_height = lower - upper
 
-            # expand the box by 20% in each direction if possible
             bbox_padding_x = round(bbox_width * 0.2)
             bbox_padding_y = round(bbox_height * 0.2)
 
-            # left, upper, right, lower
             bbox = (
-                # left
                 left - bbox_padding_x if left > bbox_padding_x else 0,
-                # upper
                 upper - bbox_padding_y if upper > bbox_padding_y else 0,
-                # right
                 right + bbox_padding_x if right < grayscale.width - bbox_padding_x else grayscale.width,
-                # lower
                 lower + bbox_padding_y if lower < grayscale.height - bbox_padding_y else grayscale.height,
             )
 
         return bbox
 
     def __get_mask(
-            self,
-            image: Image,
-            segmenter,
-            face_mask: bool,
-            background_mask: bool,
-            hair_mask: bool,
-            body_mask: bool,
-            clothes_mask: bool,
-            confidence: float,
-            refine_mask: bool,
-    ) -> Image:
+        self,
+        image: Image.Image,
+        segmenter,
+        face_mask: bool,
+        background_mask: bool,
+        hair_mask: bool,
+        body_mask: bool,
+        clothes_mask: bool,
+        confidence: float,
+        refine_mask: bool,
+    ) -> Image.Image:
         media_pipe_image = self.get_mediapipe_image(image=image)
 
         if any([face_mask, background_mask, hair_mask, body_mask, clothes_mask]):
             segmented_masks = segmenter.segment(media_pipe_image)
 
-        # 0 - background
-        # 1 - hair
-        # 2 - body - skin
-        # 3 - face - skin
-        # 4 - clothes
-        # 5 - others(accessories)
         masks = []
         if background_mask:
             masks.append(segmented_masks.confidence_masks[0])
@@ -184,13 +157,11 @@ class DAPersonMaskGenerator:
             for mask in masks:
                 mask_view = mask.numpy_view()
 
-                # MediaPipe may return (H, W) or (H, W, 1)
                 if mask_view.ndim == 3 and mask_view.shape[-1] == 1:
                     mask_view = np.squeeze(mask_view, axis=-1)
                 elif mask_view.ndim != 2:
                     raise ValueError(f"Unexpected mask shape: {mask_view.shape}")
 
-                # Build condition with shape (H, W, 4)
                 condition = np.repeat(
                     (mask_view > confidence)[..., None],
                     4,
@@ -231,18 +202,17 @@ class DAPersonMaskGenerator:
         return mask_image
 
     def get_mask_images(
-            self,
-            images, # tensors
-            face_mask: bool,
-            background_mask: bool,
-            hair_mask: bool,
-            body_mask: bool,
-            clothes_mask: bool,
-            confidence: float,
-            refine_mask: bool,
-    ) -> list[Image]:
+        self,
+        images,
+        face_mask: bool,
+        background_mask: bool,
+        hair_mask: bool,
+        body_mask: bool,
+        clothes_mask: bool,
+        confidence: float,
+        refine_mask: bool,
+    ) -> list[Image.Image]:
         a_person_mask_generator_model_path = get_a_person_mask_generator_model_path()
-        a_person_mask_generator_model_buffer = None
 
         with open(a_person_mask_generator_model_path, "rb") as f:
             a_person_mask_generator_model_buffer = f.read()
@@ -256,18 +226,14 @@ class DAPersonMaskGenerator:
             output_category_mask=True,
         )
 
-        mask_images: list[Image] = []
+        mask_images: list[Image.Image] = []
 
-        # Create the image segmenter
         with ImageSegmenter.create_from_options(options) as segmenter:
             for tensor_image in images:
-                # Convert the Tensor to a PIL image
                 i = 255.0 * tensor_image.cpu().numpy()
 
-                # The media pipe library does a much better job with images with an alpha channel for some reason.
-                if i.shape[-1] == 3:  # If the image is RGB
-                    # Add a fully transparent alpha channel (255)
-                    i = np.dstack((i, np.full((i.shape[0], i.shape[1]), 255)))  # Create an RGBA image
+                if i.shape[-1] == 3:
+                    i = np.dstack((i, np.full((i.shape[0], i.shape[1]), 255)))
 
                 image_pil = Image.fromarray(np.clip(i, 0, 255).astype(np.uint8))
                 mask_image = self.__get_mask(
@@ -286,32 +252,16 @@ class DAPersonMaskGenerator:
         return mask_images
 
     def generate_mask(
-            self,
-            images,
-            face_mask: bool,
-            background_mask: bool,
-            hair_mask: bool,
-            body_mask: bool,
-            clothes_mask: bool,
-            confidence: float,
-            refine_mask: bool,
+        self,
+        images,
+        face_mask: bool = True,
+        background_mask: bool = False,
+        hair_mask: bool = False,
+        body_mask: bool = False,
+        clothes_mask: bool = False,
+        confidence: float = 0.40,
+        refine_mask: bool = True,
     ):
-        """Create a segmentation mask from an image
-
-        Args:
-            image (torch.Tensor): The image to create the mask for.
-            face_mask (bool): create a mask for the background.
-            background_mask (bool): create a mask for the hair.
-            hair_mask (bool): create a mask for the body .
-            body_mask (bool): create a mask for the face.
-            clothes_mask (bool): create a mask for the clothes.
-            confidence (float): how confident the model is that the detected item is there.
-            break_image_into_tiles ("none" or "auto"): break large images into tiles to improve detection.
-
-        Returns:
-            torch.Tensor: The segmentation masks.
-        """
-
         mask_images = self.get_mask_images(
             images=images,
             face_mask=face_mask,
@@ -324,13 +274,22 @@ class DAPersonMaskGenerator:
         )
 
         tensor_masks = []
-        for mask_image in mask_images:
-            # convert PIL image to tensor image
-            tensor_mask = mask_image.convert("RGB")
+        clipped_images = []
+
+        for idx, mask_image in enumerate(mask_images):
+            # Convert mask to 2D float tensor [H, W] normalized to [0.0, 1.0]
+            tensor_mask = mask_image.convert("L")
             tensor_mask = np.array(tensor_mask).astype(np.float32) / 255.0
-            tensor_mask = torch.from_numpy(tensor_mask)[None,]
-            tensor_mask = tensor_mask.squeeze(3)[..., 0]
+            mask_tensor_2d = torch.from_numpy(tensor_mask)
+            tensor_masks.append(mask_tensor_2d.unsqueeze(0))
 
-            tensor_masks.append(tensor_mask)
+            # Cutout: Attach single-channel mask as alpha to input image -> [H, W, 4]
+            orig_img = images[idx]
+            alpha = mask_tensor_2d.unsqueeze(-1).to(orig_img.device)
+            clipped = torch.cat([orig_img[..., :3], alpha], dim=-1)
+            clipped_images.append(clipped.unsqueeze(0))
 
-        return (torch.cat(tensor_masks, dim=0),)
+        final_masks = torch.cat(tensor_masks, dim=0)
+        final_clipped = torch.cat(clipped_images, dim=0)
+
+        return (images, final_masks, final_clipped)
