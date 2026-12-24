@@ -1,0 +1,77 @@
+{
+  "image_2_roles": {
+    "general_reference": "",
+    "face_swap": "Replace the face of the person in image 1 with the exact facial identity, features, eyes, nose, lips, and expression from image 2, while preserving image 1's pose, lighting, background, clothing, and overall composition. ",
+    "hair_swap": "Replace only the hairstyle, hair shape, length, texture, and hair color of the person in image 1 using image 2 as the exact hair reference, keeping the face, body, clothing, lighting, and background from image 1 unchanged. ",
+    "makeup_transfer": "Transfer the makeup style from image 2 onto the face in image 1, matching the eye makeup, lashes, brows, blush, contour, and lip color naturally, while preserving the facial identity, pose, lighting, and background of image 1. ",
+    "face_hair_makeup": "Transfer the face identity, hairstyle, and makeup from image 2 onto the person in image 1 seamlessly, blending skin tone and lighting naturally while keeping image 1's body pose, outfit, and background. ",
+    "outfit_style": "Keep the person and pose from image 1, and use image 2 only as the reference for clothing, styling, colors, and aesthetic. ",
+    "harmonization": "Harmonize image 1 to match the lighting direction, ambient color temperature, contrast, shadow depth, and overall color grading of image 2 so the subject blends naturally and photorealistically into image 2's environment. Keep the subject's identity, pose, and sharp details intact. "
+  },
+  "retouch": {
+    "none": "",
+    "skin_smooth": "Perform subtle, natural skin smoothing and even out skin tone while preserving realistic skin pores and natural texture. Avoid a plastic or waxy look. ",
+    "blemish_cleanup": "Remove temporary blemishes, acne, dark spots, and stray redness while keeping natural freckles, pores, facial structure, and realistic skin texture intact. ",
+    "editorial_retouch": "Apply high-end editorial beauty retouching with frequency-separation style skin evening, reduced under-eye shadows, crisp eyes, refined highlights, and authentic natural skin texture. ",
+    "natural_glow": "Enhance skin with a healthy, radiant, naturally hydrated glow, soft tonal balance, and gentle micro-contrast without over-smoothing. ",
+    "eye_correction": "Correct and enhance the eyes naturally: ensure clear, sharp, symmetrical irises and pupils, natural catchlights, balanced sclera brightness without looking artificial, and realistic eyelid and eyelash detail. Preserve the person's original gaze and identity. ",
+    "red_eye_correction": "Remove red-eye flash reflection completely, restoring natural dark pupils and true iris color with soft, realistic catchlights while keeping the rest of the face and lighting completely unchanged. ",
+    "old_image_correction": "Restore this old damaged photograph: remove scratches, dust, creases, fading, stains, and heavy grain or blur. Reconstruct natural sharp facial details, balanced contrast, clean tonal range, and authentic colors while preserving the original people's exact identities and period authenticity. "
+  },
+  "styles": {
+    "none": "",
+    "cinematic_portrait": "cinematic portrait, soft directional lighting, shallow depth of field, sharp focus, 85mm lens, realistic skin texture ",
+    "studio_beauty": "high-end studio beauty photography, softbox lighting, crisp catchlights, clean background, commercial retouch ",
+    "improve_existing_color": "enhance and balance the existing colors naturally, improve white balance, dynamic range, and tonal richness, gently deepen blacks and lift muddy shadows without oversaturating or altering the original color palette ",
+    "improve_quality": "ultra-sharp high-resolution photography, fine natural texture recovery, clean micro-contrast, reduced compression artifacts and noise, crisp details, balanced exposure, natural photorealistic finish "
+  },
+  "camera_angles": {
+    "none": "",
+    "eye_level": "eye-level shot, straight-on neutral camera angle, natural perspective ",
+    "low_angle": "low-angle shot looking slightly upward at the subject, dramatic confident perspective ",
+    "high_angle": "high-angle shot looking down at the subject from above ",
+    "birds_eye_top_down": "bird's-eye view, flat-lay overhead shot looking straight down from directly above ",
+    "dutch_angle": "subtle Dutch angle, tilted horizon line for dynamic cinematic tension ",
+    "over_the_shoulder": "over-the-shoulder shot, framing the subject from behind another person's shoulder ",
+    "three_quarter_view": "three-quarter angle view, camera positioned slightly to the side showing depth and contour ",
+    "side_profile": "clean side profile shot, camera positioned 90 degrees to the side of the subject ",
+    "back_view": "back view shot, camera positioned directly behind the subject looking at their back and shoulders, natural perspective ",
+    "close_up_portrait": "tight close-up portrait shot, framing head and shoulders, 85mm lens shallow depth of field ",
+    "wide_angle_full_body": "wide-angle full-body shot, 24mm lens showing the entire subject and surrounding environment "
+  },
+  "subject_rotation": {
+    "none": "",
+    "front_facing": "subject facing directly forward toward the camera ",
+    "turn_3q_left": "subject rotated three-quarters to the left, body and head angled left ",
+    "turn_3q_right": "subject rotated three-quarters to the right, body and head angled right ",
+    "profile_left": "subject turned 90 degrees to the left in full side profile ",
+    "profile_right": "subject turned 90 degrees to the right in full side profile ",
+    "back_view": "subject turned away facing directly backward, showing their back and shoulders ",
+    "back_over_shoulder": "subject turned away looking back over their shoulder toward the camera "
+  },
+  "hair_styles": {
+    "none": "",
+    "long_straight": "change hairstyle to long sleek straight hair falling smoothly past the shoulders, keeping the face, lighting, and background unchanged ",
+    "wavy_loose": "change hairstyle to natural loose flowing waves with soft volume and realistic strands, keeping the face, lighting, and background unchanged ",
+    "high_bun": "change hairstyle to a neat high bun pulled up cleanly with natural baby hairs and realistic texture, keeping the face, lighting, and background unchanged ",
+    "messy_bun": "change hairstyle to a relaxed messy low bun with a few loose face-framing strands, keeping the face, lighting, and background unchanged ",
+    "braided_single": "change hairstyle to a single long neat classic braid draped over the shoulder with realistic woven texture, keeping the face, lighting, and background unchanged ",
+    "twin_braids": "change hairstyle to twin symmetrical braids falling on both sides with natural hair texture, keeping the face, lighting, and background unchanged ",
+    "french_braid": "change hairstyle to a tight, detailed French braid woven cleanly from the crown down the back, keeping the face, lighting, and background unchanged ",
+    "ponytail_high": "change hairstyle to a sleek high ponytail with natural hair volume and clean hairline, keeping the face, lighting, and background unchanged ",
+    "bob_cut": "change hairstyle to a clean chin-length bob cut with natural movement and soft edges, keeping the face, lighting, and background unchanged ",
+    "pixie_cut": "change hairstyle to a short textured pixie cut with natural layering, keeping the face, lighting, and background unchanged ",
+    "curly_volume": "change hairstyle to voluminous natural curls with defined realistic ringlets, keeping the face, lighting, and background unchanged ",
+    "updo_elegant": "change hairstyle to an elegant formal updo with softly pinned twists and volume, keeping the face, lighting, and background unchanged "
+  },
+  "body_piercing": {
+    "none": "",
+    "nose_stud": "add a small subtle realistic metallic nose stud piercing on the side of the nostril, naturally matching skin lighting and shadows ",
+    "nose_hoop": "add a thin realistic small silver nose hoop ring piercing on the nostril, naturally integrated with skin contact shadow ",
+    "septum_ring": "add a small subtle realistic septum ring piercing centered beneath the nose, matching lighting and metallic reflection ",
+    "lip_stud": "add a small realistic lip stud piercing on the lower lip border, blending naturally with skin and lighting ",
+    "eyebrow_piercing": "add a small realistic curved barbell eyebrow piercing on the outer brow arch, naturally shaded ",
+    "ear_multiple_studs": "add multiple small realistic metallic ear stud piercings along the earlobe and helix, matching scene lighting ",
+    "belly_button_ring": "add a realistic silver belly button navel piercing ring with a small subtle gem, matching skin tone, contour, and natural shadow "
+  }
+}

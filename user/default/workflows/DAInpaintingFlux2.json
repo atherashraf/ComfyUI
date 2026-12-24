@@ -1,0 +1,762 @@
+{
+  "id": "c4ab78c7-e1c7-42f4-99fa-d5ba38bacde4",
+  "revision": 1,
+  "last_node_id": 21,
+  "last_link_id": 28,
+  "nodes": [
+    {
+      "id": 8,
+      "type": "LoadImageMask",
+      "pos": [313.40429992970496, 914.5261684162485],
+      "size": [282.798828125, 318.0000000000001],
+      "flags": { "collapsed": false },
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        { "localized_name": "image", "name": "image", "type": "COMBO", "widget": { "name": "image" }, "link": null },
+        { "localized_name": "channel", "name": "channel", "type": "COMBO", "widget": { "name": "channel" }, "link": null },
+        { "localized_name": "choose file to upload", "name": "upload", "type": "IMAGEUPLOAD", "widget": { "name": "upload" }, "link": null }
+      ],
+      "outputs": [
+        { "localized_name": "MASK", "name": "MASK", "type": "MASK", "links": [4] }
+      ],
+      "properties": { "cnr_id": "comfy-core", "ver": "0.12.0", "Node name for S&R": "LoadImageMask" },
+      "widgets_values": ["pasted/image (986).png", "red", "image"]
+    },
+    {
+      "id": 5,
+      "type": "DAPersonMaskGenerator",
+      "pos": [420.09307475405024, 1571.807167190645],
+      "size": [279.2134765625, 242],
+      "flags": { "collapsed": false },
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        { "localized_name": "images", "name": "images", "type": "IMAGE", "link": 1 },
+        { "localized_name": "face_mask", "name": "face_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "face_mask" }, "link": null },
+        { "localized_name": "background_mask", "name": "background_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "background_mask" }, "link": null },
+        { "localized_name": "hair_mask", "name": "hair_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "hair_mask" }, "link": null },
+        { "localized_name": "body_mask", "name": "body_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "body_mask" }, "link": null },
+        { "localized_name": "clothes_mask", "name": "clothes_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "clothes_mask" }, "link": null },
+        { "localized_name": "confidence", "name": "confidence", "shape": 7, "type": "FLOAT", "widget": { "name": "confidence" }, "link": null },
+        { "localized_name": "refine_mask", "name": "refine_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "refine_mask" }, "link": null }
+      ],
+      "outputs": [
+        { "localized_name": "images", "name": "images", "type": "IMAGE", "links": [] },
+        { "localized_name": "masks", "name": "masks", "type": "MASK", "links": [5] },
+        { "localized_name": "clipped_images", "name": "clipped_images", "type": "IMAGE", "links": null }
+      ],
+      "properties": { "Node name for S&R": "DAPersonMaskGenerator" },
+      "widgets_values": [false, false, false, false, true, 0.4, true]
+    },
+    {
+      "id": 6,
+      "type": "DAPersonFaceLandmarkMaskGenerator",
+      "pos": [838.0383324169561, 1624.0871787857882],
+      "size": [384.9517578125, 298],
+      "flags": { "collapsed": false },
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        { "localized_name": "images", "name": "images", "type": "IMAGE", "link": 2 },
+        { "localized_name": "face", "name": "face", "shape": 7, "type": "BOOLEAN", "widget": { "name": "face" }, "link": null },
+        { "localized_name": "left_eyebrow", "name": "left_eyebrow", "shape": 7, "type": "BOOLEAN", "widget": { "name": "left_eyebrow" }, "link": null },
+        { "localized_name": "right_eyebrow", "name": "right_eyebrow", "shape": 7, "type": "BOOLEAN", "widget": { "name": "right_eyebrow" }, "link": null },
+        { "localized_name": "left_eye", "name": "left_eye", "shape": 7, "type": "BOOLEAN", "widget": { "name": "left_eye" }, "link": null },
+        { "localized_name": "right_eye", "name": "right_eye", "shape": 7, "type": "BOOLEAN", "widget": { "name": "right_eye" }, "link": null },
+        { "localized_name": "left_pupil", "name": "left_pupil", "shape": 7, "type": "BOOLEAN", "widget": { "name": "left_pupil" }, "link": null },
+        { "localized_name": "right_pupil", "name": "right_pupil", "shape": 7, "type": "BOOLEAN", "widget": { "name": "right_pupil" }, "link": null },
+        { "localized_name": "lips", "name": "lips", "shape": 7, "type": "BOOLEAN", "widget": { "name": "lips" }, "link": null },
+        { "localized_name": "number_of_faces", "name": "number_of_faces", "shape": 7, "type": "INT", "widget": { "name": "number_of_faces" }, "link": null },
+        { "localized_name": "confidence", "name": "confidence", "shape": 7, "type": "FLOAT", "widget": { "name": "confidence" }, "link": null },
+        { "localized_name": "refine_mask", "name": "refine_mask", "shape": 7, "type": "BOOLEAN", "widget": { "name": "refine_mask" }, "link": null }
+      ],
+      "outputs": [
+        { "localized_name": "masks", "name": "masks", "type": "MASK", "links": [6] }
+      ],
+      "properties": { "Node name for S&R": "DAPersonFaceLandmarkMaskGenerator" },
+      "widgets_values": [false, false, false, true, true, false, false, true, 1, 0.4, true]
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [42.88120312170554, 1270.7625857829596],
+      "size": [282.798828125, 314],
+      "flags": { "collapsed": false },
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "localized_name": "image", "name": "image", "type": "COMBO", "widget": { "name": "image" }, "link": null },
+        { "localized_name": "choose file to upload", "name": "upload", "type": "IMAGEUPLOAD", "widget": { "name": "upload" }, "link": null }
+      ],
+      "outputs": [
+        { "localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": [1, 2, 24] },
+        { "localized_name": "MASK", "name": "MASK", "type": "MASK", "links": null }
+      ],
+      "properties": { "cnr_id": "comfy-core", "ver": "0.12.0", "Node name for S&R": "LoadImage" },
+      "widgets_values": ["pasted/image (1305).png", "image"]
+    },
+    {
+      "id": 20,
+      "type": "2e297b93-e2fb-4fc0-9046-672685f940a2",
+      "pos": [1799.4507061008724, 1115.97040423609],
+      "size": [400, 405],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        { "name": "unet_name", "type": "COMBO", "widget": { "name": "unet_name" }, "link": null },
+        { "name": "clip_name", "type": "COMBO", "widget": { "name": "clip_name" }, "link": null },
+        { "name": "vae_name", "type": "COMBO", "widget": { "name": "vae_name" }, "link": null },
+        { "label": "prompt", "name": "text", "type": "STRING", "widget": { "name": "text" }, "link": null },
+        { "label": "reference_image", "name": "image", "type": "IMAGE", "link": 26 },
+        { "label": "inpaint_mask", "name": "mask", "type": "MASK", "link": 28 }
+      ],
+      "outputs": [
+        { "localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": [27] }
+      ],
+      "properties": {
+        "proxyWidgets": [
+          ["-1", "text"],
+          ["-1", "unet_name"],
+          ["-1", "clip_name"],
+          ["-1", "vae_name"],
+          ["73", "noise_seed"],
+          ["73", "control_after_generate"]
+        ],
+        "cnr_id": "comfy-core",
+        "ver": "0.8.2",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65
+      },
+      "widgets_values": [
+        "woman wearing a dark fantasy cosplay dress with large black feathered wings and glowing fire embers around her, keeping her face, pose, and background unchanged",
+        "flux-2-klein-4b-fp8.safetensors",
+        "qwen_3_4b.safetensors",
+        "flux2-vae.safetensors"
+      ]
+    },
+    {
+      "id": 21,
+      "type": "SaveImage",
+      "pos": [2387.8493132663257, 1104.1190065810229],
+      "size": [270, 58],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        { "localized_name": "images", "name": "images", "type": "IMAGE", "link": 27 },
+        { "localized_name": "filename_prefix", "name": "filename_prefix", "type": "STRING", "widget": { "name": "filename_prefix" }, "link": null }
+      ],
+      "outputs": [],
+      "properties": { "cnr_id": "comfy-core", "ver": "0.12.0" },
+      "widgets_values": ["ComfyUI_Flux2_Inpaint"]
+    },
+    {
+      "id": 9,
+      "type": "DAMaskMergeSelectNode",
+      "pos": [1137.5074971131696, 992.7069813473829],
+      "size": [311.8435297218017, 300.5897134075633],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        { "localized_name": "image", "name": "image", "type": "IMAGE", "link": 24 },
+        { "localized_name": "manual_mask", "name": "manual_mask", "shape": 7, "type": "MASK", "link": 4 },
+        { "localized_name": "person_mask", "name": "person_mask", "shape": 7, "type": "MASK", "link": 5 },
+        { "localized_name": "face_mask", "name": "face_mask", "shape": 7, "type": "MASK", "link": 6 },
+        { "localized_name": "mask_mode", "name": "mask_mode", "type": "COMBO", "widget": { "name": "mask_mode" }, "link": null },
+        { "localized_name": "invert_mask", "name": "invert_mask", "type": "BOOLEAN", "widget": { "name": "invert_mask" }, "link": null },
+        { "localized_name": "blur", "name": "blur", "type": "INT", "widget": { "name": "blur" }, "link": null },
+        { "localized_name": "grow", "name": "grow", "type": "INT", "widget": { "name": "grow" }, "link": null },
+        { "localized_name": "outpaint_left", "name": "outpaint_left", "type": "INT", "widget": { "name": "outpaint_left" }, "link": null },
+        { "localized_name": "outpaint_top", "name": "outpaint_top", "type": "INT", "widget": { "name": "outpaint_top" }, "link": null },
+        { "localized_name": "outpaint_right", "name": "outpaint_right", "type": "INT", "widget": { "name": "outpaint_right" }, "link": null },
+        { "localized_name": "outpaint_bottom", "name": "outpaint_bottom", "type": "INT", "widget": { "name": "outpaint_bottom" }, "link": null }
+      ],
+      "outputs": [
+        { "localized_name": "image", "name": "image", "type": "IMAGE", "links": [26] },
+        { "localized_name": "mask", "name": "mask", "type": "MASK", "links": [28] }
+      ],
+      "properties": { "Node name for S&R": "DAMaskMergeSelectNode" },
+      "widgets_values": ["person_mask", false, 8, 12, 100, 100, 100, 0]
+    }
+  ],
+  "links": [
+    [1, 4, 0, 5, 0, "IMAGE"],
+    [2, 4, 0, 6, 0, "IMAGE"],
+    [4, 8, 0, 9, 1, "MASK"],
+    [5, 5, 1, 9, 2, "MASK"],
+    [6, 6, 0, 9, 3, "MASK"],
+    [24, 4, 0, 9, 0, "IMAGE"],
+    [26, 9, 0, 20, 4, "IMAGE"],
+    [27, 20, 0, 21, 0, "IMAGE"],
+    [28, 9, 1, 20, 5, "MASK"]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "2e297b93-e2fb-4fc0-9046-672685f940a2",
+        "version": 1,
+        "state": {
+          "lastGroupId": 4,
+          "lastNodeId": 96,
+          "lastLinkId": 210,
+          "lastRerouteId": 0
+        },
+        "revision": 1,
+        "config": {},
+        "name": "Image Inpaint (Flux.2 Klein 4B Distilled)",
+        "inputNode": { "id": -10, "bounding": [-730, 580, 142.36328125, 160] },
+        "outputNode": { "id": -20, "bounding": [1295.3333202680028, 573.833333604156, 120, 60] },
+        "inputs": [
+          { "id": "ae713dbf-52cb-471a-807d-b12fa9acbb48", "name": "unet_name", "type": "COMBO", "linkIds": [159], "pos": [-607.63671875, 600] },
+          { "id": "f29f705e-e43a-4502-b231-a1eea93a1d69", "name": "clip_name", "type": "COMBO", "linkIds": [202], "pos": [-607.63671875, 620] },
+          { "id": "a954f490-386b-4367-9ea1-1b65913963a5", "name": "vae_name", "type": "COMBO", "linkIds": [161], "pos": [-607.63671875, 640] },
+          { "id": "7061147a-fb75-450d-8e97-c8be594a8e16", "name": "text", "type": "STRING", "linkIds": [198], "label": "prompt", "pos": [-607.63671875, 660] },
+          { "id": "68629112-b7b0-41ce-8912-23adad00d3db", "name": "image", "type": "IMAGE", "linkIds": [175], "label": "reference_image", "pos": [-607.63671875, 680] },
+          { "id": "8f2b1a40-9c31-4e7b-a812-3c90e12d4b11", "name": "mask", "type": "MASK", "linkIds": [203], "label": "inpaint_mask", "pos": [-607.63671875, 700] }
+        ],
+        "outputs": [
+          { "id": "c5e7966d-07ed-4c9a-ad89-9d378a41ea7b", "name": "IMAGE", "type": "IMAGE", "linkIds": [153], "localized_name": "IMAGE", "pos": [1315.3333202680028, 593.833333604156] }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 79,
+            "type": "a01a739d-2eda-4738-ba64-e8fdd8074392",
+            "pos": [-40.000247733541606, 759.9999208278688],
+            "size": [240, 86],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              { "label": "positive", "name": "conditioning", "type": "CONDITIONING", "link": 199 },
+              { "label": "negative", "name": "conditioning_1", "type": "CONDITIONING", "link": 188 },
+              { "name": "pixels", "type": "IMAGE", "link": 169 },
+              { "name": "vae", "type": "VAE", "link": 176 }
+            ],
+            "outputs": [
+              { "label": "positive", "name": "CONDITIONING", "type": "CONDITIONING", "links": [209] },
+              { "label": "negative", "name": "CONDITIONING_1", "type": "CONDITIONING", "links": [210] }
+            ],
+            "properties": { "proxyWidgets": [], "cnr_id": "comfy-core", "ver": "0.8.2" },
+            "widgets_values": []
+          },
+          {
+            "id": 81,
+            "type": "GetImageSize",
+            "pos": [230, 750],
+            "size": [187.5, 66],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "image", "name": "image", "type": "IMAGE", "link": 170 }
+            ],
+            "outputs": [
+              { "localized_name": "width", "name": "width", "type": "INT", "links": [171, 205] },
+              { "localized_name": "height", "name": "height", "type": "INT", "links": [173, 206] },
+              { "localized_name": "batch_size", "name": "batch_size", "type": "INT", "links": null }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "GetImageSize" },
+            "widgets_values": []
+          },
+          {
+            "id": 89,
+            "type": "CLIPTextEncode",
+            "pos": [-31.147787988593727, 224.6102650915458],
+            "size": [441.6666666666667, 333.33333333333337],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "clip", "name": "clip", "type": "CLIP", "link": 197 },
+              { "localized_name": "text", "name": "text", "type": "STRING", "widget": { "name": "text" }, "link": 198 }
+            ],
+            "outputs": [
+              { "localized_name": "CONDITIONING", "name": "CONDITIONING", "type": "CONDITIONING", "slot_index": 0, "links": [199, 200] }
+            ],
+            "title": "CLIP Text Encode (Positive Prompt)",
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "CLIPTextEncode" },
+            "widgets_values": [
+              "woman wearing a dark fantasy cosplay dress with large black feathered wings and glowing fire embers around her, keeping her face, pose, and background unchanged"
+            ],
+            "color": "#232",
+            "bgcolor": "#353"
+          },
+          {
+            "id": 87,
+            "type": "LoraLoader",
+            "pos": [-228.98380216601814, -10.541046062641279],
+            "size": [270, 126],
+            "flags": {},
+            "order": 17,
+            "mode": 4,
+            "inputs": [
+              { "localized_name": "model", "name": "model", "type": "MODEL", "link": 189 },
+              { "localized_name": "clip", "name": "clip", "type": "CLIP", "link": 190 },
+              { "localized_name": "lora_name", "name": "lora_name", "type": "COMBO", "widget": { "name": "lora_name" }, "link": null },
+              { "localized_name": "strength_model", "name": "strength_model", "type": "FLOAT", "widget": { "name": "strength_model" }, "link": null },
+              { "localized_name": "strength_clip", "name": "strength_clip", "type": "FLOAT", "widget": { "name": "strength_clip" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "MODEL", "name": "MODEL", "type": "MODEL", "links": [192] },
+              { "localized_name": "CLIP", "name": "CLIP", "type": "CLIP", "links": [197] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.12.0", "Node name for S&R": "LoraLoader" },
+            "widgets_values": ["Klein_BubbleButt.safetensors", 1, 1]
+          },
+          {
+            "id": 70,
+            "type": "UNETLoader",
+            "pos": [-458.53953763002596, 218.69705253678626],
+            "size": [364.42708333333337, 82],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "unet_name", "name": "unet_name", "type": "COMBO", "widget": { "name": "unet_name" }, "link": 159 },
+              { "localized_name": "weight_dtype", "name": "weight_dtype", "type": "COMBO", "widget": { "name": "weight_dtype" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "MODEL", "name": "MODEL", "type": "MODEL", "links": [189] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "UNETLoader" },
+            "widgets_values": ["flux-2-klein-4b-fp8.safetensors", "default"]
+          },
+          {
+            "id": 71,
+            "type": "CLIPLoader",
+            "pos": [-450.3398360463505, 528.2035084108836],
+            "size": [364.42708333333337, 106],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "clip_name", "name": "clip_name", "type": "COMBO", "widget": { "name": "clip_name" }, "link": 202 },
+              { "localized_name": "type", "name": "type", "type": "COMBO", "widget": { "name": "type" }, "link": null },
+              { "localized_name": "device", "name": "device", "shape": 7, "type": "COMBO", "widget": { "name": "device" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "CLIP", "name": "CLIP", "type": "CLIP", "links": [190] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "CLIPLoader" },
+            "widgets_values": ["qwen_3_4b.safetensors", "flux2", "default"]
+          },
+          {
+            "id": 73,
+            "type": "RandomNoise",
+            "pos": [461.33308516139647, 208.83335506841027],
+            "size": [270, 82],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "noise_seed", "name": "noise_seed", "type": "INT", "widget": { "name": "noise_seed" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "NOISE", "name": "NOISE", "type": "NOISE", "links": [142] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "RandomNoise" },
+            "widgets_values": [110265130345451, "randomize"]
+          },
+          {
+            "id": 64,
+            "type": "SamplerCustomAdvanced",
+            "pos": [761.3332568060127, 248.83326069900386],
+            "size": [212.3638671875, 106],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "noise", "name": "noise", "type": "NOISE", "link": 142 },
+              { "localized_name": "guider", "name": "guider", "type": "GUIDER", "link": 143 },
+              { "localized_name": "sampler", "name": "sampler", "type": "SAMPLER", "link": 144 },
+              { "localized_name": "sigmas", "name": "sigmas", "type": "SIGMAS", "link": 145 },
+              { "localized_name": "latent_image", "name": "latent_image", "type": "LATENT", "link": 208 }
+            ],
+            "outputs": [
+              { "localized_name": "output", "name": "output", "type": "LATENT", "links": [147] },
+              { "localized_name": "denoised_output", "name": "denoised_output", "type": "LATENT", "links": [] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "SamplerCustomAdvanced" },
+            "widgets_values": []
+          },
+          {
+            "id": 63,
+            "type": "CFGGuider",
+            "pos": [461.33308516139647, 328.83329181398204],
+            "size": [270, 98],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "model", "name": "model", "type": "MODEL", "link": 192 },
+              { "localized_name": "positive", "name": "positive", "type": "CONDITIONING", "link": 209 },
+              { "localized_name": "negative", "name": "negative", "type": "CONDITIONING", "link": 210 },
+              { "localized_name": "cfg", "name": "cfg", "type": "FLOAT", "widget": { "name": "cfg" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "GUIDER", "name": "GUIDER", "type": "GUIDER", "links": [143] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "CFGGuider" },
+            "widgets_values": [1]
+          },
+          {
+            "id": 61,
+            "type": "KSamplerSelect",
+            "pos": [461.33308516139647, 468.8332546594476],
+            "size": [270, 58],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "sampler_name", "name": "sampler_name", "type": "COMBO", "widget": { "name": "sampler_name" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "SAMPLER", "name": "SAMPLER", "type": "SAMPLER", "links": [144] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "KSamplerSelect" },
+            "widgets_values": ["euler"]
+          },
+          {
+            "id": 62,
+            "type": "Flux2Scheduler",
+            "pos": [461.33308516139647, 568.8331653051255],
+            "size": [270, 106],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "steps", "name": "steps", "type": "INT", "widget": { "name": "steps" }, "link": null },
+              { "localized_name": "width", "name": "width", "type": "INT", "widget": { "name": "width" }, "link": 171 },
+              { "localized_name": "height", "name": "height", "type": "INT", "widget": { "name": "height" }, "link": 173 }
+            ],
+            "outputs": [
+              { "localized_name": "SIGMAS", "name": "SIGMAS", "type": "SIGMAS", "links": [145] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "Flux2Scheduler" },
+            "widgets_values": [6, 1024, 1024]
+          },
+          {
+            "id": 72,
+            "type": "VAELoader",
+            "pos": [-446.3103962126919, 663.2816344527768],
+            "size": [364.42708333333337, 58],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "vae_name", "name": "vae_name", "type": "COMBO", "widget": { "name": "vae_name" }, "link": 161 }
+            ],
+            "outputs": [
+              { "localized_name": "VAE", "name": "VAE", "type": "VAE", "links": [148, 176, 181] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "VAELoader" },
+            "widgets_values": ["flux2-vae.safetensors"]
+          },
+          {
+            "id": 65,
+            "type": "VAEDecode",
+            "pos": [1015.333273150897, 178.83335256086806],
+            "size": [220, 46],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "samples", "name": "samples", "type": "LATENT", "link": 147 },
+              { "localized_name": "vae", "name": "vae", "type": "VAE", "link": 148 }
+            ],
+            "outputs": [
+              { "localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "slot_index": 0, "links": [153] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "VAEDecode" },
+            "widgets_values": []
+          },
+          {
+            "id": 86,
+            "type": "ConditioningZeroOut",
+            "pos": [22.71505128819071, 637.888377717213],
+            "size": [204.134765625, 26],
+            "flags": { "collapsed": false },
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "conditioning", "name": "conditioning", "type": "CONDITIONING", "link": 200 }
+            ],
+            "outputs": [
+              { "localized_name": "CONDITIONING", "name": "CONDITIONING", "type": "CONDITIONING", "links": [188] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "ConditioningZeroOut" },
+            "widgets_values": []
+          },
+          {
+            "id": 80,
+            "type": "ImageScaleToTotalPixels",
+            "pos": [-470.0000027506911, 749.9998711356234],
+            "size": [270, 106],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "image", "name": "image", "type": "IMAGE", "link": 175 },
+              { "localized_name": "upscale_method", "name": "upscale_method", "type": "COMBO", "widget": { "name": "upscale_method" }, "link": null },
+              { "localized_name": "megapixels", "name": "megapixels", "type": "FLOAT", "widget": { "name": "megapixels" }, "link": null },
+              { "localized_name": "resolution_steps", "name": "resolution_steps", "type": "INT", "widget": { "name": "resolution_steps" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": [169, 170, 180] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "ImageScaleToTotalPixels" },
+            "widgets_values": ["nearest-exact", 1, 1]
+          },
+          {
+            "id": 92,
+            "type": "VAEEncode",
+            "pos": [480, 740],
+            "size": [210, 46],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "pixels", "name": "pixels", "type": "IMAGE", "link": 180 },
+              { "localized_name": "vae", "name": "vae", "type": "VAE", "link": 181 }
+            ],
+            "outputs": [
+              { "localized_name": "LATENT", "name": "LATENT", "type": "LATENT", "links": [207] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "VAEEncode" },
+            "widgets_values": []
+          },
+          {
+            "id": 93,
+            "type": "MaskToImage",
+            "pos": [-470, 910],
+            "size": [210, 26],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "mask", "name": "mask", "type": "MASK", "link": 203 }
+            ],
+            "outputs": [
+              { "localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": [204] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "MaskToImage" },
+            "widgets_values": []
+          },
+          {
+            "id": 94,
+            "type": "ImageScale",
+            "pos": [-210, 910],
+            "size": [270, 130],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "image", "name": "image", "type": "IMAGE", "link": 204 },
+              { "localized_name": "upscale_method", "name": "upscale_method", "type": "COMBO", "widget": { "name": "upscale_method" }, "link": null },
+              { "localized_name": "width", "name": "width", "type": "INT", "widget": { "name": "width" }, "link": 205 },
+              { "localized_name": "height", "name": "height", "type": "INT", "widget": { "name": "height" }, "link": 206 },
+              { "localized_name": "crop", "name": "crop", "type": "COMBO", "widget": { "name": "crop" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": [182] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "ImageScale" },
+            "widgets_values": ["bilinear", 1024, 1024, "disabled"]
+          },
+          {
+            "id": 95,
+            "type": "ImageToMask",
+            "pos": [110, 910],
+            "size": [240, 58],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "image", "name": "image", "type": "IMAGE", "link": 182 },
+              { "localized_name": "channel", "name": "channel", "type": "COMBO", "widget": { "name": "channel" }, "link": null }
+            ],
+            "outputs": [
+              { "localized_name": "MASK", "name": "MASK", "type": "MASK", "links": [183] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "ImageToMask" },
+            "widgets_values": ["red"]
+          },
+          {
+            "id": 96,
+            "type": "SetLatentNoiseMask",
+            "pos": [480, 830],
+            "size": [240, 46],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "samples", "name": "samples", "type": "LATENT", "link": 207 },
+              { "localized_name": "mask", "name": "mask", "type": "MASK", "link": 183 }
+            ],
+            "outputs": [
+              { "localized_name": "LATENT", "name": "LATENT", "type": "LATENT", "links": [208] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "SetLatentNoiseMask" },
+            "widgets_values": []
+          }
+        ],
+        "groups": [
+          { "id": 1, "title": "Models", "bounding": [-470, 140, 380, 550], "color": "#3f789e", "font_size": 24, "flags": {} },
+          { "id": 2, "title": "Prompt", "bounding": [-50, 140, 470, 550], "color": "#3f789e", "font_size": 24, "flags": {} },
+          { "id": 3, "title": "Sampler", "bounding": [460, 140, 532.3638671875, 550], "color": "#3f789e", "font_size": 24, "flags": {} }
+        ],
+        "links": [
+          { "id": 142, "origin_id": 73, "origin_slot": 0, "target_id": 64, "target_slot": 0, "type": "NOISE" },
+          { "id": 143, "origin_id": 63, "origin_slot": 0, "target_id": 64, "target_slot": 1, "type": "GUIDER" },
+          { "id": 144, "origin_id": 61, "origin_slot": 0, "target_id": 64, "target_slot": 2, "type": "SAMPLER" },
+          { "id": 145, "origin_id": 62, "origin_slot": 0, "target_id": 64, "target_slot": 3, "type": "SIGMAS" },
+          { "id": 147, "origin_id": 64, "origin_slot": 0, "target_id": 65, "target_slot": 0, "type": "LATENT" },
+          { "id": 148, "origin_id": 72, "origin_slot": 0, "target_id": 65, "target_slot": 1, "type": "VAE" },
+          { "id": 153, "origin_id": 65, "origin_slot": 0, "target_id": -20, "target_slot": 0, "type": "IMAGE" },
+          { "id": 159, "origin_id": -10, "origin_slot": 0, "target_id": 70, "target_slot": 0, "type": "COMBO" },
+          { "id": 161, "origin_id": -10, "origin_slot": 2, "target_id": 72, "target_slot": 0, "type": "COMBO" },
+          { "id": 169, "origin_id": 80, "origin_slot": 0, "target_id": 79, "target_slot": 2, "type": "IMAGE" },
+          { "id": 170, "origin_id": 80, "origin_slot": 0, "target_id": 81, "target_slot": 0, "type": "IMAGE" },
+          { "id": 171, "origin_id": 81, "origin_slot": 0, "target_id": 62, "target_slot": 1, "type": "INT" },
+          { "id": 173, "origin_id": 81, "origin_slot": 1, "target_id": 62, "target_slot": 2, "type": "INT" },
+          { "id": 175, "origin_id": -10, "origin_slot": 4, "target_id": 80, "target_slot": 0, "type": "IMAGE" },
+          { "id": 176, "origin_id": 72, "origin_slot": 0, "target_id": 79, "target_slot": 3, "type": "VAE" },
+          { "id": 180, "origin_id": 80, "origin_slot": 0, "target_id": 92, "target_slot": 0, "type": "IMAGE" },
+          { "id": 181, "origin_id": 72, "origin_slot": 0, "target_id": 92, "target_slot": 1, "type": "VAE" },
+          { "id": 182, "origin_id": 94, "origin_slot": 0, "target_id": 95, "target_slot": 0, "type": "IMAGE" },
+          { "id": 183, "origin_id": 95, "origin_slot": 0, "target_id": 96, "target_slot": 1, "type": "MASK" },
+          { "id": 188, "origin_id": 86, "origin_slot": 0, "target_id": 79, "target_slot": 1, "type": "CONDITIONING" },
+          { "id": 189, "origin_id": 70, "origin_slot": 0, "target_id": 87, "target_slot": 0, "type": "MODEL" },
+          { "id": 190, "origin_id": 71, "origin_slot": 0, "target_id": 87, "target_slot": 1, "type": "CLIP" },
+          { "id": 192, "origin_id": 87, "origin_slot": 0, "target_id": 63, "target_slot": 0, "type": "MODEL" },
+          { "id": 197, "origin_id": 87, "origin_slot": 1, "target_id": 89, "target_slot": 0, "type": "CLIP" },
+          { "id": 198, "origin_id": -10, "origin_slot": 3, "target_id": 89, "target_slot": 1, "type": "STRING" },
+          { "id": 199, "origin_id": 89, "origin_slot": 0, "target_id": 79, "target_slot": 0, "type": "CONDITIONING" },
+          { "id": 200, "origin_id": 89, "origin_slot": 0, "target_id": 86, "target_slot": 0, "type": "CONDITIONING" },
+          { "id": 202, "origin_id": -10, "origin_slot": 1, "target_id": 71, "target_slot": 0, "type": "COMBO" },
+          { "id": 203, "origin_id": -10, "origin_slot": 5, "target_id": 93, "target_slot": 0, "type": "MASK" },
+          { "id": 204, "origin_id": 93, "origin_slot": 0, "target_id": 94, "target_slot": 0, "type": "IMAGE" },
+          { "id": 205, "origin_id": 81, "origin_slot": 0, "target_id": 94, "target_slot": 2, "type": "INT" },
+          { "id": 206, "origin_id": 81, "origin_slot": 1, "target_id": 94, "target_slot": 3, "type": "INT" },
+          { "id": 207, "origin_id": 92, "origin_slot": 0, "target_id": 96, "target_slot": 0, "type": "LATENT" },
+          { "id": 208, "origin_id": 96, "origin_slot": 0, "target_id": 64, "target_slot": 4, "type": "LATENT" },
+          { "id": 209, "origin_id": 79, "origin_slot": 0, "target_id": 63, "target_slot": 1, "type": "CONDITIONING" },
+          { "id": 210, "origin_id": 79, "origin_slot": 1, "target_id": 63, "target_slot": 2, "type": "CONDITIONING" }
+        ],
+        "extra": { "workflowRendererVersion": "LG" }
+      },
+      {
+        "id": "a01a739d-2eda-4738-ba64-e8fdd8074392",
+        "version": 1,
+        "state": {
+          "lastGroupId": 4,
+          "lastNodeId": 78,
+          "lastLinkId": 170,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Reference Conditioning",
+        "inputNode": { "id": -10, "bounding": [-270, 990, 120, 120] },
+        "outputNode": { "id": -20, "bounding": [580, 970, 120, 80] },
+        "inputs": [
+          { "id": "5c9a0f5e-8cee-4947-90bc-330de782043a", "name": "conditioning", "type": "CONDITIONING", "linkIds": [165], "label": "positive", "pos": [-170, 1010] },
+          { "id": "61826d46-4c21-4ad6-801c-3e3fa94115e2", "name": "conditioning_1", "type": "CONDITIONING", "linkIds": [166], "label": "negative", "pos": [-170, 1030] },
+          { "id": "345bf085-5939-47ff-9767-8f8f239a719c", "name": "pixels", "type": "IMAGE", "linkIds": [167], "pos": [-170, 1050] },
+          { "id": "f4594e34-e2f5-4f1e-b1fa-a1dc2aeb0a90", "name": "vae", "type": "VAE", "linkIds": [168], "pos": [-170, 1070] }
+        ],
+        "outputs": [
+          { "id": "b3357c0e-6428-4055-9cd3-3595f0896fa8", "name": "CONDITIONING", "type": "CONDITIONING", "linkIds": [169], "label": "positive", "pos": [600, 990] },
+          { "id": "01519713-2ed1-4694-a387-79f44e088e89", "name": "CONDITIONING_1", "type": "CONDITIONING", "linkIds": [170], "label": "negative", "pos": [600, 1010] }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 76,
+            "type": "ReferenceLatent",
+            "pos": [170, 1050],
+            "size": [204.134765625, 46],
+            "flags": { "collapsed": false },
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "conditioning", "name": "conditioning", "type": "CONDITIONING", "link": 166 },
+              { "localized_name": "latent", "name": "latent", "shape": 7, "type": "LATENT", "link": 163 }
+            ],
+            "outputs": [
+              { "localized_name": "CONDITIONING", "name": "CONDITIONING", "type": "CONDITIONING", "links": [170] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "ReferenceLatent" },
+            "widgets_values": []
+          },
+          {
+            "id": 78,
+            "type": "VAEEncode",
+            "pos": [-90, 1150],
+            "size": [190, 46],
+            "flags": { "collapsed": false },
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "pixels", "name": "pixels", "type": "IMAGE", "link": 167 },
+              { "localized_name": "vae", "name": "vae", "type": "VAE", "link": 168 }
+            ],
+            "outputs": [
+              { "localized_name": "LATENT", "name": "LATENT", "type": "LATENT", "links": [163, 164] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "VAEEncode" },
+            "widgets_values": []
+          },
+          {
+            "id": 77,
+            "type": "ReferenceLatent",
+            "pos": [170, 940],
+            "size": [210, 46],
+            "flags": { "collapsed": false },
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              { "localized_name": "conditioning", "name": "conditioning", "type": "CONDITIONING", "link": 165 },
+              { "localized_name": "latent", "name": "latent", "shape": 7, "type": "LATENT", "link": 164 }
+            ],
+            "outputs": [
+              { "localized_name": "CONDITIONING", "name": "CONDITIONING", "type": "CONDITIONING", "links": [169] }
+            ],
+            "properties": { "cnr_id": "comfy-core", "ver": "0.8.2", "Node name for S&R": "ReferenceLatent" },
+            "widgets_values": []
+          }
+        ],
+        "groups": [],
+        "links": [
+          { "id": 163, "origin_id": 78, "origin_slot": 0, "target_id": 76, "target_slot": 1, "type": "LATENT" },
+          { "id": 164, "origin_id": 78, "origin_slot": 0, "target_id": 77, "target_slot": 1, "type": "LATENT" },
+          { "id": 165, "origin_id": -10, "origin_slot": 0, "target_id": 77, "target_slot": 0, "type": "CONDITIONING" },
+          { "id": 166, "origin_id": -10, "origin_slot": 1, "target_id": 76, "target_slot": 0, "type": "CONDITIONING" },
+          { "id": 167, "origin_id": -10, "origin_slot": 2, "target_id": 78, "target_slot": 0, "type": "IMAGE" },
+          { "id": 168, "origin_id": -10, "origin_slot": 3, "target_id": 78, "target_slot": 1, "type": "VAE" },
+          { "id": 169, "origin_id": 77, "origin_slot": 0, "target_id": -20, "target_slot": 0, "type": "CONDITIONING" },
+          { "id": 170, "origin_id": 76, "origin_slot": 0, "target_id": -20, "target_slot": 1, "type": "CONDITIONING" }
+        ],
+        "extra": { "workflowRendererVersion": "LG" }
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [100, -500]
+    }
+  },
+  "version": 0.4
+}

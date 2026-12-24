@@ -14,7 +14,12 @@
     "Comfy.DevMode": true,
     "Comfy.Queue.History.Expanded": false,
     "Comfy.Templates.SortBy": "default",
-    "Comfy.Templates.SelectedModels": [],
+    "Comfy.Templates.SelectedModels": [
+        "Flux",
+        "Flux.2",
+        "Flux.2 Dev",
+        "Flux.2 Klein"
+    ],
     "Comfy.Templates.SelectedUseCases": [],
     "Comfy.Templates.SelectedRunsOn": [],
     "Comfy.LinkRenderMode": 2

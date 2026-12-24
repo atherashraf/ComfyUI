@@ -13,6 +13,11 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "DAPersonMaskGenerator": "DA Person Mask Generator",
     "DAPersonFaceLandmarkMaskGenerator": "DA Person Face Landmark Mask Generator",
     # "DAMaskCropToTargetSizeNode": "DA Mask Crop To Target Size",
+   
+
 }
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
+
+
+
