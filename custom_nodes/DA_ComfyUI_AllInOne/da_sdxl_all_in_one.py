@@ -82,6 +82,10 @@ def _snap_to_8(value: float, min_val: int = 64, max_val: int = 8192) -> int:
 
 def _prepare_mask_2d(mask: torch.Tensor, target_h: int, target_w: int, device) -> torch.Tensor:
     """Normalize a ComfyUI MASK tensor to shape [1, H, W] on target device."""
+    print(
+        f"[DA_SDXL] Raw mask shape={tuple(mask.shape)}, dtype={mask.dtype}, "
+        f"min={float(mask.min()):.4f}, max={float(mask.max()):.4f}"
+    )
     if mask.ndim == 2:
         m = mask.unsqueeze(0)
     elif mask.ndim == 3:
@@ -93,6 +97,7 @@ def _prepare_mask_2d(mask: torch.Tensor, target_h: int, target_w: int, device) -
 
     m = m.to(device=device, dtype=torch.float32).clamp(0.0, 1.0)
     if m.shape[1] != target_h or m.shape[2] != target_w:
+        print(f"[DA_SDXL] Resizing mask from {m.shape[2]}x{m.shape[1]} -> {target_w}x{target_h}")
         m = comfy.utils.common_upscale(
             m.unsqueeze(1),
             target_w,
@@ -150,12 +155,14 @@ class SDXLAllInOneNode:
             ckpts.remove(preferred_ckpt)
             ckpts.insert(0, preferred_ckpt)
         default_ckpt = ckpts[0]
+
         retouch_keys = _get_preset_keys("retouch", ["none"])
         style_keys = _get_preset_keys("styles", ["none"])
         camera_keys = _get_preset_keys("camera_angles", ["none"])
         rotation_keys = _get_preset_keys("subject_rotation", ["none"])
         hair_keys = _get_preset_keys("hair_styles", ["none"])
         piercing_keys = _get_preset_keys("body_piercing", ["none"])
+        clothes_keys = _get_preset_keys("clothes", ["none"])
 
         return {
             "required": {
@@ -163,7 +170,7 @@ class SDXLAllInOneNode:
                 "ckpt_name": (ckpts, {"default": default_ckpt}),
                 "vae_name": _optional_choices("baked_in", "vae"),
 
-                # --- LoRA below VAE, before prompt ---
+                # --- LoRA ---
                 "lora_name": _optional_choices("none", "loras"),
 
                 "lora_strength_model": (
@@ -186,16 +193,7 @@ class SDXLAllInOneNode:
                     },
                 ),
 
-                # --- Prompt & Presets ---
-                "prompt": (
-                    "STRING",
-                    {
-                        "multiline": True,
-                        "dynamicPrompts": True,
-                        "default": "",
-                    },
-                ),
-
+                # --- Operation & Presets (All above prompt) ---
                 "operation": (
                     ["generate", "img2img", "inpaint", "outpaint", "resize", "crop_resize"],
                     {"default": "generate"},
@@ -231,6 +229,22 @@ class SDXLAllInOneNode:
                     {"default": piercing_keys[0]},
                 ),
 
+                "clothes_preset": (
+                    clothes_keys,
+                    {"default": clothes_keys[0]},
+                ),
+
+                # --- Prompt ---
+                "prompt": (
+                    "STRING",
+                    {
+                        "multiline": True,
+                        "dynamicPrompts": True,
+                        "default": "",
+                    },
+                ),
+
+                # --- Dimensions & Sampling ---
                 "size_mode": (
                     ["fixed", "auto", "scaled"],
                     {"default": "fixed"},
@@ -468,6 +482,7 @@ class SDXLAllInOneNode:
         """Trim alpha channel if present and resize image to target dimensions."""
         rgb = image[..., :3]
         if rgb.shape[1] != target_h or rgb.shape[2] != target_w:
+            print(f"[DA_SDXL] Resizing image_1 from {rgb.shape[2]}x{rgb.shape[1]} -> {target_w}x{target_h}")
             rgb = comfy.utils.common_upscale(
                 rgb.movedim(-1, 1),
                 target_w,
@@ -485,7 +500,6 @@ class SDXLAllInOneNode:
         lora_name,
         lora_strength_model,
         lora_strength_clip,
-        prompt,
         operation,
         retouch_preset,
         style_preset,
@@ -493,6 +507,8 @@ class SDXLAllInOneNode:
         subject_rotation,
         hair_style,
         body_piercing,
+        clothes_preset,
+        prompt,
         size_mode,
         scale,
         width,
@@ -527,6 +543,7 @@ class SDXLAllInOneNode:
             ("subject_rotation", subject_rotation),
             ("hair_styles", hair_style),
             ("body_piercing", body_piercing),
+            ("clothes", clothes_preset),
         ):
             if value != "none":
                 text = _get_preset_text(category, value)
@@ -540,11 +557,24 @@ class SDXLAllInOneNode:
         prompt = " ".join(prefixes)
 
         print(
-            f"[DA_SDXL] {width}x{height} "
+            f"[DA_SDXL] === START === {width}x{height} "
             f"(op={operation}, mode={size_mode}, scale={scale}, "
-            f"retouch={retouch_preset}, style={style_preset}, "
-            f"cam={camera_angle}, rot={subject_rotation}, hair={hair_style}, piercing={body_piercing}) "
-            f"| steps={steps} | cfg={cfg} | denoise={denoise} | seed={seed} | lora={lora_name}"
+            f"img1={'yes' if image_1 is not None else 'no'}, "
+            f"mask={'yes' if mask is not None else 'no'})"
+        )
+        print(
+            f"[DA_SDXL] Presets: retouch={retouch_preset}, style={style_preset}, "
+            f"cam={camera_angle}, rot={subject_rotation}, hair={hair_style}, "
+            f"piercing={body_piercing}, clothes={clothes_preset}"
+        )
+        print(
+            f"[DA_SDXL] Params: steps={steps} | cfg={cfg} | denoise={denoise} | "
+            f"feather={feather_radius} | sampler={sampler_name} | scheduler={scheduler} | "
+            f"seed={seed} | lora={lora_name}"
+        )
+        print(
+            f"[DA_SDXL] Final prompt ({len(prompt)} chars): "
+            f"{prompt[:200]}{'...' if len(prompt) > 200 else ''}"
         )
 
         if operation != "generate" and image_1 is None:
@@ -558,6 +588,7 @@ class SDXLAllInOneNode:
                 "bicubic",
                 "center" if operation == "crop_resize" else "disabled",
             ).movedim(1, -1)
+            print("[DA_SDXL] === DONE (resize) ===")
             return (result.clamp(0.0, 1.0),)
 
         model, clip, baked_vae = self._load_checkpoint(ckpt_name)
@@ -594,6 +625,18 @@ class SDXLAllInOneNode:
             px_mask = _prepare_mask_2d(mask, height, width, base_img.device)
             soft_mask = _feather_mask_2d(px_mask, radius=feather_radius)
 
+            mask_mean = float(soft_mask.mean().item())
+            mask_nonzero = float((soft_mask > 0.5).float().mean().item())
+            print(
+                f"[DA_SDXL] Inpaint mask coverage: mean={mask_mean * 100:.1f}%, "
+                f">0.5={mask_nonzero * 100:.1f}%, shape={tuple(soft_mask.shape)}"
+            )
+            if mask_mean < 0.001:
+                raise ValueError(
+                    "Inpaint mask is completely empty (0% white). "
+                    "Paint over the area to change in Mask Editor or invert the mask."
+                )
+
             latent_mask = comfy.utils.common_upscale(
                 soft_mask.unsqueeze(1),
                 width // 8,
@@ -601,6 +644,10 @@ class SDXLAllInOneNode:
                 "bilinear",
                 "disabled",
             ).squeeze(1)
+            print(
+                f"[DA_SDXL] Inpaint latent_mask shape={tuple(latent_mask.shape)}, "
+                f"min={float(latent_mask.min()):.3f}, max={float(latent_mask.max()):.3f}"
+            )
 
             latent_dict = {
                 "samples": vae.encode(base_img),
@@ -648,6 +695,10 @@ class SDXLAllInOneNode:
                 "bilinear",
                 "disabled",
             ).squeeze(1)
+            print(
+                f"[DA_SDXL] Outpaint canvas={width}x{height}, src={src_w}x{src_h} at ({x},{y}), "
+                f"latent_mask={tuple(latent_mask.shape)}"
+            )
 
             latent_dict = {
                 "samples": vae.encode(canvas),
@@ -659,7 +710,10 @@ class SDXLAllInOneNode:
         else:
             raise ValueError(f"Unsupported operation: '{operation}'.")
 
-        print("[DA_SDXL] Sampling...")
+        print(
+            f"[DA_SDXL] Sampling... latent shape={tuple(latent_dict['samples'].shape)}, "
+            f"has_noise_mask={'noise_mask' in latent_dict}, effective_denoise={effective_denoise}"
+        )
         sampled_latent = nodes.common_ksampler(
             model,
             seed,
@@ -685,10 +739,12 @@ class SDXLAllInOneNode:
                 * (1.0 - keep_mask[:, y:y + src_h, x:x + src_w, :])
                 + src.to(decoded) * keep_mask[:, y:y + src_h, x:x + src_w, :]
             )
+            print("[DA_SDXL] Outpaint blend applied.")
         elif inpaint_ctx is not None:
             base_img, soft_mask = inpaint_ctx
             m = soft_mask.unsqueeze(-1).to(decoded.device)
             decoded = (decoded * m + base_img.to(decoded) * (1.0 - m)).clamp(0.0, 1.0)
+            print("[DA_SDXL] Inpaint soft-mask blend applied.")
 
-        print("[DA_SDXL] Generation completed.")
+        print("[DA_SDXL] === DONE ===")
         return (decoded,)

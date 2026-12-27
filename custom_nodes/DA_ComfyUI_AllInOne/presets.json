@@ -73,5 +73,22 @@
     "eyebrow_piercing": "add a small realistic curved barbell eyebrow piercing on the outer brow arch, naturally shaded ",
     "ear_multiple_studs": "add multiple small realistic metallic ear stud piercings along the earlobe and helix, matching scene lighting ",
     "belly_button_ring": "add a realistic silver belly button navel piercing ring with a small subtle gem, matching skin tone, contour, and natural shadow "
+  },
+  "clothes": {
+    "none": "",
+    "casual_tshirt_jeans": "change outfit to a fitted casual cotton t-shirt and classic blue denim jeans with natural fabric folds, keeping the person's face, pose, lighting, and background unchanged ",
+    "business_suit": "change outfit to a tailored modern business suit with a crisp dress shirt, sharp lapels, and realistic wool texture, keeping the person's face, pose, lighting, and background unchanged ",
+    "evening_gown": "change outfit to an elegant floor-length evening gown with soft flowing fabric, subtle sheen, and refined drape, keeping the person's face, pose, lighting, and background unchanged ",
+    "cocktail_dress": "change outfit to a stylish fitted cocktail dress with natural fabric creases and realistic stitching, keeping the person's face, pose, lighting, and background unchanged ",
+    "summer_sundress": "change outfit to a light breezy cotton summer sundress with soft natural folds and relaxed fit, keeping the person's face, pose, lighting, and background unchanged ",
+    "leather_jacket": "change outfit to a sleek fitted black leather jacket layered over a simple dark top with realistic leather grain and highlights, keeping the person's face, pose, lighting, and background unchanged ",
+    "streetwear_hoodie": "change outfit to a modern oversized streetwear hoodie with realistic fleece texture, drawstrings, and soft shadows, keeping the person's face, pose, lighting, and background unchanged ",
+    "knit_sweater": "change outfit to a cozy chunky knit sweater with visible woven yarn texture and natural drape, keeping the person's face, pose, lighting, and background unchanged ",
+    "athletic_wear": "change outfit to modern fitted athletic activewear with breathable matte performance fabric and clean seams, keeping the person's face, pose, lighting, and background unchanged ",
+    "denim_jacket": "change outfit to a classic blue denim jacket over a plain white tee with authentic stitching and fabric texture, keeping the person's face, pose, lighting, and background unchanged ",
+    "formal_blazer": "change outfit to a smart structured blazer over a clean blouse or shirt with tailored fit and realistic shadows, keeping the person's face, pose, lighting, and background unchanged ",
+    "winter_coat": "change outfit to a long tailored wool winter coat with realistic fabric weight, collar structure, and natural folds, keeping the person's face, pose, lighting, and background unchanged ",
+    "traditional_abaya": "change outfit to an elegant flowing traditional abaya with fine fabric drape, modest silhouette, and subtle trim details, keeping the person's face, pose, lighting, and background unchanged ",
+    "traditional_thobe": "change outfit to a crisp well-tailored traditional thobe with clean matte cotton fabric, neat collar, and natural creases, keeping the person's face, pose, lighting, and background unchanged "
   }
 }

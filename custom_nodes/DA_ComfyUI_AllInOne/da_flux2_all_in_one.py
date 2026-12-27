@@ -138,6 +138,7 @@ def _snap_to_16(value: float, min_val: int = 16, max_val: int = 8192) -> int:
 
 def _prepare_mask_2d(mask: torch.Tensor, target_h: int, target_w: int, device) -> torch.Tensor:
     """Normalize a ComfyUI MASK tensor to shape [1, H, W] on target device."""
+    print(f"[DA_FLUX2] Raw mask shape={tuple(mask.shape)}, dtype={mask.dtype}, min={float(mask.min()):.4f}, max={float(mask.max()):.4f}")
     if mask.ndim == 2:
         m = mask.unsqueeze(0)
     elif mask.ndim == 3:
@@ -149,6 +150,7 @@ def _prepare_mask_2d(mask: torch.Tensor, target_h: int, target_w: int, device) -
 
     m = m.to(device=device, dtype=torch.float32).clamp(0.0, 1.0)
     if m.shape[1] != target_h or m.shape[2] != target_w:
+        print(f"[DA_FLUX2] Resizing mask from {m.shape[2]}x{m.shape[1]} -> {target_w}x{target_h}")
         m = comfy.utils.common_upscale(
             m.unsqueeze(1),
             target_w,
@@ -161,7 +163,7 @@ def _prepare_mask_2d(mask: torch.Tensor, target_h: int, target_w: int, device) -
 
 
 def _feather_mask_2d(mask: torch.Tensor, radius: int = 12) -> torch.Tensor:
-    """Soften mask edges so outpainted borders blend seamlessly like a zoom-out."""
+    """Soften mask edges so inpainted/outpainted borders blend seamlessly."""
     if radius <= 0:
         return mask.clamp(0.0, 1.0)
     k = radius * 2 + 1
@@ -182,7 +184,8 @@ class Flux2AllInOneNode:
 
     DESCRIPTION = (
         "DA_FLUX2 image generation, editing, face/hair/makeup reference swapping, "
-        "skin retouching, camera angles, subject rotation, hair styles, and piercings (via presets.json)."
+        "skin retouching, camera angles, subject rotation, hair styles, piercings, "
+        "and clothes (via presets.json)."
     )
 
     def __init__(self):
@@ -208,6 +211,7 @@ class Flux2AllInOneNode:
         rotation_keys = _get_preset_keys("subject_rotation", ["none"])
         hair_keys = _get_preset_keys("hair_styles", ["none"])
         piercing_keys = _get_preset_keys("body_piercing", ["none"])
+        clothes_keys = _get_preset_keys("clothes", ["none"])
 
         return {
             "required": {
@@ -229,7 +233,7 @@ class Flux2AllInOneNode:
                     "qwen3-4b-abl-q4_0.gguf", "text_encoders", "clip", "clip_gguf"),
                 "vae_name": _model_choices("flux2-vae.safetensors", "vae"),
 
-                # --- LoRA below VAE, before prompt ---
+                # --- LoRA ---
                 "lora_name": _lora_choices(),
 
                 "lora_strength_model": (
@@ -252,16 +256,7 @@ class Flux2AllInOneNode:
                     },
                 ),
 
-                # --- Prompt & Presets ---
-                "prompt": (
-                    "STRING",
-                    {
-                        "multiline": True,
-                        "dynamicPrompts": True,
-                        "default": "",
-                    },
-                ),
-
+                # --- Operation & Presets (All above prompt) ---
                 "operation": (
                     ["generate_edit", "outpaint", "inpaint", "resize", "crop_resize"],
                     {"default": "generate_edit"},
@@ -302,6 +297,22 @@ class Flux2AllInOneNode:
                     {"default": piercing_keys[0]},
                 ),
 
+                "clothes_preset": (
+                    clothes_keys,
+                    {"default": clothes_keys[0]},
+                ),
+
+                # --- Prompt ---
+                "prompt": (
+                    "STRING",
+                    {
+                        "multiline": True,
+                        "dynamicPrompts": True,
+                        "default": "",
+                    },
+                ),
+
+                # --- Dimensions & Sampling ---
                 "size_mode": (
                     ["scaled", "auto", "fixed"],
                     {"default": "scaled"},
@@ -628,7 +639,7 @@ class Flux2AllInOneNode:
             if image is None:
                 continue
 
-            print(f"[DA_FLUX2] Encoding reference image {index}")
+            print(f"[DA_FLUX2] Encoding reference image {index} (shape={tuple(image.shape)})")
             image = self._prepare_reference_image(image)
             latent = vae.encode(image)
             reference_latents.append(latent)
@@ -669,7 +680,6 @@ class Flux2AllInOneNode:
         lora_name,
         lora_strength_model,
         lora_strength_clip,
-        prompt,
         operation,
         image_2_role,
         retouch_preset,
@@ -678,6 +688,8 @@ class Flux2AllInOneNode:
         subject_rotation,
         hair_style,
         body_piercing,
+        clothes_preset,
+        prompt,
         size_mode,
         scale,
         width,
@@ -717,6 +729,7 @@ class Flux2AllInOneNode:
             ("subject_rotation", subject_rotation),
             ("hair_styles", hair_style),
             ("body_piercing", body_piercing),
+            ("clothes", clothes_preset),
         ):
             if value != "none":
                 text = _get_preset_text(category, value)
@@ -730,13 +743,22 @@ class Flux2AllInOneNode:
         prompt = " ".join(prefixes)
 
         print(
-            f"[DA_FLUX2] Generating {width}x{height} "
+            f"[DA_FLUX2] === START === {width}x{height} "
             f"(op={operation}, mode={size_mode}, scale={scale}, "
-            f"img2_role={image_2_role}, retouch={retouch_preset}, style={style_preset}, "
-            f"cam={camera_angle}, rot={subject_rotation}, hair={hair_style}, piercing={body_piercing}) "
-            f"| steps={steps} | guidance={guidance} | cfg={cfg} | seed={seed} "
-            f"| lora={lora_name}"
+            f"img1={'yes' if image_1 is not None else 'no'}, "
+            f"img2={'yes' if image_2 is not None else 'no'}, "
+            f"mask={'yes' if mask is not None else 'no'})"
         )
+        print(
+            f"[DA_FLUX2] Presets: img2_role={image_2_role}, retouch={retouch_preset}, "
+            f"style={style_preset}, cam={camera_angle}, rot={subject_rotation}, "
+            f"hair={hair_style}, piercing={body_piercing}, clothes={clothes_preset}"
+        )
+        print(
+            f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "
+            f"sampler={sampler_name} | scheduler={scheduler} | seed={seed} | lora={lora_name}"
+        )
+        print(f"[DA_FLUX2] Final prompt ({len(prompt)} chars): {prompt[:200]}{'...' if len(prompt) > 200 else ''}")
 
         if operation != "generate_edit" and image_1 is None:
             raise ValueError(f"Connect image_1 for operation '{operation}'.")
@@ -796,6 +818,8 @@ class Flux2AllInOneNode:
                 "disabled",
             ).squeeze(1)
 
+            print(f"[DA_FLUX2] Outpaint canvas={width}x{height}, src={src_w}x{src_h} at ({x},{y}), latent_mask={tuple(latent_mask.shape)}")
+
             outpaint_ctx = (src, x, y, src_w, src_h, soft_mask)
             zoom_prefix = (
                 "Zoom out and pull back the camera to seamlessly extend the scene "
@@ -812,20 +836,36 @@ class Flux2AllInOneNode:
 
             base_img = self._prepare_reference_image(image_1)
             if base_img.shape[1] != height or base_img.shape[2] != width:
+                print(f"[DA_FLUX2] Resizing inpaint base_img from {base_img.shape[2]}x{base_img.shape[1]} -> {width}x{height}")
                 base_img = comfy.utils.common_upscale(
                     base_img.movedim(-1, 1), width, height, "bicubic", "disabled"
                 ).movedim(1, -1)
 
             px_mask = _prepare_mask_2d(mask, height, width, base_img.device)
+            soft_mask = _feather_mask_2d(px_mask, radius=8)
+
+            mask_mean = float(soft_mask.mean().item())
+            mask_nonzero = float((soft_mask > 0.5).float().mean().item())
+            print(
+                f"[DA_FLUX2] Inpaint mask coverage: mean={mask_mean * 100:.1f}%, "
+                f">0.5={mask_nonzero * 100:.1f}%, shape={tuple(soft_mask.shape)}"
+            )
+            if mask_mean < 0.001:
+                raise ValueError(
+                    "Inpaint mask is completely empty (0% white). "
+                    "Paint over the area to change in Mask Editor or invert the mask."
+                )
+
             latent_mask = comfy.utils.common_upscale(
-                px_mask.unsqueeze(1),
+                soft_mask.unsqueeze(1),
                 width // 16,
                 height // 16,
                 "bilinear",
                 "disabled",
             ).squeeze(1)
+            print(f"[DA_FLUX2] Inpaint latent_mask shape={tuple(latent_mask.shape)}, min={float(latent_mask.min()):.3f}, max={float(latent_mask.max()):.3f}")
 
-            inpaint_ctx = (base_img, px_mask)
+            inpaint_ctx = (base_img, soft_mask)
 
         model = self._load_unet(unet_name, weight_dtype)
         clip = self._load_clip(clip_name)
@@ -846,7 +886,14 @@ class Flux2AllInOneNode:
         else:
             negative = nodes.ConditioningZeroOut().zero_out(positive)[0]
 
-        reference_latents = self._encode_references(vae, image_1=image_1, image_2=image_2)
+        if inpaint_ctx is not None:
+            # Skip anchoring masked area to original image_1; keep image_2 if connected
+            print("[DA_FLUX2] Inpaint mode: skipping image_1 reference_latents (using image_2 only if provided)")
+            reference_latents = self._encode_references(vae, image_1=None, image_2=image_2)
+        else:
+            reference_latents = self._encode_references(vae, image_1=image_1, image_2=image_2)
+
+        print(f"[DA_FLUX2] Reference latents count: {len(reference_latents)}")
         positive = self._apply_reference_latents(positive, reference_latents)
         negative = self._apply_reference_latents(negative, reference_latents)
 
@@ -867,7 +914,7 @@ class Flux2AllInOneNode:
                 batch_size=batch_size,
             )
 
-        print("[DA_FLUX2] Sampling...")
+        print(f"[DA_FLUX2] Sampling... latent shape={tuple(latent_dict['samples'].shape)}, has_noise_mask={'noise_mask' in latent_dict}")
         sampled_latent = nodes.common_ksampler(
             model,
             seed,
@@ -893,10 +940,12 @@ class Flux2AllInOneNode:
                 * (1.0 - keep_mask[:, y:y + src_h, x:x + src_w, :])
                 + src.to(decoded) * keep_mask[:, y:y + src_h, x:x + src_w, :]
             )
+            print("[DA_FLUX2] Outpaint blend applied.")
         elif inpaint_ctx is not None:
-            base_img, px_mask = inpaint_ctx
-            m = px_mask.unsqueeze(-1).to(decoded.device)
+            base_img, soft_mask = inpaint_ctx
+            m = soft_mask.unsqueeze(-1).to(decoded.device)
             decoded = (decoded * m + base_img.to(decoded) * (1.0 - m)).clamp(0.0, 1.0)
+            print("[DA_FLUX2] Inpaint soft-mask blend applied.")
 
-        print("[DA_FLUX2] Generation completed.")
+        print("[DA_FLUX2] === DONE ===")
         return (decoded,)
