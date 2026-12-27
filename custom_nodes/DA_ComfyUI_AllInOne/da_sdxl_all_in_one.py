@@ -131,7 +131,8 @@ class SDXLAllInOneNode:
 
     DESCRIPTION = (
         "DA_SDXL image generation, img2img, inpainting, and outpainting "
-        "using standard SDXL checkpoints with optional VAE override, LoRA, and presets.json."
+        "using standard SDXL checkpoints with optional VAE override, LoRA, "
+        "clothes, aurora, backgrounds, and presets.json."
     )
 
     def __init__(self):
@@ -163,6 +164,8 @@ class SDXLAllInOneNode:
         hair_keys = _get_preset_keys("hair_styles", ["none"])
         piercing_keys = _get_preset_keys("body_piercing", ["none"])
         clothes_keys = _get_preset_keys("clothes", ["none"])
+        aurora_keys = _get_preset_keys("aurora", ["none"])
+        background_keys = _get_preset_keys("backgrounds", ["none"])
 
         return {
             "required": {
@@ -232,6 +235,16 @@ class SDXLAllInOneNode:
                 "clothes_preset": (
                     clothes_keys,
                     {"default": clothes_keys[0]},
+                ),
+
+                "aurora_preset": (
+                    aurora_keys,
+                    {"default": "none" if "none" in aurora_keys else aurora_keys[0]},
+                ),
+
+                "background_preset": (
+                    background_keys,
+                    {"default": "none" if "none" in background_keys else background_keys[0]},
                 ),
 
                 # --- Prompt ---
@@ -508,6 +521,8 @@ class SDXLAllInOneNode:
         hair_style,
         body_piercing,
         clothes_preset,
+        aurora_preset,
+        background_preset,
         prompt,
         size_mode,
         scale,
@@ -544,6 +559,8 @@ class SDXLAllInOneNode:
             ("hair_styles", hair_style),
             ("body_piercing", body_piercing),
             ("clothes", clothes_preset),
+            ("aurora", aurora_preset),
+            ("backgrounds", background_preset),
         ):
             if value != "none":
                 text = _get_preset_text(category, value)
@@ -565,7 +582,8 @@ class SDXLAllInOneNode:
         print(
             f"[DA_SDXL] Presets: retouch={retouch_preset}, style={style_preset}, "
             f"cam={camera_angle}, rot={subject_rotation}, hair={hair_style}, "
-            f"piercing={body_piercing}, clothes={clothes_preset}"
+            f"piercing={body_piercing}, clothes={clothes_preset}, "
+            f"aurora={aurora_preset}, background={background_preset}"
         )
         print(
             f"[DA_SDXL] Params: steps={steps} | cfg={cfg} | denoise={denoise} | "

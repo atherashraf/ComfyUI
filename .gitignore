@@ -44,3 +44,7 @@ __pycache__/
 .venv/
 custom_nodes
 /user/__manager/
+
+__pycache__/
+*.pyc
+user/comfyui.db

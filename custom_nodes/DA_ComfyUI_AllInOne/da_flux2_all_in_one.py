@@ -185,7 +185,7 @@ class Flux2AllInOneNode:
     DESCRIPTION = (
         "DA_FLUX2 image generation, editing, face/hair/makeup reference swapping, "
         "skin retouching, camera angles, subject rotation, hair styles, piercings, "
-        "and clothes (via presets.json)."
+        "clothes, aurora, and backgrounds (via presets.json)."
     )
 
     def __init__(self):
@@ -212,6 +212,8 @@ class Flux2AllInOneNode:
         hair_keys = _get_preset_keys("hair_styles", ["none"])
         piercing_keys = _get_preset_keys("body_piercing", ["none"])
         clothes_keys = _get_preset_keys("clothes", ["none"])
+        aurora_keys = _get_preset_keys("aurora", ["none"])
+        background_keys = _get_preset_keys("backgrounds", ["none"])
 
         return {
             "required": {
@@ -300,6 +302,16 @@ class Flux2AllInOneNode:
                 "clothes_preset": (
                     clothes_keys,
                     {"default": clothes_keys[0]},
+                ),
+
+                "aurora_preset": (
+                    aurora_keys,
+                    {"default": "none" if "none" in aurora_keys else aurora_keys[0]},
+                ),
+
+                "background_preset": (
+                    background_keys,
+                    {"default": "none" if "none" in background_keys else background_keys[0]},
                 ),
 
                 # --- Prompt ---
@@ -689,6 +701,8 @@ class Flux2AllInOneNode:
         hair_style,
         body_piercing,
         clothes_preset,
+        aurora_preset,
+        background_preset,
         prompt,
         size_mode,
         scale,
@@ -730,6 +744,8 @@ class Flux2AllInOneNode:
             ("hair_styles", hair_style),
             ("body_piercing", body_piercing),
             ("clothes", clothes_preset),
+            ("aurora", aurora_preset),
+            ("backgrounds", background_preset),
         ):
             if value != "none":
                 text = _get_preset_text(category, value)
@@ -752,7 +768,8 @@ class Flux2AllInOneNode:
         print(
             f"[DA_FLUX2] Presets: img2_role={image_2_role}, retouch={retouch_preset}, "
             f"style={style_preset}, cam={camera_angle}, rot={subject_rotation}, "
-            f"hair={hair_style}, piercing={body_piercing}, clothes={clothes_preset}"
+            f"hair={hair_style}, piercing={body_piercing}, clothes={clothes_preset}, "
+            f"aurora={aurora_preset}, background={background_preset}"
         )
         print(
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "
