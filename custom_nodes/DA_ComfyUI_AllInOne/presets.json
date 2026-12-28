@@ -42,7 +42,10 @@
     "forest": "dense forest, dappled sunlight, natural textures ",
     "desert": "vast desert landscape, golden sand dunes, harsh sunlight ",
     "space": "outer space scene, stars, planets, and cosmic phenomena ",
-    "underwater": "underwater scene, marine life, and aquatic environment "
+    "underwater": "underwater scene, marine life, and aquatic environment ",
+    "raining_street": "rainy city street, reflections, wet surfaces, moody atmosphere ",
+    "raining_garden": "rainy garden scene, lush greenery, raindrops on leaves, soft lighting ",
+    "pond_flower": "serene pond with blooming flowers, calm water reflections, natural lighting "
   },
   "camera_angles": {
     "none": "",
@@ -63,14 +66,18 @@
     "camera_tracking": "camera tracking the subject's movement, maintaining focus and framing while following their motion through the scene ",
     "camera_dolly": "camera mounted on a dolly, moving smoothly along a track to follow the subject or reveal the scene, creating cinematic motion and depth ",
     "camera_crane": "camera mounted on a crane or jib, allowing for sweeping vertical and horizontal movements, capturing dynamic angles and perspectives ",
-    "camera_handheld": "handheld camera shot, creating a natural, immersive, and   slightly unstable perspective for a documentary or action feel ",
-    "camera_drone": "drone camera shot, capturing aerial perspectives and wide landscapes from    above, providing a unique viewpoint and scale ",
+    "camera_handheld": "handheld camera shot, creating a natural, immersive, and slightly unstable perspective for a documentary or action feel ",
+    "camera_drone": "drone camera shot, capturing aerial perspectives and wide landscapes from above, providing a unique viewpoint and scale ",
     "bird_eye_view": "bird's-eye view, capturing the scene from directly above for a unique perspective and spatial understanding ",
     "worm_eye_view": "worm's-eye view, capturing the scene from a low angle close to the ground, emphasizing height and scale ",
     "overhead_shot": "overhead shot, capturing the scene from directly above, providing a comprehensive view of the subject and surroundings ",
-    "tracking_shot": "tracking shot, following the subject's movement smoothly through the scene  with a steady camera, maintaining focus and framing ",
-    "dolly_zoom": "dolly zoom shot, simultaneously moving the camera closer or further  from the subject while adjusting the zoom to create a dramatic perspective effect, often used for tension or emphasis ",
-    "rack_focus": "rack focus shot, shifting the focus between subjects or objects in the scene to guide the viewer's attention and create depth, often used for storytelling or dramatic effect "
+    "tracking_shot": "tracking shot, following the subject's movement smoothly through the scene with a steady camera, maintaining focus and framing ",
+    "dolly_zoom": "dolly zoom shot, simultaneously moving the camera closer or further from the subject while adjusting the zoom to create a dramatic perspective effect, often used for tension or emphasis ",
+    "rack_focus": "rack focus shot, shifting the focus between subjects or objects in the scene to guide the viewer's attention and create depth, often used for storytelling or dramatic effect ",
+    "correct_perspective": "straighten perspective distortion, perfectly aligned vertical and horizontal lines, architectural tilt-shift lens correction, level horizon, geometrically accurate straight edges ",
+    "deskew_flatten": "deskew and flatten image completely, remove angle tilt and trapezoidal distortion, perfectly rectangular flat front-facing orthographic view, parallel top bottom and side edges ",
+    "dewarp_lens": "remove wide-angle barrel distortion and pincushion warp, rectilinear lens correction, straighten curved lines into true straight geometry, natural undistorted proportions ",
+    "document_scan_ortho": "top-down orthographic flat scan, zero perspective tilt, zero skew, zero page curl or warp, crisp flat 2D alignment with perfectly parallel grid lines and sharp edges "
   },
   "subject_rotation": {
     "none": "",
@@ -118,8 +125,9 @@
     "pubic hair": "subject facing forward with a view emphasizing the pubic hair area, keeping the face and pose natural ",
     "side_pubic_hair": "subject turned slightly to the side with a view emphasizing the pubic hair area, maintaining a natural pose and facial expression ",
     "rear_pubic_hair": "subject turned away with a view emphasizing the pubic hair area, highlighting the back and shoulders while keeping the face and pose natural ",
-    "rear_bare_genitals": "subject turned away with a view emphasizing the bare genitals, highlighting the back and shoulders while keeping the face and pose natural "
-
+    "rear_bare_genitals": "subject turned away with a view emphasizing the bare genitals, highlighting the back and shoulders while keeping the face and pose natural ",
+    "nipple_patches": "subject facing forward with a view emphasizing the nipple patches, keeping the face and pose natural ",  
+    "nipple_pasties": "subject facing forward with a view emphasizing the nipple pasties, keeping the face and pose natural "
 
   },
   "hair_styles": {
@@ -145,7 +153,12 @@
     "lip_stud": "add a small realistic lip stud piercing on the lower lip border, blending naturally with skin and lighting ",
     "eyebrow_piercing": "add a small realistic curved barbell eyebrow piercing on the outer brow arch, naturally shaded ",
     "ear_multiple_studs": "add multiple small realistic metallic ear stud piercings along the earlobe and helix, matching scene lighting ",
-    "belly_button_ring": "add a realistic silver belly button navel piercing ring with a small subtle gem, matching skin tone, contour, and natural shadow "
+    "belly_button_ring": "add a realistic silver belly button navel piercing ring with a small subtle gem, matching skin tone, contour, and natural shadow ",
+    "tongue_barbell": "add a realistic metallic tongue barbell piercing with subtle reflection and natural tongue curvature, keeping the mouth closed or slightly open as appropriate  ",
+    "nipple_piercing": "add a realistic metallic nipple barbell or ring piercing with subtle reflection and natural skin contour, keeping the chest area natural and unaltered ", 
+    "belly_button_dangle": "add a realistic dangling belly button navel piercing with a small charm or gem, naturally integrated with skin lighting and shadow ", 
+    "ear_cuff": "add a realistic metallic ear cuff piercing wrapping around the outer ear cartilage, naturally shaded and integrated with the ear's shape and lighting ",
+    "nipple_ring": "add a realistic metallic nipple ring piercing with subtle reflection and natural skin contour, keeping the chest area natural and unaltered "
   },
   "clothes": {
     "none": "",
