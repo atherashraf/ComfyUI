@@ -132,7 +132,7 @@ class SDXLAllInOneNode:
     DESCRIPTION = (
         "DA_SDXL image generation, img2img, inpainting, and outpainting "
         "using standard SDXL checkpoints with optional VAE override, LoRA, "
-        "clothes, aurora, backgrounds, and presets.json."
+        "styles, style modes, clothes, aurora, backgrounds, and presets.json."
     )
 
     def __init__(self):
@@ -159,6 +159,7 @@ class SDXLAllInOneNode:
 
         retouch_keys = _get_preset_keys("retouch", ["none"])
         style_keys = _get_preset_keys("styles", ["none"])
+        style_mode_keys = _get_preset_keys("style_mode", ["none"])
         camera_keys = _get_preset_keys("camera_angles", ["none"])
         rotation_keys = _get_preset_keys("subject_rotation", ["none"])
         hair_keys = _get_preset_keys("hair_styles", ["none"])
@@ -210,6 +211,11 @@ class SDXLAllInOneNode:
                 "style_preset": (
                     style_keys,
                     {"default": style_keys[0]},
+                ),
+
+                "style_mode": (
+                    style_mode_keys,
+                    {"default": "none" if "none" in style_mode_keys else style_mode_keys[0]},
                 ),
 
                 "camera_angle": (
@@ -516,6 +522,7 @@ class SDXLAllInOneNode:
         operation,
         retouch_preset,
         style_preset,
+        style_mode,
         camera_angle,
         subject_rotation,
         hair_style,
@@ -554,6 +561,7 @@ class SDXLAllInOneNode:
         for category, value in (
             ("retouch", retouch_preset),
             ("styles", style_preset),
+            ("style_mode", style_mode),
             ("camera_angles", camera_angle),
             ("subject_rotation", subject_rotation),
             ("hair_styles", hair_style),
@@ -581,8 +589,8 @@ class SDXLAllInOneNode:
         )
         print(
             f"[DA_SDXL] Presets: retouch={retouch_preset}, style={style_preset}, "
-            f"cam={camera_angle}, rot={subject_rotation}, hair={hair_style}, "
-            f"piercing={body_piercing}, clothes={clothes_preset}, "
+            f"style_mode={style_mode}, cam={camera_angle}, rot={subject_rotation}, "
+            f"hair={hair_style}, piercing={body_piercing}, clothes={clothes_preset}, "
             f"aurora={aurora_preset}, background={background_preset}"
         )
         print(
