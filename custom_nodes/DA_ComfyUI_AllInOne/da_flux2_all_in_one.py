@@ -183,7 +183,7 @@ class Flux2AllInOneNode:
     CATEGORY = "DA_FLUX2"
 
     DESCRIPTION = (
-        "DA_FLUX2 image generation, editing, face/hair/makeup reference swapping, "
+        "DA_FLUX2 text-to-image, image editing, face/hair/makeup reference swapping, "
         "skin retouching, camera angles, subject rotation, hair styles, piercings, "
         "clothes, aurora, and backgrounds (via presets.json)."
     )
@@ -260,7 +260,7 @@ class Flux2AllInOneNode:
 
                 # --- Operation & Presets (All above prompt) ---
                 "operation": (
-                    ["generate_edit", "outpaint", "inpaint", "resize", "crop_resize"],
+                    ["text2img", "generate_edit", "outpaint", "inpaint", "resize", "crop_resize"],
                     {"default": "generate_edit"},
                 ),
 
@@ -721,17 +721,20 @@ class Flux2AllInOneNode:
         mask=None,
         negative_prompt="",
     ):
-        width, height = self._resolve_dimensions(
-            size_mode=size_mode,
-            width=width,
-            height=height,
-            scale=scale,
-            image_1=image_1,
-        )
+        if operation == "text2img":
+            width, height = _snap_to_16(width), _snap_to_16(height)
+        else:
+            width, height = self._resolve_dimensions(
+                size_mode=size_mode,
+                width=width,
+                height=height,
+                scale=scale,
+                image_1=image_1,
+            )
 
         # Compose prompt prefixes from presets.json
         prefixes = []
-        if image_2 is not None and image_2_role != "general_reference":
+        if operation != "text2img" and image_2 is not None and image_2_role != "general_reference":
             role_prefix = _get_preset_text("image_2_roles", image_2_role)
             if role_prefix:
                 prefixes.append(role_prefix.strip())
@@ -777,7 +780,7 @@ class Flux2AllInOneNode:
         )
         print(f"[DA_FLUX2] Final prompt ({len(prompt)} chars): {prompt[:200]}{'...' if len(prompt) > 200 else ''}")
 
-        if operation != "generate_edit" and image_1 is None:
+        if operation not in ("generate_edit", "text2img") and image_1 is None:
             raise ValueError(f"Connect image_1 for operation '{operation}'.")
 
         if operation in ("resize", "crop_resize"):
@@ -903,7 +906,10 @@ class Flux2AllInOneNode:
         else:
             negative = nodes.ConditioningZeroOut().zero_out(positive)[0]
 
-        if inpaint_ctx is not None:
+        if operation == "text2img":
+            print("[DA_FLUX2] text2img mode: ignoring image_1/image_2 reference_latents")
+            reference_latents = []
+        elif inpaint_ctx is not None:
             # Skip anchoring masked area to original image_1; keep image_2 if connected
             print("[DA_FLUX2] Inpaint mode: skipping image_1 reference_latents (using image_2 only if provided)")
             reference_latents = self._encode_references(vae, image_1=None, image_2=image_2)
