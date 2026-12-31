@@ -36,15 +36,29 @@ def _load_presets() -> dict:
     return _PRESETS_CACHE["data"]
 
 
+def _flatten_preset_dict(data: dict, prefix: str = "") -> dict[str, str]:
+    """Flatten nested preset dicts into {'group/item': 'prompt text'}."""
+    flat = {}
+    for k, v in data.items():
+        full_key = f"{prefix}/{k}" if prefix else k
+        if isinstance(v, dict):
+            flat.update(_flatten_preset_dict(v, full_key))
+        else:
+            flat[full_key] = str(v or "")
+    return flat
+
+
 def _get_preset_keys(category: str, fallback: list[str]) -> list[str]:
     data = _load_presets().get(category, {})
-    return list(data.keys()) if isinstance(data, dict) and data else fallback
+    if isinstance(data, dict) and data:
+        return list(_flatten_preset_dict(data).keys())
+    return fallback
 
 
 def _get_preset_text(category: str, key: str) -> str:
     data = _load_presets().get(category, {})
     if isinstance(data, dict):
-        return str(data.get(key, "") or "")
+        return _flatten_preset_dict(data).get(key, "")
     return ""
 
 

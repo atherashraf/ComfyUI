@@ -31,88 +31,218 @@
   },
   "styles": {
     "none": "",
-    "cinematic_portrait": "cinematic portrait, soft directional lighting, shallow depth of field, sharp focus, 85mm lens, realistic skin texture ",
-    "studio_beauty": "high-end studio beauty photography, softbox lighting, crisp catchlights, clean background, commercial retouch ",
-    "improve_existing_color": "enhance and balance the existing colors naturally, improve white balance, dynamic range, and tonal richness, gently deepen blacks and lift muddy shadows without oversaturating or altering the original color palette ",
-    "improve_quality": "ultra-sharp high-resolution photography, fine natural texture recovery, clean micro-contrast, reduced compression artifacts and noise, crisp details, balanced exposure, natural photorealistic finish ",
-    "improve_composition": "enhance the overall composition of the image, improving balance, focus, and visual appeal while maintaining the integrity of the original scene ",
-    "split_screen": "create a split-screen effect, displaying two different views or moments side by side ",
-    "split_kintsugi_style": "Apply a split-face artistic effect directly onto the person, strictly preserving their exact facial identity, features, eyes, nose, lips, expression, pose, and framing. Divide the face vertically straight down the center with a jagged, glowing metallic gold kintsugi seam: transform the left half into cracked matte gray monochrome stone with deep dark fissures and glossy black liquid dripping down the eye, cheek, and neck; keep the right half as warm natural realistic skin accented with scattered delicate gold leaf flakes and sunlit golden rim lighting. ",
-    "disintegrating_flower_petals": "Apply a surreal fine-art disintegration effect onto the subject while strictly preserving their exact facial identity, features, and expression. The edges of the shoulders, hair, and one side of the face dissolve gracefully into swirling delicate flower petals—soft blush pink, crimson, and ivory rose petals drifting away in mid-air with motion blur, soft backlighting, and dreamy shallow depth of field. ",
-    "disintegrating_water_splash": "Transform the edges of the subject into dynamic crystal-clear water and liquid splashes while strictly preserving their exact facial identity, features, and expression. The shoulders, hair, and outer contours break apart into frozen high-speed water droplets, flowing translucent ribbons, and shimmering mist backlit by crisp studio rim lighting against a dark moody background. ",
-    "disintegrating_paper_origami": "Apply a surreal torn-paper collage disintegration effect while strictly preserving the subject's exact facial identity and expression. One side of the face, hair, and shoulders fractures into layered fluttering scraps of aged parchment paper, delicate torn edges, and floating paper confetti with crisp directional shadows and tactile fibrous paper texture. ",
-    "disintegrating_ash_embers": "Apply a dramatic ash-and-ember disintegration effect while strictly preserving the subject's exact facial identity, features, and expression. The edges of the body, hair, and lower cheek crumble and blow away in the wind as dark charcoal ash particles, fine smoke wisps, and glowing orange-red embers illuminating the surrounding air. ",
-    "shattered_glass_mirror": "Apply a surreal shattered-glass portrait effect while strictly preserving the subject's exact facial identity and expression. Floating translucent mirror shards and crisp crystalline glass fragments fracture away from the outer edge of the face and shoulders, catching dramatic prismatic light reflections and sharp specular highlights. ",
-    "liquid_gold_melt": "Apply a surreal metallic liquid-gold effect while strictly preserving the subject's exact facial identity and expression. Streams of glossy molten gold drip and flow across the cheek, hair, and collarbone, breaking into suspended golden droplets and shimmering dust against rich high-contrast chiaroscuro lighting. ",
-    "ink_in_water_double_exposure": "Apply a poetic ink-in-water artistic effect while strictly preserving the subject's exact facial identity and expression. The outer edges of the hair, shoulders, and silhouette dissolve into billowing clouds of black and deep indigo watercolor ink dispersing softly through clear water, creating ethereal translucent wisps and fine negative space. ",
-    "butterfly_swarm_dissolve": "Apply a magical surreal disintegration effect while strictly preserving the subject's exact facial identity and expression. One side of the shoulders, hair, and contour dissolves into a graceful swirling swarm of delicate glowing butterflies taking flight into the air, soft volumetric light rays, and cinematic depth of field. "
+    "fire": {
+      "transformation": "Transform the outer edges of the subject into spectacular flowing flames while strictly preserving exact facial identity, features, expression, pose, and framing. Hair tips, shoulders, and silhouette gradually dissolve into vibrant orange and golden flames, glowing fire trails, floating sparks, and delicate embers. Dramatic cinematic lighting, realistic fire simulation.",
+      "phoenix": "Create a majestic phoenix-inspired transformation while preserving exact facial identity and expression. Flowing golden-orange flames form elegant feather-like shapes around the shoulders and behind the head, with fiery wings and glowing embers. Epic cinematic atmosphere.",
+      "blue_fire": "Transform the outer silhouette into mesmerizing electric blue flames while preserving exact facial identity and expression. Flowing cyan and deep sapphire flames, luminous blue embers, delicate smoke trails, and glowing particles. Dramatic cool-toned cinematic lighting.",
+      "flaming_body_aura": "Surround the entire subject with spectacular flowing fire while preserving exact facial identity, hairstyle, clothing, body proportions, pose, and framing. Realistic orange, golden, and deep red flames gracefully wrap around the entire body, flowing upward from the feet along the legs, waist, arms, and shoulders. Add dancing flames, glowing embers, floating sparks, and subtle heat distortion. Keep the face clearly visible.",
+      "body_outline": "Create a spectacular full-body outline made entirely of glowing flames. Preserve exact facial identity, clothing, pose, and proportions. Bright golden-orange fire traces the complete outer contour of the body, with dynamic flame tongues extending outward, floating sparks, and glowing embers.",
+      "wings_aura": "Surround the subject with enormous flowing fiery wings extending from behind the shoulders. Preserve exact facial identity, clothing, pose, and body proportions. Beautiful orange and golden flames form elegant feather-like structures, with glowing embers and sparks.",
+      "half_body": "Create a dramatic half-fire body transformation while preserving exact facial identity, facial features, expression, pose, clothing, and framing. Transform exactly one vertical half of the body into realistic flowing orange and golden flames, glowing embers, fiery textures, and luminous sparks. Keep the opposite half completely natural and photorealistic. Create a seamless transition between both halves.",
+      "semi_integration": "Integrate realistic flames into selected areas of the subject's body while preserving exact facial identity, expression, pose, and anatomy. The shoulders, arms, waist, and outer silhouette partially transform into flowing golden-orange flames, glowing embers, and delicate sparks. Maintain a natural balance between realistic human appearance and elemental fire.",
+      "lower_body": "Transform the lower half of the subject into flowing flames while preserving the exact face, upper body, clothing, and identity. Begin the transformation around the waist, gradually transitioning the legs and lower silhouette into dynamic orange and golden fire, glowing embers, and swirling sparks.",
+      "arm_transformation": "Transform one arm into a flowing fire sculpture while preserving exact identity, facial features, pose, and remaining anatomy. The arm gradually transitions from realistic skin into luminous orange and golden flames, with realistic fire movement, floating sparks, and glowing embers."
+    },
+    "water": {
+      "splash_portrait": "Create a dynamic water-inspired portrait while preserving exact facial identity, features, expression, and pose. Crystal-clear water splashes curve artistically around the shoulders and hair, forming suspended droplets, flowing ribbons, and translucent liquid waves. Realistic water refraction and cinematic studio lighting.",
+      "waterfall_transformation": "Transform the outer silhouette into flowing cascading water while preserving exact facial identity and expression. Hair edges and shoulders blend into elegant waterfalls, translucent streams, suspended droplets, and flowing liquid ribbons.",
+      "half_body": "Create a surreal half-water body transformation while preserving exact facial identity, facial features, expression, pose, clothing, and framing. Transform exactly one vertical half of the body into crystal-clear flowing water, with translucent liquid surfaces, suspended droplets, flowing water streams, and elegant splashes. Keep the other half completely natural and photorealistic. Create a seamless artistic transition.",
+      "semi_integration": "Integrate flowing water naturally into selected portions of the subject's body while preserving exact facial identity, expression, pose, and appearance. Parts of the arms, shoulders, waist, and hair gradually merge with translucent water ribbons, liquid streams, and suspended droplets. Maintain a balanced mixture of realistic human anatomy and flowing water.",
+      "body_dissolve": "Transform the lower half of the subject's body into flowing water while preserving the upper body, face, and identity. The transformation begins around the waist, gradually dissolving into cascading translucent liquid streams, crystal-clear splashes, floating droplets, and flowing water ribbons.",
+      "arm_transformation": "Transform one arm into beautifully flowing crystal-clear water while preserving exact facial identity, body proportions, pose, and remaining anatomy. The arm gradually transitions from natural skin into translucent liquid, with flowing streams, delicate splashes, suspended droplets, and realistic water refraction."
+    },
+    "ice": {
+      "crystal": "Apply an elegant frozen crystal transformation while preserving exact facial identity and expression. Delicate ice crystals grow along the outer hair and shoulders, gradually dissolving the silhouette into floating crystalline snowflakes, translucent frozen shards, and sparkling frost particles. Cool blue lighting and realistic ice textures.",
+      "half_body": "Transform exactly one half of the subject's body into translucent frozen ice while preserving exact facial identity, expression, pose, and clothing. Create intricate crystalline structures, frosted textures, delicate snowflakes, and beautiful blue-white light reflections. The opposite half remains completely realistic."
+    },
+    "energy_and_smoke": {
+      "lightning_energy": "Create a dramatic electric energy transformation while preserving exact facial identity and expression. The outer silhouette dissolves into elegant branching electric blue and violet lightning arcs, glowing energy particles, and luminous electrical trails. High-energy cinematic atmosphere.",
+      "smoke_transformation": "Transform the outer edges of the subject into elegant swirling smoke while preserving exact facial identity and expression. Soft black, silver, and white smoke trails flow around the hair and shoulders, gradually dissolving into atmospheric wisps and delicate particles. Moody cinematic lighting.",
+      "half_smoke_body": "Transform one half of the subject's silhouette into elegant flowing smoke while preserving exact facial identity, expression, pose, and remaining anatomy. Create layered black, silver, and translucent smoke formations, delicate atmospheric wisps, and soft swirling trails. The opposite half remains completely realistic."
+    },
+    "materials_and_disintegration": {
+      "half_stone_body": "Transform one half of the subject into a beautifully detailed natural stone sculpture while preserving exact facial identity and expression. Include realistic marble textures, fine mineral veins, subtle cracks, and sculptural details. Keep the opposite half photorealistic.",
+      "half_liquid_gold_body": "Transform one half of the subject's body into luxurious flowing metallic gold while preserving exact facial identity, expression, and pose. Create glossy molten gold surfaces, realistic metallic reflections, flowing liquid streams, and suspended golden droplets. Keep the opposite half natural and photorealistic.",
+      "half_crystal_body": "Transform one half of the subject into a magnificent crystalline structure while preserving exact facial identity and expression. Create translucent gemstone surfaces, intricate geometric crystal formations, sparkling facets, and colorful refracted light. Keep the other half completely natural.",
+      "liquid_gold_melt": "Apply a surreal metallic liquid-gold effect while preserving exact facial identity and expression. Streams of glossy molten gold drip and flow across the cheek, hair, and shoulders, breaking into suspended golden droplets and shimmering dust.",
+      "shattered_glass_mirror": "Apply a surreal shattered-glass portrait effect while preserving exact facial identity and expression. Floating translucent mirror shards and crisp crystalline glass fragments fracture away from the outer edge of the face and shoulders, catching dramatic prismatic light reflections.",
+      "disintegrating_ash_embers": "Apply a dramatic ash-and-ember disintegration effect while preserving exact facial identity, features, and expression. The edges of the body and hair crumble into dark charcoal ash particles, fine smoke wisps, and glowing orange-red embers."
+    },
+    "elemental_templates": {
+      "semi_integration": "Apply a sophisticated semi-elemental transformation to the subject while preserving exact facial identity, facial features, expression, pose, clothing, and framing. Transform approximately 30-50 percent of the selected body area into the requested visual element. Maintain a realistic human appearance on the remaining areas. Create a seamless organic transition between human anatomy and the transformed material, with realistic textures, natural lighting interactions, and detailed particle effects. Avoid covering or distorting the face.",
+      "half_integration": "Transform exactly 50 percent of the selected body area into the requested visual element while preserving exact facial identity, expression, pose, clothing, and anatomy. Keep the remaining half completely realistic. Create a clear but seamless transition between the human form and the transformed element.",
+      "body_aura": "Surround the entire subject with the requested visual element while preserving exact facial identity, hairstyle, clothing, body proportions, and pose. Create realistic flowing elemental effects around the complete body without replacing or obscuring the subject.",
+      "body_dissolve": "Gradually dissolve the selected body areas into the requested visual element while preserving exact facial identity and expression. Create a smooth organic transition from realistic human anatomy into the element, with detailed particles, flowing textures, and realistic lighting.",
+      "arm_transformation": "Transform one selected arm into the requested visual element while preserving exact facial identity, pose, body proportions, and remaining anatomy. Create a gradual organic transition between realistic skin and the transformed material."
+    },
+    "creatures_and_nature": {
+      "snake_wrap_realistic": "Add a realistic coiled serpent gracefully wrapping around the subject's shoulders, neck, and arms while strictly preserving exact facial identity, features, expression, pose, clothing, and framing. Detailed glistening scales, natural shadows cast onto the skin and clothing, realistic anatomy, and cinematic lighting. ",
+      "snake_wrap_golden": "Add an ornate metallic golden serpent gracefully coiling around the subject's shoulders and arms while strictly preserving exact facial identity, features, expression, pose, and clothing. Shimmering sculpted gold scales catching warm rim highlights, dramatic high-contrast studio lighting. ",
+      "snake_wrap_neon_energy": "Add a translucent glowing serpent formed of swirling cyan and emerald energy coiling gracefully around the subject's silhouette while strictly preserving exact facial identity, expression, and pose. Subtle luminous glow cast onto nearby skin and fabric, moody dark atmosphere. ",
+      "vine_and_thorns_wrap": "Wrap delicate dark botanical vines, tiny leaves, and subtle blooming flowers organically around the subject's shoulders, arms, and silhouette while strictly preserving exact facial identity, features, expression, and clothing. Natural depth, soft shadows, and fine-art editorial lighting. ",
+      "dragon_mist_wrap": "Surround the subject's shoulders and back with a majestic swirling dragon silhouette formed from dark smoke and glowing golden embers while strictly preserving exact facial identity, expression, and pose. Epic cinematic atmosphere and rim lighting. ",
+      "butterfly_swarm_wrap": "Surround the subject's shoulders and outer silhouette with a graceful swirling swarm of delicate glowing butterflies taking flight while strictly preserving exact facial identity, expression, pose, and clothing. Soft volumetric light rays and dreamy shallow depth of field. "
+    }
   },
-  "style_mode": {
+"style_mode": {
     "none": "",
-    "dissolve_right": "dissolving and dispersing smoothly toward the right side of the frame, clean intact subject on the left, particles drifting right with natural motion blur ",
-    "dissolve_left": "dissolving and dispersing smoothly toward the left side of the frame, clean intact subject on the right, particles drifting left with natural motion blur ",
-    "dissolve_upward": "dissolving and floating upward into the air above the shoulders and head, rising particles fading softly into the background ",
-    "dark_studio_bg": "set against a clean dark matte charcoal-black studio background for crisp high-contrast separation, subtle rim lighting around the subject and floating particles ",
-    "dissolve_right_dark_studio": "dissolving and dispersing smoothly toward the right side of the frame with motion blur, set against a clean dark matte charcoal-black studio background for dramatic high-contrast separation and crisp rim lighting ",
-    "dissolve_left_dark_studio": "dissolving and dispersing smoothly toward the left side of the frame with motion blur, set against a clean dark matte charcoal-black studio background for dramatic high-contrast separation and crisp rim lighting ",
-    "soft_bright_studio": "set against a clean soft off-white bright studio background, airy high-key lighting, delicate floating shadows "
+    "dissolve": {
+      "right": "dissolving and dispersing smoothly toward the right side of the frame, clean intact subject on the left, particles drifting right with natural motion blur ",
+      "left": "dissolving and dispersing smoothly toward the left side of the frame, clean intact subject on the right, particles drifting left with natural motion blur ",
+      "upward": "dissolving and floating upward into the air above the shoulders and head, rising particles fading softly into the background ",
+      "half_right": "one half of the subject remains completely intact while the opposite half gradually dissolves into fine particles drifting toward the right, smooth transition along the centerline ",
+      "half_left": "one half of the subject remains completely intact while the opposite half gradually dissolves into fine particles drifting toward the left, smooth transition along the centerline ",
+      "half_upward": "the lower half of the subject remains intact while the upper half gradually dissolves into delicate particles floating upward, seamless transition around the waist and torso "
+    },
+    "backgrounds": {
+      "dark_studio_bg": "set against a clean dark matte charcoal-black studio background for crisp high-contrast separation, subtle rim lighting around the subject and floating particles ",
+      "dissolve_right_dark_studio": "dissolving and dispersing smoothly toward the right side of the frame with motion blur, set against a clean dark matte charcoal-black studio background for dramatic high-contrast separation and crisp rim lighting ",
+      "dissolve_left_dark_studio": "dissolving and dispersing smoothly toward the left side of the frame with motion blur, set against a clean dark matte charcoal-black studio background for dramatic high-contrast separation and crisp rim lighting ",
+      "soft_bright_studio": "set against a clean soft off-white bright studio background, airy high-key lighting, delicate floating shadows ",
+      "environmental_blend": "blend the subject naturally into a complementary environment with matching perspective, lighting, shadows and atmospheric depth "
+    },
+    "split_50_50": {
+      "vertical": "a precise 50/50 vertical composition split down the center, left and right halves featuring distinctly different visual treatments while maintaining the same subject, pose, proportions and framing ",
+      "horizontal": "a precise 50/50 horizontal composition split across the center, upper and lower halves featuring distinctly different visual treatments with a clean balanced transition ",
+      "diagonal": "a dramatic diagonal 50/50 split across the subject, two contrasting visual treatments meeting along a smooth diagonal boundary, preserving facial identity and body proportions ",
+      "center_blend": "two contrasting visual styles blend together from the center of the subject, creating a balanced 50/50 transition with realistic lighting and consistent anatomy ",
+      "soft_transition": "a balanced 50/50 blend between two visual treatments, joined by a soft gradual transition rather than a hard dividing line "
+    },
+    "body_placement": {
+      "upper_body": "apply the visual transformation only to the upper body, keeping the lower body completely natural and unchanged, smooth realistic integration ",
+      "lower_body": "apply the visual transformation only to the lower body, keeping the upper body completely natural and unchanged, smooth realistic integration ",
+      "left_body": "apply the visual transformation only to the left half of the subject, preserving the right half completely natural, with a smooth realistic transition ",
+      "right_body": "apply the visual transformation only to the right half of the subject, preserving the left half completely natural, with a smooth realistic transition ",
+      "half_face": "apply the visual transformation to exactly one half of the face, keeping the other half natural and unchanged, precise symmetrical split and preserved facial identity ",
+      "half_body": "apply the transformation to approximately 50 percent of the body, blending naturally into the untouched half with a clearly visible but seamless boundary "
+    },
+    "effects": {
+      "double_exposure": "artistic double exposure combining the subject with a complementary visual scene, layered transparencies, controlled contrast and preserved facial identity ",
+      "floating_particles": "surround the subject with delicate floating particles, subtle glowing dust and atmospheric visual elements, naturally integrated with the lighting ",
+      "energy_outline": "trace the subject's complete silhouette with a luminous energy outline, subtle glow extending around the entire body while preserving natural details "
+    }
   },
 "aurora": {
     "none": "",
-    "fire": "dramatic aurora borealis in the night sky, vibrant glowing green and purple ribbons of light dancing above the horizon, casting subtle colored reflections ",
-    "lightning": "intense aurora storm in the night sky, swirling electric violet and cyan light ribbons combined with dynamic lightning strikes illuminating the clouds ",
-    "flower": "ethereal aurora borealis glowing softly in the twilight sky over a serene field of blooming flowers, dreamy pastel light reflections ",
-    "green_curtain_sky": "classic emerald green aurora borealis curtains shimmering high in a crystal-clear starry night sky, natural long-exposure photography ",
-    "pink_purple_ribbon": "vivid magenta, violet, and deep blue aurora borealis sweeping smoothly across the night sky in wide glowing arcs, crisp stars visible behind ",
-    "crimson_solar_storm": "rare deep crimson and fiery orange-red aurora borealis lighting up the dark sky during a powerful solar storm, dramatic moody glow ",
-    "golden_cosmic_aurora": "surreal warm golden and amber aurora ribbons flowing through a dark indigo night sky, sparkling cosmic stardust and ethereal volumetric glow ",
-    "body_wrap_neon": "luminous swirling aurora-like energy ribbons in cyan, violet, and emerald green gracefully wrapping around the subject's shoulders and silhouette, casting soft colorful rim light on the skin ",
-    "portrait_halo_glow": "soft ethereal aurora light wisps in pastel pink, blue, and teal floating gently behind the subject's head and hair like a glowing atmospheric halo "
+    "sky": {
+      "fire": "dramatic aurora borealis in the night sky, vibrant glowing green and purple ribbons of light dancing above the horizon, casting subtle colored reflections ",
+      "lightning": "intense aurora storm in the night sky, swirling electric violet and cyan light ribbons combined with dynamic lightning strikes illuminating the clouds ",
+      "flower": "ethereal aurora borealis glowing softly in the twilight sky over a serene field of blooming flowers, dreamy pastel light reflections ",
+      "green_curtain_sky": "classic emerald green aurora borealis curtains shimmering high in a crystal-clear starry night sky, natural long-exposure photography ",
+      "pink_purple_ribbon": "vivid magenta, violet, and deep blue aurora borealis sweeping smoothly across the night sky in wide glowing arcs, crisp stars visible behind ",
+      "crimson_solar_storm": "rare deep crimson and fiery orange-red aurora borealis lighting up the dark sky during a powerful solar storm, dramatic moody glow ",
+      "golden_cosmic_aurora": "surreal warm golden and amber aurora ribbons flowing through a dark indigo night sky, sparkling cosmic stardust and ethereal volumetric glow ",
+      "rainbow": "spectacular multicolored aurora borealis with flowing ribbons of emerald, cyan, violet, magenta, gold and crimson across a star-filled night sky ",
+      "dual_color": "two-tone aurora borealis featuring luminous teal and violet ribbons intertwined across the night sky, balanced color distribution and soft atmospheric glow ",
+      "triple_color": "three complementary aurora color bands in emerald green, electric blue and vivid violet flowing gracefully across a dark starry sky ",
+      "fire_ice": "dramatic contrast of warm fiery crimson and golden aurora ribbons blending with cool icy cyan and electric blue atmospheric waves ",
+      "cosmic_storm": "powerful cosmic aurora storm with swirling multicolored energy waves, distant stars, subtle nebula clouds and luminous atmospheric depth ",
+      "ground_reflection": "vibrant multicolored aurora curtains reflected across a calm mirror-like landscape, creating a symmetrical atmospheric scene ",
+      "dreamscape": "surreal dreamlike aurora landscape with luminous pastel ribbons, soft glowing clouds, distant mountains and a magical twilight atmosphere "
+    },
+    "split_50_50": {
+      "aurora_50_50": "a balanced 50/50 composition with two contrasting aurora color schemes occupying separate halves of the scene, vibrant emerald green on one side and luminous pink violet on the other ",
+      "vertical_split": "vertical split aurora sky with emerald green curtains on the left and vivid pink purple ribbons on the right, both blending naturally near the center ",
+      "horizontal_split": "horizontal 50/50 aurora composition, deep blue and violet atmospheric glow above with vibrant emerald and turquoise aurora ribbons below ",
+      "diagonal_split": "diagonal 50/50 split of contrasting aurora colors, glowing crimson and gold on one side with emerald green and violet on the other "
+    },
+    "body_and_portrait": {
+      "body_wrap_neon": "luminous swirling aurora-like energy ribbons in cyan, violet, and emerald green gracefully wrapping around the subject's shoulders and silhouette, casting soft colorful rim light ",
+      "portrait_halo_glow": "soft ethereal aurora light wisps in pastel pink, blue, and teal floating gently behind the subject's head and hair like a glowing atmospheric halo ",
+      "body_half_wrap": "luminous aurora ribbons wrapping around exactly half of the subject's silhouette, leaving the opposite half naturally illuminated and unobstructed ",
+      "full_body_wrap": "flowing multicolored aurora ribbons gracefully surrounding the entire body from head to feet, creating a luminous atmospheric energy effect ",
+      "upper_body": "soft glowing aurora ribbons surrounding the head, shoulders and upper torso, fading naturally before reaching the lower body ",
+      "lower_body": "flowing aurora ribbons surrounding the waist, legs and lower body, with colorful reflections and a naturally illuminated upper body ",
+      "half_face": "subtle luminous aurora glow illuminating one half of the face in teal and violet while the opposite half retains natural lighting ",
+      "particle_trail": "flowing aurora ribbons dissolving into tiny colorful glowing particles around the subject, creating a magical atmospheric trail ",
+      "wings": "wide flowing aurora formations extending behind the subject like luminous wings, emerald green, cyan and violet light with soft glowing edges "
+    }
   },
-  "backgrounds": {
+"backgrounds": {
     "none": "",
-    "mountain": "majestic mountain landscape, dramatic lighting, vast natural scenery ",
-    "cityscape": "urban cityscape, bustling streets, modern architecture ",
-    "beach": "sandy beach, turquoise waters, tropical environment ",
-    "forest": "dense forest, dappled sunlight, natural textures ",
-    "desert": "vast desert landscape, golden sand dunes, harsh sunlight ",
-    "space": "outer space scene, stars, planets, and cosmic phenomena ",
-    "underwater": "underwater scene, marine life, and aquatic environment ",
-    "raining_street": "rainy city street, reflections, wet surfaces, moody atmosphere ",
-    "raining_garden": "rainy garden scene, lush greenery, raindrops on leaves, soft lighting ",
-    "pond_flower": "serene pond with blooming flowers, calm water reflections, natural lighting "
+    "nature": {
+      "mountain": "majestic mountain landscape, dramatic lighting, vast natural scenery ",
+      "beach": "sandy beach, turquoise waters, tropical environment ",
+      "forest": "dense forest, dappled sunlight, natural textures ",
+      "desert": "vast desert landscape, golden sand dunes, harsh sunlight ",
+      "pond_flower": "serene pond with blooming flowers, calm water reflections, natural lighting "
+    },
+    "urban_and_rain": {
+      "cityscape": "urban cityscape, bustling streets, modern architecture ",
+      "raining_street": "rainy city street, reflections, wet surfaces, moody atmosphere ",
+      "raining_garden": "rainy garden scene, lush greenery, raindrops on leaves, soft lighting "
+    },
+    "fantasy_and_other": {
+      "space": "outer space scene, stars, planets, and cosmic phenomena ",
+      "underwater": "underwater scene, marine life, and aquatic environment "
+    }
   },
-  "camera_angles": {
+"camera_angles": {
     "none": "",
-    "eye_level": "eye-level shot, straight-on neutral camera angle, natural perspective ",
-    "low_angle": "low-angle shot looking slightly upward at the subject, dramatic confident perspective ",
-    "high_angle": "high-angle shot looking down at the subject from above ",
-    "birds_eye_top_down": "bird's-eye view, flat-lay overhead shot looking straight down from directly above ",
-    "dutch_angle": "subtle Dutch angle, tilted horizon line for dynamic cinematic tension ",
-    "over_the_shoulder": "over-the-shoulder shot, framing the subject from behind another person's shoulder ",
-    "three_quarter_view": "three-quarter angle view, camera positioned slightly to the side showing depth and contour ",
-    "side_profile": "clean side profile shot, camera positioned 90 degrees to the side of the subject ",
-    "back_view": "back view shot, camera positioned directly behind the subject looking at their back and shoulders, natural perspective ",
-    "close_up_portrait": "tight close-up portrait shot, framing head and shoulders, 85mm lens shallow depth of field ",
-    "wide_angle_full_body": "wide-angle full-body shot, 24mm lens showing the entire subject and surrounding environment ",
-    "camera_tilted": "camera tilted at an angle for dynamic composition, creating a sense of movement or tension ",
-    "camera_pan": "camera panning horizontally across the subject, creating motion blur and dynamic effect ",
-    "camera_zoom": "camera zooming in or out on the subject, changing the focal length and perspective for emphasis or context ",
-    "camera_tracking": "camera tracking the subject's movement, maintaining focus and framing while following their motion through the scene ",
-    "camera_dolly": "camera mounted on a dolly, moving smoothly along a track to follow the subject or reveal the scene, creating cinematic motion and depth ",
-    "camera_crane": "camera mounted on a crane or jib, allowing for sweeping vertical and horizontal movements, capturing dynamic angles and perspectives ",
-    "camera_handheld": "handheld camera shot, creating a natural, immersive, and slightly unstable perspective for a documentary or action feel ",
-    "camera_drone": "drone camera shot, capturing aerial perspectives and wide landscapes from above, providing a unique viewpoint and scale ",
-    "bird_eye_view": "bird's-eye view, capturing the scene from directly above for a unique perspective and spatial understanding ",
-    "worm_eye_view": "worm's-eye view, capturing the scene from a low angle close to the ground, emphasizing height and scale ",
-    "overhead_shot": "overhead shot, capturing the scene from directly above, providing a comprehensive view of the subject and surroundings ",
-    "tracking_shot": "tracking shot, following the subject's movement smoothly through the scene with a steady camera, maintaining focus and framing ",
-    "dolly_zoom": "dolly zoom shot, simultaneously moving the camera closer or further from the subject while adjusting the zoom to create a dramatic perspective effect, often used for tension or emphasis ",
-    "rack_focus": "rack focus shot, shifting the focus between subjects or objects in the scene to guide the viewer's attention and create depth, often used for storytelling or dramatic effect ",
-    "correct_perspective": "straighten perspective distortion, perfectly aligned vertical and horizontal lines, architectural tilt-shift lens correction, level horizon, geometrically accurate straight edges ",
-    "deskew_flatten": "deskew and flatten image completely, remove angle tilt and trapezoidal distortion, perfectly rectangular flat front-facing orthographic view, parallel top bottom and side edges ",
-    "dewarp_lens": "remove wide-angle barrel distortion and pincushion warp, rectilinear lens correction, straighten curved lines into true straight geometry, natural undistorted proportions ",
-    "document_scan_ortho": "top-down orthographic flat scan, zero perspective tilt, zero skew, zero page curl or warp, crisp flat 2D alignment with perfectly parallel grid lines and sharp edges "
+    "standard": {
+      "eye_level": "eye-level shot, straight-on neutral camera angle, natural perspective ",
+      "high_angle": "high-angle shot looking down at the subject from above ",
+      "dutch_angle": "subtle Dutch angle, tilted horizon line for dynamic cinematic tension ",
+      "over_the_shoulder": "over-the-shoulder shot, framing the subject from behind another person's shoulder ",
+      "three_quarter_view": "three-quarter angle view, camera positioned slightly to the side showing depth and contour ",
+      "side_profile": "clean side profile shot, camera positioned 90 degrees to the side of the subject ",
+      "back_view": "back view shot, camera positioned directly behind the subject looking at their back and shoulders, natural perspective ",
+      "close_up_portrait": "tight close-up portrait shot, framing head and shoulders, 85mm lens shallow depth of field ",
+      "wide_angle_full_body": "wide-angle full-body shot, 24mm lens showing the entire subject and surrounding environment "
+    },
+    "low_angle": {
+      "default": "low-angle shot looking slightly upward at the subject, dramatic confident perspective ",
+      "subtle": "subtle low-angle camera perspective, camera positioned slightly below eye level, natural proportions and elegant composition ",
+      "medium": "medium low-angle shot, camera positioned around waist level and looking upward toward the subject, emphasizing presence and depth ",
+      "dramatic": "dramatic low-angle shot looking upward at the subject, powerful cinematic perspective, strong visual presence and depth ",
+      "full_body": "full-body low-angle shot, camera positioned near knee level and angled upward, capturing the entire subject with natural body proportions ",
+      "ground": "ground-level camera angle looking upward toward the subject, strong perspective, dramatic scale and cinematic composition ",
+      "extreme": "extreme low-angle shot from close to ground level, looking steeply upward, emphasizing height and architectural scale ",
+      "portrait": "low-angle portrait photographed from slightly below the subject's chin level, elegant upward perspective, natural facial proportions ",
+      "closeup": "close-up portrait from a low camera position, looking gently upward toward the face, dramatic yet natural perspective ",
+      "three_quarter": "low-angle three-quarter view, camera positioned below and slightly to the side of the subject, emphasizing facial contours and depth ",
+      "side": "low-angle side-profile shot, camera positioned below the subject and looking upward, emphasizing the profile and silhouette ",
+      "back": "low-angle rear view, camera positioned behind and below the subject, looking upward toward the shoulders and head ",
+      "front": "low-angle frontal shot, camera placed below the subject and facing upward, symmetrical composition and strong presence ",
+      "hero": "heroic low-angle cinematic shot, camera near ground level looking upward, commanding perspective and dramatic visual impact ",
+      "wide": "wide-angle low-perspective shot from near ground level, looking upward, expansive environment and pronounced cinematic depth ",
+      "telephoto": "telephoto low-angle shot from below eye level, compressed background perspective, elegant subject isolation and natural proportions ",
+      "stairs": "low-angle shot from the bottom of a staircase looking upward toward the subject, strong leading lines and cinematic depth ",
+      "seated": "low-angle seated portrait, camera positioned below the seated subject and angled gently upward, natural posture and perspective ",
+      "crouching": "low-angle shot of a crouching subject, camera close to ground level looking upward, dynamic composition and strong depth ",
+      "dynamic": "dynamic low-angle composition with the camera positioned below and slightly off-center, creating movement, depth and cinematic energy ",
+      "environmental": "environmental low-angle shot, camera positioned below the subject with the surrounding architecture or landscape rising behind them ",
+      "fashion": "fashion editorial low-angle shot, camera positioned below waist level, emphasizing the outfit and overall silhouette with elegant proportions ",
+      "cinematic": "cinematic low-angle camera placement, looking upward with controlled perspective, dramatic lighting and a visually powerful composition ",
+      "looking_up": "camera placed below the subject with a clear upward viewing direction, emphasizing height and vertical composition ",
+      "near_ground": "camera positioned just above the ground, angled upward toward the subject, realistic perspective and foreground depth ",
+      "vertical": "vertical full-body composition photographed from a low angle, camera looking upward while keeping the subject completely within the frame ",
+      "worm_eye_view": "worm's-eye view, capturing the scene from a low angle close to the ground, emphasizing height and scale "
+    },
+    "aerial_overhead": {
+      "birds_eye_top_down": "bird's-eye view, flat-lay overhead shot looking straight down from directly above ",
+      "bird_eye_view": "bird's-eye view, capturing the scene from directly above for a unique perspective and spatial understanding ",
+      "overhead_shot": "overhead shot, capturing the scene from directly above, providing a comprehensive view of the subject and surroundings ",
+      "drone": "drone camera shot, capturing aerial perspectives and wide landscapes from above, providing a unique viewpoint and scale "
+    },
+    "movement": {
+      "tilted": "camera tilted at an angle for dynamic composition, creating a sense of movement or tension ",
+      "pan": "camera panning horizontally across the subject, creating motion blur and dynamic effect ",
+      "zoom": "camera zooming in or out on the subject, changing the focal length and perspective for emphasis or context ",
+      "tracking": "camera tracking the subject's movement, maintaining focus and framing while following their motion through the scene ",
+      "tracking_shot": "tracking shot, following the subject's movement smoothly through the scene with a steady camera, maintaining focus and framing ",
+      "dolly": "camera mounted on a dolly, moving smoothly along a track to follow the subject or reveal the scene, creating cinematic motion and depth ",
+      "dolly_zoom": "dolly zoom shot, simultaneously moving the camera closer or further from the subject while adjusting the zoom to create a dramatic perspective effect, often used for tension or emphasis ",
+      "crane": "camera mounted on a crane or jib, allowing for sweeping vertical and horizontal movements, capturing dynamic angles and perspectives ",
+      "handheld": "handheld camera shot, creating a natural, immersive, and slightly unstable perspective for a documentary or action feel ",
+      "rack_focus": "rack focus shot, shifting the focus between subjects or objects in the scene to guide the viewer's attention and create depth, often used for storytelling or dramatic effect "
+    },
+    "correction": {
+      "correct_perspective": "straighten perspective distortion, perfectly aligned vertical and horizontal lines, architectural tilt-shift lens correction, level horizon, geometrically accurate straight edges ",
+      "deskew_flatten": "deskew and flatten image completely, remove angle tilt and trapezoidal distortion, perfectly rectangular flat front-facing orthographic view, parallel top bottom and side edges ",
+      "dewarp_lens": "remove wide-angle barrel distortion and pincushion warp, rectilinear lens correction, straighten curved lines into true straight geometry, natural undistorted proportions ",
+      "document_scan_ortho": "top-down orthographic flat scan, zero perspective tilt, zero skew, zero page curl or warp, crisp flat 2D alignment with perfectly parallel grid lines and sharp edges "
+    }
   },
   "subject_rotation": {
     "none": "",
@@ -244,139 +374,311 @@
     "side_bare_genitals": "subject turned slightly to the side with a view of the bare genitals, maintaining a natural pose and facial expression ",
     "side_bare_buttocks": "subject turned slightly to the side with a view of the bare buttocks, maintaining a natural pose and facial expression " 
   },
+
   "clothes": {
     "none": "",
-    "saree_silk_classic": "dress the subject in an elegant classic silk saree draped gracefully with crisp pleats and a flowing pallu over the shoulder, paired with a fitted matching blouse, subtle sheen and natural fabric folds, keeping the face, lighting, and background unchanged ",
-    "saree_chiffon_sheer": "dress the subject in a lightweight flowing chiffon saree with delicate drape, soft translucent pallu over the shoulder, and a fitted blouse, natural airy creases and gentle movement, keeping the face, lighting, and background unchanged ",
-    "saree_bridal_embroidered": "dress the subject in a rich traditional embroidered saree with intricate gold zari border work, finely pleated drape, and a matching ornate blouse, realistic fabric texture and natural lighting reflections, keeping the face, lighting, and background unchanged ",
-    "saree_high_slit": "change outfit to a traditional saree with a high slit design, flowing fabric, and elegant drape, keeping the person's face, pose, lighting, and background unchanged ",
-    "saree_cut_out": "change outfit to a traditional saree with strategically placed cut-out designs, fitted silhouette, and modern styling, keeping the person's face, pose, lighting, and background unchanged ",
-    "saree_traditional": "change outfit to a traditional saree with elegant draping, intricate patterns, and complementary blouse, keeping the person's face, pose, lighting, and background unchanged ",
 
-    "shalwar_kameez_classic": "dress the subject in a traditional classic shalwar kameez with a tailored knee-length kameez, loose pleated shalwar trousers, and a matching lightweight dupatta draped neatly over the shoulders, crisp cotton-silk fabric texture and natural folds, keeping the face, lighting, and background unchanged ",
-    "shalwar_kameez_embroidered": "dress the subject in an elegant embroidered shalwar kameez featuring fine threadwork along the neckline, cuffs, and hem, paired with tailored trousers and a sheer organza dupatta, realistic fabric texture and graceful drape, keeping the face, lighting, and background unchanged ",
-    "shalwar_high_slit": "change outfit to a traditional shalwar with a high slit design, flowing fabric, and elegant drape, keeping the person's face, pose, lighting, and background unchanged ",
-    "shalwar_cut_out": "change outfit to a traditional shalwar with strategically placed cut-out designs, fitted silhouette, and modern styling, keeping the person's face, pose, lighting, and background unchanged ",
+    "saree": {
+      "saree_silk_classic": "dress the subject in an elegant classic silk saree draped gracefully with crisp pleats and a flowing pallu over the shoulder, paired with a fitted matching blouse, subtle sheen and natural fabric folds",
+      "saree_chiffon_sheer": "dress the subject in a lightweight flowing chiffon saree with delicate drape, soft translucent pallu over the shoulder, and a fitted blouse, natural airy creases and gentle movement",
+      "saree_bridal_embroidered": "dress the subject in a rich traditional embroidered saree with intricate gold zari border work, finely pleated drape, and a matching ornate blouse",
+      "saree_traditional": "dress the subject in a traditional saree with elegant draping, intricate patterns, and complementary blouse",
+      "saree_modern": "dress the subject in a contemporary designer saree with modern blouse styling, elegant draping and refined detailing",
+      "sare_blouse": "dress the subject in a stylish saree blouse with tailored fit, intricate embroidery or embellishments, and complementary color to the saree, show her belly",
+      "saree_half_saree": "dress the subject in a traditional half saree ensemble with a flowing skirt, fitted blouse, and draped dupatta over the shoulder, elegant pleats and natural fabric movement",
+      "saree_party": "dress the subject in a glamorous party saree with sequined embellishments, flowing pallu, and a fitted blouse with contemporary styling",
+      "saree_casual": "dress the subject in a casual everyday saree with relaxed draping, soft breathable fabric, and a simple blouse for comfortable wear" ,
+      "belly_showing_saree": "dress the subject in a saree with a stylish blouse that reveals the midriff, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged ",
+      "push_up_bra_saree": "dress the subject in a saree with a fitted blouse that enhances the bust with a push-up bra effect, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged ",
+      "push_up_bra_saree_with_cleavage": "dress the subject in a saree with a fitted blouse that enhances the bust with a push-up bra effect and reveals cleavage, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged  ",
+      "push_up_bra_saree_with_belly_showing": "dress the subject in a saree with a fitted blouse that enhances the bust with a push-up bra effect and reveals the midriff, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged  ",
+      "string_bikini_saree": "dress the subject in a saree with a string bikini-style blouse that reveals the midriff and enhances the bust, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged  ",
+      "backless_saree": "dress the subject in a saree with a backless blouse that reveals the back and enhances the bust, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged    ",
+      "backless_saree_with_cleavage": "dress the subject in a saree with a backless blouse that reveals the back and cleavage, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged    ",
+      "backless_saree_with_belly_showing": "dress the subject in a saree with a backless blouse that reveals the back and midriff, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged    ",
+      "backless_saree_with_cleavage_and_belly_showing": "dress the subject in a saree with a backless blouse that reveals the back, cleavage, and midriff, elegant draping and natural fabric folds, keeping the face, lighting, and background unchanged    "
 
-    "indian_anarkali_suit": "dress the subject in a flowing floor-length Anarkali kameez suit with flared pleats, subtle embroidered bodice, and a soft matching dupatta draped lightly across the arms, realistic drape and natural shadows, keeping the face, lighting, and background unchanged ",
+    },
 
-    "sleep_nighty_satin_slip": "dress the subject in a smooth satin slip nighty dress with thin straps, soft glossy sheen, and delicate drape falling naturally along the body, realistic fabric creases, keeping the face, lighting, and background unchanged ",
-    "sleep_nighty_cotton_casual": "dress the subject in a relaxed soft cotton nighty sleep dress with short sleeves and a comfortable loose fit, natural matte jersey fabric texture and gentle folds, keeping the face, lighting, and background unchanged ",
-    "sleep_nighty_lace_trim": "dress the subject in a delicate satin nighty with subtle floral lace trim along the neckline and hem, lightweight flowing fabric with soft natural folds, keeping the face, lighting, and background unchanged ",
-    "sleep_pajama_set_silk": "dress the subject in a cozy two-piece silk pajama sleepwear set with a relaxed button-down top and matching loose lounge pants, soft sheen and realistic fabric creases, keeping the face, lighting, and background unchanged ",
-    "sleep_lounge_set_minimal": "dress the subject in a comfortable two-piece casual loungewear set consisting of a fitted tank top and matching soft cotton lounge shorts, realistic fabric texture and natural creases, keeping the face, lighting, and background unchanged ",
+    "shalwar_kameez": {
+      "shalwar_kameez_classic": "dress the subject in a traditional classic shalwar kameez with a tailored knee-length kameez, loose pleated shalwar trousers, and a matching lightweight dupatta",
+      "shalwar_kameez_embroidered": "dress the subject in an elegant embroidered shalwar kameez featuring fine threadwork along the neckline, cuffs, and hem, paired with tailored trousers and an organza dupatta",
+      "shalwar_kameez_modern": "dress the subject in a modern Pakistani shalwar kameez with clean tailoring, contemporary embroidery and coordinated dupatta",
+      "shalwar_kameez_formal": "dress the subject in a sophisticated formal shalwar kameez with detailed embroidery, luxurious fabric and elegant matching accessories",
+      "shalwar_kameez_party": "dress the subject in a stylish party shalwar kameez with sequined embellishments, fitted kameez, and flowing trousers with a matching dupatta",
+      "shalwar_kameez_fitted": "dress the subject in a fitted shalwar kameez with a tailored kameez and high slit, slim trousers, and a coordinating dupatta for a sleek modern look",
+      "shalwar_kameez_slit": "dress the subject in a shalwar kameez with a high slit on the kameez, paired with slim trousers and a flowing dupatta for a contemporary stylish appearance", 
+      "shalwar_kameez_casual": "dress the subject in a casual shalwar kameez with relaxed fit, soft breathable fabric and simple styling for everyday wear",
+      "backless_shalwar_kameez": "dress the subject in a backless shalwar kameez with a fitted kameez that reveals the back, paired with slim trousers and a flowing dupatta for a modern stylish appearance",
+      "backless_shalwar_kameez_with_cleavage": "dress the subject in a backless shalwar kameez with a fitted kameez that reveals the back and cleavage, paired with slim trousers and a flowing dupatta for a modern stylish appearance",
+      "backless_shalwar_kameez_with_belly_showing": "dress the  subject in a backless shalwar kameez with a fitted kameez that reveals the back and midriff, paired with slim trousers and a flowing dupatta for a modern stylish appearance",
+      "backless_shalwar_kameez_with_cleavage_and_belly_showing": "dress the subject in a backless shalwar kameez with a fitted kameez that reveals the back, cleavage, and midriff, paired with slim trousers and a flowing dupatta for a modern stylish appearance"  ,
+      "pushup_bra_shalwar_kameez": "dress the subject in a shalwar kameez with a fitted kameez that enhances the bust with a push-up bra effect, paired with slim trousers and a flowing dupatta for a modern stylish appearance"
+    },
 
-    "denim_shredded_jeans_ripped": "dress the subject in distressed shredded denim jeans with heavy frayed rips across the knees and thighs, loose white cotton threads, and natural washed denim texture, keeping the face, lighting, and background unchanged ",
-    "denim_shredded_jeans_baggy": "dress the subject in relaxed-fit baggy ripped denim jeans featuring torn knee cutouts, frayed hems, and authentic vintage blue denim grain, keeping the face, lighting, and background unchanged ",
-    "denim_shorts_cutoffs": "dress the subject in casual high-waisted denim cutoff shorts with frayed hems, subtle distressing, and realistic faded blue denim texture, keeping the face, lighting, and background unchanged ",
-    "denim_shorts_cotton_athletic": "dress the subject in comfortable casual cotton athletic shorts with an elastic drawstring waistband and natural relaxed fit, soft matte fabric texture, keeping the face, lighting, and background unchanged ",
-    "denim_jacket": "change outfit to a classic blue denim jacket over a plain white tee with authentic stitching and fabric texture, keeping the person's face, pose, lighting, and background unchanged ",
-    "denim_casual_tshirt_jeans": "change outfit to a fitted casual cotton t-shirt and classic blue denim jeans with natural fabric folds, keeping the person's face, pose, lighting, and background unchanged ",
-    "denim_combo_crop_tee_ripped_jeans": "dress the subject in a casual short cropped cotton t-shirt paired with distressed shredded denim jeans featuring ripped knees and frayed threads, realistic fabric and denim textures, keeping the face, lighting, and background unchanged ",
-    "denim_combo_tee_denim_shorts": "dress the subject in a relaxed classic cotton t-shirt tucked loosely into casual frayed denim cutoff shorts, natural everyday lighting and realistic fabric folds, keeping the face, lighting, and background unchanged ",
+    "traditional_dresses": {
+      "indian_anarkali_suit": "dress the subject in a flowing floor-length Anarkali kameez suit with flared pleats, subtle embroidered bodice, and a matching dupatta",
+      "cultural_pakistani_formal": "dress the subject in an elegant Pakistani formal ensemble with an embroidered long shirt, tailored trousers and a flowing dupatta",
+      "cultural_kaftan": "dress the subject in a flowing traditional kaftan with intricate embroidery and graceful wide sleeves",
+      "cultural_moroccan_caftan": "dress the subject in a traditional Moroccan caftan with intricate decorative embroidery, elegant belt and flowing fabric",
+      "cultural_maxi_kurta": "dress the subject in a long elegant kurta with detailed embroidery, matching trousers and refined styling"
+    },
 
-    "tshirt_classic_crew": "dress the subject in a clean well-fitted classic crew-neck cotton t-shirt with short sleeves and natural fabric folds and texture, keeping the face, lighting, and background unchanged ",
-    "tshirt_oversized_street": "dress the subject in a relaxed oversized graphic-free streetwear cotton t-shirt with dropped shoulders and soft heavyweight drape, keeping the face, lighting, and background unchanged ",
-    "tshirt_crop_short": "dress the subject in a fitted short cropped cotton t-shirt ending above the waist with clean short sleeves and soft natural jersey folds, keeping the face, lighting, and background unchanged ",
-    "tshirt_crop_oversized": "dress the subject in a boxy loose short cropped t-shirt with relaxed sleeves and natural matte cotton texture, keeping the face, lighting, and background unchanged ",
-    "tshirt_undershirt_tank_ribbed": "dress the subject in a simple fitted ribbed cotton tank top undershirt with clean wide straps and soft natural fabric texture, keeping the face, lighting, and background unchanged ",
-    "tshirt_undershirt_cami_basic": "dress the subject in a simple fitted basic cotton camisole top with thin straps and smooth matte fabric folds, keeping the face, lighting, and background unchanged ",
+    "western_dresses": {
+      "dress_evening_gown": "dress the subject in an elegant floor-length evening gown with soft flowing fabric, subtle sheen and refined drape",
+      "dress_cocktail_dress": "dress the subject in a stylish cocktail dress with tailored silhouette, natural fabric creases and realistic stitching",
+      "dress_summer_sundress": "dress the subject in a light breezy cotton summer sundress with soft natural folds and relaxed fit",
+      "dress_high_slit_gown": "dress the subject in a sophisticated evening gown with an elegant side slit, flowing fabric and refined drape",
+      "dress_asymmetrical_dress": "dress the subject in an asymmetrical dress with an artistic uneven hemline and unique design elements",
+      "dress_off_shoulder_dress": "dress the subject in an elegant off-shoulder dress with a structured neckline and graceful drape",
+      "dress_halter_neck_dress": "dress the subject in a halter-neck dress with elegant shoulder detailing and flowing skirt",
+      "dress_silk_slip": "dress the subject in a smooth silk slip dress with subtle sheen and delicate fabric detailing",
+      "dress_bodycon_midi": "dress the subject in an elegant fitted midi dress with a clean silhouette, refined neckline and realistic stretch fabric texture",
+      "dress_maxi_flowing": "dress the subject in a graceful flowing maxi dress with soft layered fabric, elegant movement and natural folds",
+      "dress_pleated": "dress the subject in a sophisticated pleated dress with delicate fabric movement and refined detailing",
+      "dress_wrap": "dress the subject in a stylish wrap dress with a waist tie, flowing skirt and elegant neckline",
+      "dress_blazer": "dress the subject in a tailored blazer dress with structured shoulders, refined lapels and polished styling",
+      "dress_shirt": "dress the subject in a fashionable button-down shirt dress with a waist belt and relaxed elegant silhouette",
+      "dress_velvet": "dress the subject in a luxurious velvet evening dress with rich fabric texture and subtle light reflections",
+      "dress_satin_midi": "dress the subject in a sophisticated satin midi dress with a smooth finish, elegant drape and natural fabric highlights"
+    },
 
-    "casual_streetwear": "change outfit to casual streetwear with relaxed fit, trendy fabrics, and urban accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "casual_streetwear_hoodie": "change outfit to a modern oversized streetwear hoodie with realistic fleece texture, drawstrings, and soft shadows, keeping the person's face, pose, lighting, and background unchanged ",
-    "casual_knit_sweater": "change outfit to a cozy chunky knit sweater with visible woven yarn texture and natural drape, keeping the person's face, pose, lighting, and background unchanged ",
-    "casual_athletic_wear": "change outfit to modern fitted athletic activewear with breathable matte performance fabric and clean seams, keeping the person's face, pose, lighting, and background unchanged ",
+    "skirts": {
+      "skirt_high_slit": "dress the subject in a stylish skirt with an elegant side slit, flowing fabric and natural drape",
+      "skirt_pleated_midi": "dress the subject in a beautifully pleated midi skirt with flowing movement and realistic fabric texture",
+      "skirt_pencil": "dress the subject in a classic tailored pencil skirt with a clean silhouette and refined detailing",
+      "skirt_tulle": "dress the subject in a layered tulle skirt with soft volume and delicate fabric layers",
+      "skirt_denim_long": "dress the subject in a long denim skirt with authentic stitching and natural fabric structure",
+      "skirt_asymmetrical": "dress the subject in a modern asymmetrical skirt with an uneven hemline and elegant flowing fabric"
+    },
 
-    "dress_evening_gown": "change outfit to an elegant floor-length evening gown with soft flowing fabric, subtle sheen, and refined drape, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_cocktail_dress": "change outfit to a stylish fitted cocktail dress with natural fabric creases and realistic stitching, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_summer_sundress": "change outfit to a light breezy cotton summer sundress with soft natural folds and relaxed fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_high_slit_gown": "change outfit to a glamorous high slit gown with flowing fabric, elegant drape, and sophisticated design, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_cut_out_dress": "change outfit to a stylish cut-out dress with strategically placed openings, fitted silhouette, and modern design, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_asymmetrical_dress": "change outfit to an asymmetrical dress with uneven hemline, unique design elements, and flattering fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_off_shoulder_dress": "change outfit to an off-shoulder dress with exposed neckline, fitted bodice, and elegant drape, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_halter_neck_dress": "change outfit to a halter-neck dress with exposed shoulders, fitted bodice, and flowing skirt, keeping the person's face, pose, lighting, and background unchanged ",
-    "dress_silk_slip": "change outfit to a smooth silk slip dress with a subtle sheen and delicate lace trim, keeping the person's face, pose, lighting, and background unchanged ",
+    "tops_and_blouses": {
+      "tshirt_classic_crew": "dress the subject in a clean well-fitted classic crew-neck cotton t-shirt with short sleeves and natural fabric folds",
+      "tshirt_oversized_street": "dress the subject in a relaxed oversized graphic-free streetwear cotton t-shirt with dropped shoulders and soft heavyweight drape",
+      "tshirt_crop_short": "dress the subject in a fitted short cropped cotton t-shirt with clean short sleeves and soft natural jersey folds",
+      "tshirt_crop_oversized": "dress the subject in a boxy loose short cropped t-shirt with relaxed sleeves and natural matte cotton texture",
+      "tshirt_undershirt_tank_ribbed": "dress the subject in a simple fitted ribbed cotton tank top with clean wide straps and soft natural fabric texture",
+      "tshirt_undershirt_cami_basic": "dress the subject in a simple fitted basic cotton camisole top with thin straps and smooth matte fabric folds",
+      "top_satin_blouse": "dress the subject in an elegant satin blouse with soft sheen, delicate buttons and natural flowing folds",
+      "top_silk_button_down": "dress the subject in a classic silk button-down shirt with a relaxed tailored fit and realistic fabric texture",
+      "top_off_shoulder": "dress the subject in an elegant off-shoulder top with soft structured fabric and refined styling",
+      "top_one_shoulder": "dress the subject in a modern one-shoulder top with asymmetrical neckline and clean tailoring",
+      "top_puff_sleeve": "dress the subject in a feminine blouse with softly gathered puff sleeves and delicate fabric detailing",
+      "top_lace_blouse": "dress the subject in a refined lace-detail blouse with elegant sleeves and subtle embroidered patterns",
+      "top_turtleneck": "dress the subject in a fitted fine-knit turtleneck top with smooth texture and natural folds",
+      "top_peplum": "dress the subject in a stylish peplum top with a fitted bodice and gently flared waist"
+    },
 
-    "skirt_high_slit": "change outfit to a stylish high slit skirt with flowing fabric, elegant drape, and flattering fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "skirt_cut_out": "change outfit to a fashionable cut-out skirt with strategically placed openings, fitted silhouette, and modern design, keeping the person's face, pose, lighting, and background unchanged ",
+    "trousers_and_pants": {
+      "pants_tailored_wide_leg": "dress the subject in elegant high-waisted tailored wide-leg trousers with crisp pleats and flowing fabric",
+      "pants_palazzo": "dress the subject in flowing palazzo trousers with a comfortable waist and graceful fabric movement",
+      "pants_leather": "dress the subject in modern tailored leather trousers with subtle texture and natural highlights",
+      "pants_cargo": "dress the subject in relaxed cargo trousers with functional pockets and contemporary streetwear styling",
+      "pants_linen": "dress the subject in lightweight linen trousers with a relaxed fit and natural creases",
+      "denim_shredded_jeans_ripped": "dress the subject in distressed denim jeans with frayed details across the knees and authentic washed denim texture",
+      "denim_shredded_jeans_baggy": "dress the subject in relaxed-fit baggy denim jeans featuring distressed knee details and vintage blue denim grain",
+      "denim_shorts_cutoffs": "dress the subject in casual denim cutoff shorts with frayed hems and realistic faded blue denim texture",
+      "denim_shorts_cotton_athletic": "dress the subject in comfortable casual cotton athletic shorts with an elastic drawstring waistband and natural relaxed fit"
+    },
 
-    "formal_business_suit": "change outfit to a tailored modern business suit with a crisp dress shirt, sharp lapels, and realistic wool texture, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_blazer": "change outfit to a smart structured blazer over a clean blouse or shirt with tailored fit and realistic shadows, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_eveningwear": "change outfit to formal eveningwear with elegant fabrics, tailored fit, and sophisticated accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_tuxedo": "change outfit to a classic tuxedo with fitted jacket, dress shirt, bow tie, and polished shoes, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_evening_suit": "change outfit to a stylish evening suit with tailored fit, dress shirt, and coordinating accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_cocktail_suit": "change outfit to a modern cocktail suit with fitted jacket, dress shirt, and sleek trousers, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_winter_coat": "change outfit to a long tailored wool winter coat with realistic fabric weight, collar structure, and natural folds, keeping the person's face, pose, lighting, and background unchanged ",
-    "formal_leather_jacket": "change outfit to a sleek fitted black leather jacket layered over a simple dark top with realistic leather grain and highlights, keeping the person's face, pose, lighting, and background unchanged ",
+    "coordinated_outfits": {
+      "denim_casual_tshirt_jeans": "dress the subject in a fitted casual cotton t-shirt and classic blue denim jeans with natural fabric folds",
+      "denim_combo_crop_tee_ripped_jeans": "dress the subject in a casual cropped cotton t-shirt paired with distressed denim jeans featuring frayed details",
+      "denim_combo_tee_denim_shorts": "dress the subject in a relaxed classic cotton t-shirt tucked loosely into casual denim cutoff shorts",
+      "set_matching_two_piece": "dress the subject in a coordinated two-piece outfit with matching top and trousers, complementary fabric and consistent color palette",
+      "set_linen_co_ord": "dress the subject in a relaxed matching linen co-ord set with a button-down top and wide-leg trousers",
+      "set_knit_two_piece": "dress the subject in a coordinated knitwear set consisting of a matching top and skirt with realistic woven texture",
+      "set_casual_lounge": "dress the subject in a coordinated comfortable loungewear set with matching top and relaxed trousers"
+    },
 
-    "lingerie_lace_set": "change outfit to a delicate lace lingerie set with intricate floral patterns, sheer panels, and soft satin accents, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_sheer_babydoll": "change outfit to a sheer babydoll nightdress with flowing chiffon fabric, lace trim, and a flattering silhouette, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_corset": "change outfit to a structured corset with boning, lace-up detailing, and satin finish, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_garter_belt_stockings": "change outfit to a classic garter belt paired with sheer stockings, featuring adjustable straps and lace accents, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_open_back_bodysuit": "change outfit to an open-back bodysuit with a fitted silhouette, soft stretch fabric, and elegant cutouts, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_see_through_robe": "change outfit to a see-through robe made of sheer fabric with lace detailing and flowing sleeves, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_thigh_high_socks": "change outfit to thigh-high socks with a snug fit, ribbed texture, and soft stretch material, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_crotchless": "change outfit to crotchless lingerie with delicate lace detailing, sheer panels, and adjustable straps, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_collar_and_leash_set": "change outfit to a collar-and-leash set with realistic leather texture, metal hardware, and natural shadows, keeping the person's face, pose, lighting, and background unchanged",
-    "lingerie_body_harness_belt": "change outfit to a body harness belt with adjustable straps, buckles, and soft leather finish, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_diamond_pattern_chest_ties": "change outfit to diamond-pattern chest ties with intricate woven design, soft fabric texture, and secure fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "lingerie_shibari": "change outfit to a traditional Shibari rope harness with intricate knotting and natural rope texture, keeping the person's face, pose, lighting, and background unchanged ",
+    "sleepwear_and_loungewear": {
+      "sleep_nighty_cotton_casual": "dress the subject in a relaxed soft cotton nightdress with short sleeves and a comfortable loose fit",
+      "sleep_pajama_set_silk": "dress the subject in a cozy two-piece silk pajama set with a relaxed button-down top and matching loose lounge pants",
+      "sleep_lounge_set_minimal": "dress the subject in a comfortable two-piece casual loungewear set consisting of a fitted top and matching soft cotton lounge shorts",
+      "sleep_pajama_cotton": "dress the subject in a classic cotton pajama set with a button-down top and matching relaxed trousers",
+      "sleep_robe": "dress the subject in a comfortable lightweight dressing robe with a matching waist tie and soft flowing fabric"
+    },
+    "bathroom_dress": {
+      "bathrobe_cotton": "dress the subject in a plush cotton bathrobe with a relaxed fit, soft texture and a matching waist tie",
+      "bathrobe_silk": "dress the subject in a luxurious silk bathrobe with smooth sheen, flowing fabric and elegant drape",
+      "bathrobe_terrycloth": "dress the subject in a cozy terrycloth bathrobe with absorbent texture, relaxed fit and natural folds",
+      "bathrobe_fleece": "dress the subject in a warm fleece bathrobe with soft plush texture, comfortable fit and subtle draping",
+      "towel_wrap": "dress the subject in a simple towel wrap with a snug fit, soft absorbent texture and natural folds, keeping the face, lighting, and background unchanged   ",
+      "towel_wrap_with_belt": "dress the subject in a towel wrap with a matching belt, soft absorbent texture and natural folds, keeping the face, lighting, and background unchanged   ",
+      "towel_wrap_with_hair_towel": "dress the subject in a towel wrap with a matching hair towel, soft absorbent texture and natural folds, keeping the face, lighting, and background unchanged    ",
+      "short towel_wrap": "dress the subject in a short towel wrap with a snug fit, soft absorbent texture and natural folds, keeping the face, lighting, and background unchanged   "
+    },
 
-    "latex_catsuit": "change outfit to a sleek latex catsuit with glossy finish, form-fitting silhouette, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_gloves": "change outfit to long latex gloves with a smooth glossy finish, snug fit, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_stockings": "change outfit to thigh-high latex stockings with a glossy finish, snug fit, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_corset": "change outfit to a structured latex corset with boning, glossy finish, and lace-up detailing, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_skirt": "change outfit to a fitted latex skirt with a glossy finish, smooth texture, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_dress": "change outfit to a sleek latex dress with a glossy finish, form-fitting silhouette, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_bodysuit": "change outfit to a glossy latex bodysuit with a snug fit, smooth texture, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
-    "latex_lingerie": "change outfit to a glossy latex lingerie set with a snug fit, smooth texture, and realistic reflections, keeping the person's face, pose, lighting, and background unchanged ",
+    "casual_and_streetwear": {
+      "casual_streetwear": "dress the subject in contemporary casual streetwear with relaxed fit, modern fabrics and coordinated accessories",
+      "casual_streetwear_hoodie": "dress the subject in a modern oversized streetwear hoodie with realistic fleece texture, drawstrings and soft shadows",
+      "casual_knit_sweater": "dress the subject in a cozy chunky knit sweater with visible woven yarn texture and natural drape",
+      "casual_athletic_wear": "dress the subject in modern athletic activewear with breathable performance fabric and clean seams",
+      "casual_denim_jacket": "dress the subject in a classic blue denim jacket over a plain white tee with authentic stitching and fabric texture",
+      "casual_cardigan": "dress the subject in a comfortable knitted cardigan over a simple top with natural fabric folds",
+      "casual_jogger_set": "dress the subject in a coordinated casual jogger set with a relaxed sweatshirt and matching trousers"
+    },
 
-    "uniform_schoolgirl": "change outfit to a classic schoolgirl uniform with a plaid skirt, crisp white blouse, knee-high socks, and optional tie or bow, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_french_maid": "change outfit to a traditional French maid uniform with a fitted black dress, white lace apron, and optional feather duster accessory, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_naughty_nurse": "change outfit to a playful naughty nurse uniform with a fitted white dress, red cross emblem, and optional nurse cap, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_strict_librarian": "change outfit to a strict librarian uniform with a fitted blouse, pencil skirt, glasses, and optional cardigan, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_police_officer": "change outfit to a realistic police officer uniform with a fitted shirt, badge, utility belt, and optional hat, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_cheerleader": "change outfit to a classic cheerleader uniform with a fitted top, pleated skirt, pom-poms, and optional sneakers, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_stewardess": "change outfit to a professional stewardess uniform with a fitted blazer, pencil skirt, scarf, and optional hat, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_bunny_girl": "change outfit to a playful bunny girl uniform with a fitted bodysuit, bunny ears headband, bow tie, and optional cuffs, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_mature_woman": "change outfit to a sophisticated mature woman uniform with a tailored dress, elegant accessories, and optional blazer, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_sexy_secretary": "change outfit to a sexy secretary uniform with a fitted blouse, pencil skirt, high heels, and optional glasses, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_military": "change outfit to a realistic military uniform with a fitted jacket, trousers, boots, and optional insignia, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_maid": "change outfit to a classic maid uniform with a fitted dress, apron, and optional headpiece, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_cosplay_costume": "change outfit to a detailed cosplay costume with accurate character design, props, and accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_fantasy_armor": "change outfit to a realistic fantasy armor set with intricate detailing, metallic textures, and functional design, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_superhero_costume": "change outfit to a sleek superhero costume with form-fitting design, emblem, and optional cape, keeping the person's face, pose, lighting, and background unchanged ",
-    "uniform_villain_costume": "change outfit to a dark villain costume with dramatic design, textured fabrics, and menacing accessories, keeping the person's face, pose, lighting, and background unchanged ",
+    "formal_and_businesswear": {
+      "formal_business_suit": "dress the subject in a tailored modern business suit with a crisp dress shirt, sharp lapels and realistic wool texture",
+      "formal_blazer": "dress the subject in a smart structured blazer over a clean blouse or shirt with tailored fit and realistic shadows",
+      "formal_eveningwear": "dress the subject in formal eveningwear with elegant fabrics, tailored fit and sophisticated accessories",
+      "formal_tuxedo": "dress the subject in a classic tuxedo with fitted jacket, dress shirt, bow tie and polished shoes",
+      "formal_evening_suit": "dress the subject in a stylish evening suit with tailored fit, dress shirt and coordinating accessories",
+      "formal_cocktail_suit": "dress the subject in a modern cocktail suit with fitted jacket, dress shirt and sleek trousers",
+      "formal_leather_jacket": "dress the subject in a sleek fitted leather jacket layered over a simple top with realistic leather grain and highlights"
+    },
 
-    "theme_historical_costume": "change outfit to a historically accurate costume with period-specific fabrics, accessories, and styling, keeping the person's face, pose, lighting, and background unchanged ",
-    "theme_futuristic_outfit": "change outfit to a futuristic outfit with sleek lines, metallic textures, and innovative design elements, keeping the person's face, pose, lighting, and background unchanged ",
-    "theme_steampunk_attire": "change outfit to a steampunk-inspired attire with Victorian-era elements, gears, and leather accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "theme_cyberpunk_attire": "change outfit to a cyberpunk-inspired attire with neon accents, futuristic fabrics, and edgy accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "theme_gothic_attire": "change outfit to a gothic-inspired attire with dark fabrics, lace details, and dramatic accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "theme_punk_attire": "change outfit to a punk-inspired attire with ripped fabrics, studs, and bold accessories, keeping the person's face, pose, lighting, and background unchanged ",
+    "outerwear": {
+      "outerwear_trench_coat": "dress the subject in a classic tailored trench coat with a waist belt, structured collar and realistic cotton gabardine texture",
+      "outerwear_long_cardigan": "dress the subject in a long elegant knitted cardigan with soft texture and relaxed natural drape",
+      "outerwear_bomber": "dress the subject in a modern bomber jacket with ribbed cuffs and realistic fabric detailing",
+      "outerwear_denim_oversized": "dress the subject in an oversized denim jacket with authentic stitching and relaxed streetwear styling",
+      "outerwear_suede_jacket": "dress the subject in a refined suede jacket with soft matte texture and natural tonal variation",
+      "outerwear_puffer": "dress the subject in a stylish padded puffer jacket with realistic quilting and soft volume",
+      "outerwear_cape": "dress the subject in an elegant flowing cape coat with structured shoulders and graceful fabric movement",
+      "outerwear_blazer_oversized": "dress the subject in an oversized tailored blazer with relaxed shoulders and contemporary fashion styling",
+      "formal_winter_coat": "dress the subject in a long tailored wool winter coat with realistic fabric weight, collar structure and natural folds"
+    },
 
-    "beach_beachwear": "change outfit to beachwear with lightweight fabrics, swimwear, and sun accessories, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_thong_swimsuit": "change outfit to a revealing thong swimsuit with minimal coverage, sleek fabric, and natural fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_bikini_swimsuit": "change outfit to a stylish bikini swimsuit with two-piece design, adjustable straps, and flattering fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_one_piece_swimsuit": "change outfit to a classic one-piece swimsuit with sleek design, supportive fit, and smooth fabric, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_tankini_swimsuit": "change outfit to a tankini swimsuit with two-piece design, adjustable top, and comfortable fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_cover_up": "change outfit to a lightweight cover-up with flowing fabric, relaxed fit, and stylish design, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_sarong": "change outfit to a versatile sarong with wrap-around design, soft fabric, and adjustable fit, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_dress": "change outfit to a breezy beach dress with lightweight fabric, relaxed silhouette, and casual style, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_shorts": "change outfit to comfortable beach shorts with lightweight fabric, relaxed fit, and casual design, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_top": "change outfit to a casual beach top with lightweight fabric, relaxed fit, and stylish design, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_hat": "change outfit to a stylish beach hat with wide brim, breathable material, and sun protection, keeping the person's face, pose, lighting, and background unchanged ",
-    "beach_sandals": "change outfit to comfortable beach sandals with adjustable straps, cushioned soles, and casual design, keeping the person's face, pose, lighting, and background unchanged ",
+    "activewear": {
+      "activewear_sportswear": "dress the subject in modern sportswear with comfortable performance fabric, practical construction and coordinated styling",
+      "activewear_tracksuit": "dress the subject in a matching athletic tracksuit with a zip-up jacket and relaxed trousers",
+      "activewear_leggings": "dress the subject in athletic leggings with realistic stretch fabric and clean construction",
+      "activewear_sports_jacket": "dress the subject in a lightweight sports jacket with functional seams and breathable fabric",
+      "activewear_yoga_set": "dress the subject in a coordinated comfortable yoga outfit with a supportive top and matching athletic trousers"
+    },
 
-    "cultural_traditional_abaya": "change outfit to an elegant flowing traditional abaya with fine fabric drape, modest silhouette, and subtle trim details, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_traditional_thobe": "change outfit to a crisp well-tailored traditional thobe with clean matte cotton fabric, neat collar, and natural creases, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_kimono": "change outfit to a traditional kimono with flowing fabric, intricate patterns, and matching obi belt, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_cheongsam": "change outfit to a traditional cheongsam with fitted silhouette, elegant fabric, and subtle slit, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_hanbok": "change outfit to a traditional hanbok with flowing skirt, fitted jacket, and vibrant colors, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_dirndl": "change outfit to a traditional dirndl with fitted bodice, flowing skirt, and apron, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_lederhosen": "change outfit to traditional lederhosen with fitted shorts, suspenders, and embroidered details, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_kilt": "change outfit to a traditional kilt with pleated design, tartan pattern, and matching sporran, keeping the person's face, pose, lighting, and background unchanged ",
-    "cultural_dashiki": "change outfit to a traditional dashiki with vibrant patterns, loose fit, and comfortable design, keeping the person's face, pose, lighting, and background unchanged "
+    "beachwear": {
+      "bikini_two_piece": "dress the subject in a stylish bikini or one-piece swimsuit with flattering cut, vibrant colors and realistic fabric texture",
+      "thong_two_piece_bikini": "dress the subject in a minimalistic thong bikini with sleek design, vibrant colors and realistic fabric texture",
+      "gstring_bikini": "dress the subject in a revealing g-string bikini with minimal coverage, vibrant colors and realistic fabric texture",  
+      "vstring_bikini": "dress the subject in a stylish v-string bikini with minimal coverage, vibrant colors and realistic fabric texture",  
+      "thong_one_piece_swimsuit": "dress the subject in a sleek thong one-piece swimsuit with minimal coverage, vibrant colors and realistic fabric texture",
+      "gstring_one_piece_swimsuit": "dress the subject in a revealing g-string one-piece swimsuit with minimal coverage, vibrant colors and realistic fabric texture",
+      "vstring_one_piece_swimsuit": "dress the subject in a stylish v-string one-piece swimsuit with minimal coverage, vibrant colors and realistic fabric texture",
+      "sling_bikini": "dress the subject in a fashionable sling bikini with unique cut, vibrant colors and realistic fabric texture", 
+      "sling_one_piece_swimsuit": "dress the subject in a sleek sling one-piece swimsuit with unique cut, vibrant colors and realistic fabric texture", 
+      "slingshot_bikini": "dress the subject in a daring slingshot bikini with minimal coverage, vibrant colors and realistic fabric texture",  
+      "slingshot_one_piece_swimsuit": "dress the subject in a daring slingshot one-piece swimsuit with minimal coverage, vibrant colors and realistic fabric texture",
+      "push-up_bikini": "dress the subject in a flattering push-up bikini with supportive design, vibrant colors and realistic fabric texture",
+      "push-up_one_piece_swimsuit": "dress the subject in a flattering push-up one-piece swimsuit with supportive design, vibrant colors and realistic fabric texture",
+      "push-up_bra_bikini": "dress the subject in a supportive push-up bra bikini with flattering design, vibrant colors and realistic fabric texture",
+      "wrap_bikini": "dress the subject in a stylish wrap bikini with adjustable ties, vibrant colors and realistic fabric texture",
+      "wrap_one_piece_swimsuit": "dress the subject in a stylish wrap one-piece swimsuit with adjustable ties, vibrant colors and realistic fabric texture",
+      "wired_bikini": "dress the subject in a supportive wired bikini with flattering design, vibrant colors and realistic fabric texture",
+      "wired_one_piece_swimsuit": "dress the subject in a supportive wired one-piece swimsuit with flattering design, vibrant colors and realistic fabric texture",
+      "beach_beachwear": "dress the subject in comfortable beachwear with lightweight fabrics and coordinated sun accessories",
+      "beach_one_piece_swimsuit": "dress the subject in a classic one-piece swimsuit with sleek design, supportive fit and smooth fabric",
+      "beach_cover_up": "dress the subject in a lightweight cover-up with flowing fabric, relaxed fit and stylish design",
+      "beach_sarong": "dress the subject in a versatile sarong with wrap-around design, soft fabric and adjustable fit",
+      "beach_dress": "dress the subject in a breezy beach dress with lightweight fabric, relaxed silhouette and casual style",
+      "beach_shorts": "dress the subject in comfortable beach shorts with lightweight fabric and relaxed fit",
+      "beach_top": "dress the subject in a casual beach top with lightweight fabric, relaxed fit and stylish design",
+      "beach_hat": "add a stylish beach hat with wide brim, breathable material and natural proportions",
+      "beach_sandals": "add comfortable beach sandals with adjustable straps and realistic footwear proportions"
+    },
+
+    "cultural_clothing": {
+      "cultural_traditional_abaya": "dress the subject in an elegant flowing traditional abaya with fine fabric drape, modest silhouette and subtle trim details",
+      "cultural_abaya_open_front": "dress the subject in an elegant open-front abaya with flowing sleeves, subtle embroidery and a coordinated inner outfit",
+      "cultural_abaya_embroidered": "dress the subject in a luxurious embroidered abaya with delicate threadwork along the sleeves and front edges",
+      "cultural_traditional_thobe": "dress the subject in a crisp well-tailored traditional thobe with clean matte cotton fabric, neat collar and natural creases",
+      "cultural_modern_thobe": "dress the subject in a modern tailored thobe with clean lines, refined collar and realistic fabric texture",
+      "cultural_kimono": "dress the subject in a traditional kimono with flowing fabric, intricate patterns and matching obi belt",
+      "cultural_cheongsam": "dress the subject in a traditional cheongsam with elegant fabric, refined tailoring and decorative details",
+      "cultural_hanbok": "dress the subject in a traditional hanbok with flowing skirt, fitted jacket and vibrant colors",
+      "cultural_dirndl": "dress the subject in a traditional dirndl with fitted bodice, flowing skirt and apron",
+      "cultural_lederhosen": "dress the subject in traditional lederhosen with suspenders and embroidered details",
+      "cultural_kilt": "dress the subject in a traditional kilt with pleated design, tartan pattern and matching accessories",
+      "cultural_dashiki": "dress the subject in a traditional dashiki with vibrant patterns, loose fit and comfortable design"
+    },
+
+    "themed_and_costumes": {
+      "uniform_school": "dress the subject in a neat traditional school uniform with a tailored blazer, shirt, coordinated skirt or trousers and appropriate footwear",
+      "uniform_maid": "dress the subject in a classic maid costume with a fitted dress, apron and decorative headpiece",
+      "uniform_librarian": "dress the subject in a professional librarian-inspired outfit with a fitted blouse, tailored skirt and optional cardigan",
+      "uniform_police_officer": "dress the subject in a realistic police officer uniform with fitted shirt, badge, utility belt and appropriate accessories",
+      "uniform_stewardess": "dress the subject in a professional airline uniform with a fitted blazer, tailored skirt or trousers and coordinated scarf",
+      "uniform_military": "dress the subject in a realistic military uniform with fitted jacket, trousers, boots and appropriate insignia",
+      "uniform_cosplay_costume": "dress the subject in a detailed cosplay costume with accurate character design, props and accessories",
+      "uniform_fantasy_armor": "dress the subject in a realistic fantasy armor set with intricate detailing, metallic textures and functional design",
+      "uniform_superhero_costume": "dress the subject in a superhero costume with distinctive design, emblem and optional cape",
+      "uniform_villain_costume": "dress the subject in a dark fantasy villain costume with dramatic design, textured fabrics and distinctive accessories"
+    },
+
+    "themed_fashion": {
+      "theme_historical_costume": "dress the subject in a historically accurate costume with period-specific fabrics, accessories and styling",
+      "theme_futuristic_outfit": "dress the subject in a futuristic outfit with sleek lines, metallic textures and innovative design elements",
+      "theme_steampunk_attire": "dress the subject in steampunk-inspired attire with Victorian-era elements, decorative gears and leather accessories",
+      "theme_cyberpunk_attire": "dress the subject in cyberpunk-inspired attire with neon accents, futuristic fabrics and contemporary accessories",
+      "theme_gothic_attire": "dress the subject in gothic-inspired attire with dark fabrics, lace details and dramatic accessories",
+      "theme_punk_attire": "dress the subject in punk-inspired attire with distressed fabrics, decorative studs and bold accessories"
+    },
+
+    "footwear": {
+      "shoes_classic_pumps": "add elegant classic pointed-toe pumps with refined leather texture and polished finish",
+      "shoes_ankle_boots": "add stylish leather ankle boots with structured shape and realistic stitching",
+      "shoes_knee_high_boots": "add elegant knee-high boots with smooth leather texture and natural folds",
+      "shoes_sneakers": "add clean modern casual sneakers with realistic materials and detailed construction",
+      "shoes_loafers": "add classic leather loafers with refined stitching and polished detailing",
+      "shoes_strappy_sandals": "add elegant strappy sandals with delicate straps and realistic footwear proportions",
+      "shoes_ballet_flats": "add simple elegant ballet flats with soft leather texture and rounded toe design"
+    },
+
+    "accessories": {
+      "accessory_silk_scarf": "add an elegant silk scarf with delicate patterns and natural flowing folds",
+      "accessory_waist_belt": "add a refined leather waist belt with a subtle polished buckle",
+      "accessory_blazer_brooch": "add a tasteful decorative brooch to the blazer with realistic metallic detailing",
+      "accessory_hat": "add a stylish coordinated hat with realistic material texture and natural proportions",
+      "accessory_handbag": "add an elegant handbag with realistic leather texture, accurate handles and detailed hardware",
+      "accessory_sunglasses": "add stylish sunglasses with realistic frames, lenses and natural reflections",
+      "accessory_jewelry": "add coordinated elegant jewelry with realistic metallic reflections and refined detailing"
+    },
+
+    "fabric_styles": {
+      "fabric_silk": "use luxurious silk fabric with a smooth surface, subtle sheen and realistic natural folds",
+      "fabric_satin": "use smooth satin fabric with soft highlights, realistic reflections and elegant draping",
+      "fabric_chiffon": "use lightweight chiffon with delicate transparency, airy movement and soft folds",
+      "fabric_linen": "use natural linen fabric with visible woven texture and relaxed creases",
+      "fabric_cotton": "use soft natural cotton fabric with realistic matte texture and gentle folds",
+      "fabric_velvet": "use rich velvet fabric with a soft pile, deep color and subtle directional reflections",
+      "fabric_denim": "use authentic denim with visible twill grain, stitching and natural wear",
+      "fabric_knit": "use detailed knitted fabric with visible yarn structure and natural stretch",
+      "fabric_leather": "use realistic leather with natural grain, subtle highlights and accurate material structure",
+      "fabric_tweed": "use textured tweed fabric with woven fibers and refined tailoring"
+    },
+
+    "preservation": {
+      "preserve_identity": "preserve the original face, identity, facial expression, hairstyle and recognizable features",
+      "preserve_pose": "preserve the original body proportions, pose, hands, arms and legs",
+      "preserve_composition": "preserve the original camera angle, framing, perspective, lighting and background",
+      "realistic_clothing": "ensure realistic garment construction, accurate seams, natural fabric folds, physically correct clothing fit and consistent shadows"
+    },
+    "velvet": {
+      "velvet_evening_gown": "dress the subject in an elegant floor-length crushed velvet evening gown with rich plush fabric texture, deep light-absorbing folds, subtle sheen along the ridges, and a tailored silhouette, keeping the face, lighting, and background unchanged ",
+      "velvet_cocktail_mini": "dress the subject in a fitted short velvet cocktail dress with soft plush pile texture, delicate draped neckline, and realistic fabric creases, keeping the face, lighting, and background unchanged ",
+      "velvet_wrap_midi": "dress the subject in a flattering velvet midi wrap dress with long sleeves, soft tactile sheen, natural waist tie, and realistic fabric folds, keeping the face, lighting, and background unchanged ",
+      "velvet_off_shoulder": "dress the subject in an off-the-shoulder velvet dress with a structured bodice, rich deep fabric texture, and soft specular highlights along the folds, keeping the face, lighting, and background unchanged "
+    },
+    "latex": {
+      "latex_glossy_midi": "dress the subject in a sleek high-gloss fitted latex midi dress with smooth mirror-like specular reflections, crisp contour highlights, and realistic taut material creases, keeping the face, lighting, and background unchanged ",
+      "latex_catsuit_full": "dress the subject in a sleek form-fitting glossy latex full-body catsuit with clean zipper detailing, sharp studio specular highlights, and realistic smooth material reflections, keeping the face, lighting, and background unchanged ",
+      "latex_corset_mini": "dress the subject in a structured glossy latex mini dress with subtle corset boning seams, smooth high-shine surface reflections, and realistic light interplay, keeping the face, lighting, and background unchanged ",
+      "latex_matte_trench_dress": "dress the subject in a modern tailored semi-matte liquid-latex wrap dress with a belted waist, soft satin-gloss sheen, and realistic folds, keeping the face, lighting, and background unchanged ",
+      "latex_with_collar": "dress the subject in a glossy latex dress with a high collar, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged ",  
+      "collar_with_latex": "dress the subject in a glossy latex dress with a high collar, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged  ",
+      "latex_bodysuit_with_gloves": "dress the subject in a sleek glossy latex bodysuit with matching gloves, smooth reflective surface, and realistic material highlights, keeping the face, lighting, and background unchanged   ",
+      "backless_latex_dress": "dress the subject in a fitted glossy latex backless dress with a low-cut back, smooth reflective surface, and realistic material highlights, keeping the face, lighting, and background unchanged   ",
+      "latex_with_cutouts": "dress the subject in a glossy latex dress with strategic cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "latex_with_belt": "dress the subject in a glossy latex dress with a matching belt, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "ropes": "dress the subject in a sleek glossy latex dress with strategic rope detailing, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "ropes_with_cutouts": "dress the subject in a glossy latex dress with strategic rope detailing and cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "belly_showing_latex_dress": "dress the subject in a glossy latex dress with a midriff cutout, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "latex_with_corset": "dress the subject in a glossy latex dress with corset detailing, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "latex_with_corset_and_cutouts": "dress the subject in a glossy latex dress with corset detailing and strategic cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "latex_with_cleavages_and_belly_showing": "dress the subject in a glossy latex dress with cleavage and midriff cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged    "
+    }
   }
 }
 
