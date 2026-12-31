@@ -181,6 +181,7 @@ class SDXLAllInOneNode:
         clothes_keys = _get_preset_keys("clothes", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
+        body_shape_keys = _get_preset_keys("body_shape", ["none"])
         lighting_keys = _get_preset_keys("lighting", ["none"])
 
         return {
@@ -271,6 +272,11 @@ class SDXLAllInOneNode:
                 "lighting_preset": (
                     lighting_keys,
                     {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
+                ),
+
+                "body_shape": (
+                    body_shape_keys,
+                    {"default": "none" if "none" in body_shape_keys else body_shape_keys[0]},
                 ),
                 # --- Prompt ---
                 "prompt": (
@@ -550,6 +556,7 @@ class SDXLAllInOneNode:
         aurora_preset,
         background_preset,
         lighting_preset,
+        body_shape,
         prompt,
         size_mode,
         scale,
@@ -590,6 +597,7 @@ class SDXLAllInOneNode:
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
             ("lighting", lighting_preset),
+            ("body_shape", body_shape),
         ):
            if value != "none":
                 text = _get_preset_text(category, value)

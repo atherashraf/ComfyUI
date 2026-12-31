@@ -229,6 +229,7 @@ class Flux2AllInOneNode:
         clothes_keys = _get_preset_keys("clothes", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
+        body_shape_keys = _get_preset_keys("body_shape", ["none"])
         lighting_keys = _get_preset_keys("lighting", ["none"])
 
         return {
@@ -338,6 +339,11 @@ class Flux2AllInOneNode:
                 "lighting_preset": (
                     lighting_keys,
                     {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
+                ),
+
+                "body_shape": (
+                    body_shape_keys,
+                    {"default": "none" if "none" in body_shape_keys else body_shape_keys[0]},
                 ),
 
                 # --- Prompt ---
@@ -731,6 +737,7 @@ class Flux2AllInOneNode:
         aurora_preset,
         background_preset,
         lighting_preset,
+        body_shape,
         prompt,
         size_mode,
         scale,
@@ -779,6 +786,7 @@ class Flux2AllInOneNode:
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
             ("lighting", lighting_preset),
+            ("body_shape", body_shape),
         ):
            if value != "none":
                 text = _get_preset_text(category, value)
@@ -803,7 +811,7 @@ class Flux2AllInOneNode:
             f"style={style_preset}, style_mode={style_mode}, cam={camera_angle}, "
             f"rot={subject_rotation}, hair={hair_style}, piercing={body_piercing}, "
             f"clothes={clothes_preset}, aurora={aurora_preset}, background={background_preset}, "
-            f"lighting={lighting_preset}"
+            f"lighting={lighting_preset}, body_shape={body_shape}"
         )
         print(
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "
