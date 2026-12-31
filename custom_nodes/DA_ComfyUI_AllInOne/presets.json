@@ -335,13 +335,7 @@
       "apple_shape_buttocks": "enhance the buttocks with a rounded, apple-shaped silhouette, emphasizing balanced fullness and smooth curved contours while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged"
 
     },
-    "physique_and_build": {
-      "built_like_a_dancer": "create an elegant dancer-like physique, emphasizing graceful posture, balanced proportions, natural muscle definition, and fluid body lines while maintaining realistic anatomy, keeping the face, pose, lighting, and background unchanged",
-      "athletic_build": "emphasize a naturally athletic physique with balanced proportions and subtle muscle definition while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
-      "slim_and_toned": "create a naturally defined physique with balanced proportions and subtle muscle definition while preserving the original anatomy and posture, keeping the face, pose, lighting, and background unchanged",
-      "muscular_build": "emphasize naturally developed muscle definition and balanced body proportions while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
-      "soft_curves": "emphasize gentle, rounded body contours and naturally balanced curves while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged"
-    },
+   
       "overall_silhouette": {
       "hourglass": "naturally balanced hourglass silhouette with a defined waist and proportionate upper and lower body contours",
       "pear_shape": "pear-shaped silhouette with fuller hips and thighs and a proportionately narrower upper body",
@@ -393,15 +387,19 @@
 
     "physique_and_build": {
       "dancer_physique": "elegant physique with graceful posture, balanced proportions, and natural muscle definition",
-      "athletic_build": "naturally athletic physique with balanced muscular development",
       "lean_build": "lean physique with subtle anatomical definition and balanced proportions",
-      "muscular_build": "well-developed musculature with realistic body proportions",
       "soft_build": "soft natural body contours with gentle transitions between body regions",
       "robust_build": "solid physique with naturally broad and balanced body proportions",
       "petite_frame": "compact body frame with naturally proportioned anatomy",
       "tall_frame": "elongated body frame with naturally balanced proportions",
       "voluptuous_build": "fuller body silhouette with rounded contours and balanced proportions",
-      "curvy_athletic": "athletic physique combining natural muscle definition with rounded body contours"
+      "curvy_athletic": "athletic physique combining natural muscle definition with rounded body contours",
+      "built_like_a_dancer": "create an elegant dancer-like physique, emphasizing graceful posture, balanced proportions, natural muscle definition, and fluid body lines while maintaining realistic anatomy, keeping the face, pose, lighting, and background unchanged",
+      "athletic_build": "emphasize a naturally athletic physique with balanced proportions and subtle muscle definition while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "slim_and_toned": "create a naturally defined physique with balanced proportions and subtle muscle definition while preserving the original anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "muscular_build": "emphasize naturally developed muscle definition and balanced body proportions while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "soft_curves": "emphasize gentle, rounded body contours and naturally balanced curves while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged"
+
     },
 
     "posture_and_body_lines": {

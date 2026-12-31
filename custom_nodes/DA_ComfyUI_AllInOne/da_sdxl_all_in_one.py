@@ -146,7 +146,8 @@ class SDXLAllInOneNode:
     DESCRIPTION = (
         "DA_SDXL image generation, img2img, inpainting, and outpainting "
         "using standard SDXL checkpoints with optional VAE override, LoRA, "
-        "styles, style modes, clothes, aurora, backgrounds, and presets.json."
+        "styles, style modes, clothes, aurora, backgrounds, lighting, poses, "
+        "and body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -265,7 +266,7 @@ class SDXLAllInOneNode:
                     {"default": "none" if "none" in aurora_keys else aurora_keys[0]},
                 ),
 
-               "background_preset": (
+                "background_preset": (
                     background_keys,
                     {"default": "none" if "none" in background_keys else background_keys[0]},
                 ),
@@ -284,6 +285,7 @@ class SDXLAllInOneNode:
                     body_shape_keys,
                     {"default": "none" if "none" in body_shape_keys else body_shape_keys[0]},
                 ),
+
                 # --- Prompt ---
                 "prompt": (
                     "STRING",
@@ -562,6 +564,7 @@ class SDXLAllInOneNode:
         aurora_preset,
         background_preset,
         lighting_preset,
+        pose_and_interaction_presets,
         body_shape,
         prompt,
         size_mode,
@@ -606,7 +609,7 @@ class SDXLAllInOneNode:
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
         ):
-           if value != "none":
+            if value != "none":
                 text = _get_preset_text(category, value)
                 if text:
                     prefixes.append(text.strip())
@@ -627,7 +630,8 @@ class SDXLAllInOneNode:
             f"[DA_SDXL] Presets: retouch={retouch_preset}, style={style_preset}, "
             f"style_mode={style_mode}, cam={camera_angle}, rot={subject_rotation}, "
             f"hair={hair_style}, piercing={body_piercing}, clothes={clothes_preset}, "
-            f"aurora={aurora_preset}, background={background_preset}, lighting={lighting_preset}"
+            f"aurora={aurora_preset}, background={background_preset}, lighting={lighting_preset}, "
+            f"pose={pose_and_interaction_presets}, body_shape={body_shape}"
         )
         print(
             f"[DA_SDXL] Params: steps={steps} | cfg={cfg} | denoise={denoise} | "

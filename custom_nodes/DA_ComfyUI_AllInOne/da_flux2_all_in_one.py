@@ -199,7 +199,8 @@ class Flux2AllInOneNode:
     DESCRIPTION = (
         "DA_FLUX2 text-to-image, image editing, face/hair/makeup reference swapping, "
         "skin retouching, styles, style modes, camera angles, subject rotation, "
-        "hair styles, piercings, clothes, aurora, and backgrounds (via presets.json)."
+        "hair styles, piercings, clothes, aurora, backgrounds, lighting, poses, and "
+        "body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -332,7 +333,7 @@ class Flux2AllInOneNode:
                     {"default": "none" if "none" in aurora_keys else aurora_keys[0]},
                 ),
 
-               "background_preset": (
+                "background_preset": (
                     background_keys,
                     {"default": "none" if "none" in background_keys else background_keys[0]},
                 ),
@@ -743,6 +744,7 @@ class Flux2AllInOneNode:
         aurora_preset,
         background_preset,
         lighting_preset,
+        pose_and_interaction_presets,
         body_shape,
         prompt,
         size_mode,
@@ -795,7 +797,7 @@ class Flux2AllInOneNode:
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
         ):
-           if value != "none":
+            if value != "none":
                 text = _get_preset_text(category, value)
                 if text:
                     prefixes.append(text.strip())
@@ -818,7 +820,7 @@ class Flux2AllInOneNode:
             f"style={style_preset}, style_mode={style_mode}, cam={camera_angle}, "
             f"rot={subject_rotation}, hair={hair_style}, piercing={body_piercing}, "
             f"clothes={clothes_preset}, aurora={aurora_preset}, background={background_preset}, "
-            f"lighting={lighting_preset}, body_shape={body_shape}"
+            f"lighting={lighting_preset}, pose={pose_and_interaction_presets}, body_shape={body_shape}"
         )
         print(
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "
