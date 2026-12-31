@@ -175,6 +175,45 @@
     "fantasy_and_other": {
       "space": "outer space scene, stars, planets, and cosmic phenomena ",
       "underwater": "underwater scene, marine life, and aquatic environment "
+    },
+    "rooms_home": {
+      "modern_living_room": "modern cozy living room interior, plush neutral sofa, warm ambient lamps, minimalist coffee table, large window with soft daylight ",
+      "drawing_room_classic": "elegant classic drawing room interior, formal upholstered seating, ornate wooden trim, chandelier lighting, tasteful framed art and rugs ",
+      "drawing_room_majlis": "traditional luxurious majlis drawing room, low plush cushioned seating along the walls, intricate geometric carpets, warm brass lanterns and soft ambient glow ",
+      "dining_room_modern": "stylish modern dining room interior, sleek wooden dining table, upholstered chairs, pendant light fixture, clean warm contemporary decor ",
+      "dining_room_formal": "grand formal dining room interior, long polished table with fine tableware, tall dining chairs, sparkling chandelier, draped curtains ",
+      "bedroom_luxury": "upscale contemporary bedroom interior, neatly made plush bed with layered linens, soft bedside lamps, warm wood accents, calm inviting lighting ",
+      "bedroom_cozy": "cozy minimalist bedroom interior, soft warm bedding, sheer curtains diffusing natural morning light, indoor plant, serene atmosphere ",
+      "kitchen_modern": "sleek modern kitchen interior, marble island countertop, matte cabinetry, warm under-cabinet lighting, clean bright contemporary finish ",
+      "home_office": "refined home office interior, tidy wooden desk, bookshelf lined with books, warm desk lamp, soft natural window light ",
+      "balcony_terrace": "stylish apartment balcony terrace, outdoor lounge chair, potted greenery, soft evening city lights in the background "
+    },
+    "bathroom_and_shower": {
+      "shower_modern_glass": "luxury modern walk-in glass shower, rain showerhead, soft steam mist, light marble wall tiles, subtle recessed warm lighting ",
+      "shower_dark_spa": "moody dark spa shower interior, matte black fixtures, textured slate stone walls, gentle falling water droplets, dramatic soft rim lighting ",
+      "bathroom_marble_vanity": "upscale white marble bathroom interior, large backlit mirror, brass faucet, folded white towels, clean serene spa-like lighting ",
+      "bathroom_bathtub_spa": "relaxing luxury spa bathroom with a freestanding soaking tub, soft candlelight, subtle steam, warm stone finishes and greenery "
+    },
+    "ladies_and_boudoir": {
+      "ladies_vanity_room": "elegant ladies dressing and vanity room, Hollywood-style lit mirror, velvet stool, organized perfume bottles and jewelry tray, soft flattering pastel lighting ",
+      "ladies_walk_in_closet": "luxury boutique-style walk-in closet interior, illuminated glass shelving, neatly arranged designer garments and handbags, plush rug, warm golden lighting ",
+      "ladies_lounge_pastel": "chic ladies salon lounge interior, blush velvet armchairs, gold-trimmed marble side table, fresh floral arrangement, airy soft daylight ",
+      "ladies_makeup_studio": "bright clean beauty and makeup studio interior, professional vanity lighting, sleek neutral backdrop, soft crisp reflections "
+    },
+    "royal_and_luxury": {
+      "royal_palace_hall": "opulent royal palace hall interior, soaring arched ceilings, gilded gold moldings, towering marble columns, grand crystal chandeliers, polished reflective floors ",
+      "royal_bedroom_suite": "extravagant royal bedroom suite, ornate carved canopy bed with silk drapes, rich damask wallpaper, antique gold accents, warm regal chandelier light ",
+      "royal_drawing_room": "lavish royal drawing room, gilded baroque armchairs, intricate Persian silk carpet, frescoed ceiling, massive draped velvet curtains, warm golden glow ",
+      "royal_dining_banquet": "magnificent royal banquet dining hall, long ornate table adorned with gold candelabras and floral centerpieces, grand chandeliers, regal architectural splendor ",
+      "royal_throne_gallery": "grand regal gallery hallway, symmetrical arches, velvet runners, ornate gold-framed portraits, dramatic sunlit beams across polished marble ",
+      "luxury_hotel_lobby": "five-star luxury hotel lobby interior, soaring atrium, sculptural crystal chandelier, glossy marble floors, lush floral centerpiece, warm architectural lighting ",
+      "penthouse_night_view": "ultra-luxury high-rise penthouse living room at night, floor-to-ceiling glass windows overlooking glowing city skyline lights, sleek modern furniture, moody ambient glow "
+    },
+    "studios_and_public": {
+      "dark_matte_studio": "clean dark matte charcoal-black photography studio background, subtle vignette, crisp subject separation ",
+      "bright_white_studio": "clean bright seamless off-white photography studio background, soft high-key airy lighting ",
+      "cafe_cozy_interior": "warm cozy boutique cafe interior, wooden tables, soft hanging Edison bulbs, blurred background bokeh, inviting atmosphere ",
+      "art_gallery": "minimalist contemporary art gallery interior, crisp white walls, polished concrete floor, soft directional spotlighting "
     }
   },
 "camera_angles": {
