@@ -403,6 +403,7 @@
     },
 
     "posture_and_body_lines": {
+      "none":"none",
       "graceful_posture": "naturally graceful posture with balanced alignment and relaxed body positioning",
       "upright_posture": "upright body alignment with naturally balanced shoulders and spine",
       "elegant_body_lines": "smooth, flowing body lines with balanced anatomical proportions",
