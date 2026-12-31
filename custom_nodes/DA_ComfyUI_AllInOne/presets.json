@@ -214,6 +214,202 @@
       "bright_white_studio": "clean bright seamless off-white photography studio background, soft high-key airy lighting ",
       "cafe_cozy_interior": "warm cozy boutique cafe interior, wooden tables, soft hanging Edison bulbs, blurred background bokeh, inviting atmosphere ",
       "art_gallery": "minimalist contemporary art gallery interior, crisp white walls, polished concrete floor, soft directional spotlighting "
+    },
+    "streets_and_architecture": {
+      "urban_street_day": "realistic urban street scene, modern buildings lining both sides, paved roadway, sidewalks, natural daylight, realistic city atmosphere",
+
+      "urban_street_night": "vibrant city street at night, illuminated storefronts, streetlights, glowing windows, cinematic nighttime atmosphere",
+
+      "old_town_street": "charming old-town street, historic architecture, textured building facades, cobblestone pavement, warm natural daylight",
+
+      "european_street": "beautiful European street scene, elegant historic buildings, decorative balconies, cobblestone sidewalks, charming architectural details",
+
+      "modern_city_street": "modern metropolitan street, contemporary glass buildings, wide sidewalks, clean road surfaces, sophisticated urban environment",
+
+      "residential_street": "quiet residential neighborhood street, attractive houses, landscaped gardens, paved sidewalks, peaceful daytime atmosphere",
+
+      "street_corner": "realistic city street corner, intersecting sidewalks, storefronts, architectural facades, natural urban perspective",
+
+      "street_alley": "narrow urban alleyway, textured brick walls, atmospheric lighting, interesting architectural details, cinematic perspective",
+
+      "brick_wall_street": "weathered exposed brick wall along an urban sidewalk, authentic brick texture, subtle imperfections, natural daylight",
+
+      "concrete_wall_street": "minimalist textured concrete exterior wall beside a city sidewalk, subtle architectural details, soft natural shadows",
+
+      "painted_wall_street": "beautifully painted exterior street wall, smooth plaster texture, muted architectural colors, realistic urban surroundings",
+
+      "graffiti_wall": "urban graffiti-covered wall with colorful street art, expressive painted textures, authentic contemporary street atmosphere",
+
+      "stone_wall_street": "traditional natural stone exterior wall, detailed masonry textures, aged architectural character, realistic street setting",
+
+      "modern_glass_skyscrapers": "towering modern glass skyscrapers, reflective architectural facades, dramatic upward perspective, bright city atmosphere",
+
+      "skyscraper_street_view": "street-level view surrounded by towering skyscrapers, impressive vertical architecture, reflective glass facades, realistic metropolitan perspective",
+
+      "skyscraper_skyline_day": "impressive city skyline filled with modern skyscrapers, clear blue sky, bright daylight, expansive urban panorama",
+
+      "skyscraper_skyline_night": "dramatic nighttime skyline featuring illuminated skyscrapers, glowing office windows, colorful city lights, cinematic atmosphere",
+
+      "downtown_business_district": "busy downtown business district, tall corporate buildings, glass office towers, landscaped sidewalks, sophisticated metropolitan setting",
+
+      "urban_plaza": "open contemporary city plaza surrounded by modern architecture, decorative paving, urban landscaping, attractive public space",
+
+      "city_pedestrian_street": "pedestrian-friendly city street, attractive storefronts, decorative street lamps, paved walkway, elegant urban surroundings",
+
+      "boulevard_palm_trees": "wide modern city boulevard lined with tall palm trees, landscaped sidewalks, elegant buildings, bright sunny atmosphere",
+
+      "rainy_city_street": "realistic rainy urban street, wet pavement reflecting city lights, modern buildings, atmospheric overcast lighting",
+
+      "sunset_city_street": "urban street during golden hour, warm sunlight illuminating building facades, long soft shadows, beautiful cinematic atmosphere"
+    }
+  },
+  "body_shape": {
+    "none": "",
+    "natural_and_build": {
+      "slim_slender": "adjust body proportions to a naturally slim and slender build with delicate shoulders and lean limbs, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "petite": "adjust body proportions to a naturally petite compact frame with balanced proportions, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "average_natural": "adjust body proportions to a balanced natural average build with realistic anatomy and soft contours, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "tall_model": "adjust body proportions to a tall elongated fashion-model physique with long balanced limbs and poised posture, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "pear_shaped": "adjust body proportions to a natural pear-shaped silhouette with slightly narrower shoulders and fuller balanced hips, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "hourglass": "adjust body proportions to a balanced classic hourglass silhouette with a defined waist and harmonious shoulders and hips, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "curvy_full": "adjust body proportions to a natural soft curvy full-figured silhouette with realistic folds and clothing drape, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "plus_size": "adjust body proportions to a confident natural plus-size full-body build with realistic soft anatomy and natural garment fit, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "zero_waste": "adjust body proportions to a sustainable zero-waste fashion silhouette with eco-conscious garment drape and natural posture, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "big_breasts_and_buttocks":"subtly enhance the size and fullness of both the breasts and buttocks while maintaining natural anatomy and posture, keeping the face, pose, lighting, and background unchanged  ",
+      "curvous":"subtly enhance the overall curves of the body, emphasizing a more pronounced waist-to-hip ratio while preserving natural anatomy and posture, keeping the face, pose, lighting, and background unchanged  ",
+      "fat_and_curvy":"subtly enhance the overall body size and curves, emphasizing a fuller figure while maintaining natural anatomy and posture, keeping the face, pose, lighting, and background unchanged  ",
+      "saggy_big_breasts":"subtly adjust the breasts to a more natural sagging appearance while preserving realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged  ",
+      "errected_nipples":"subtly adjust the nipples to a more erect appearance while preserving natural anatomy and posture, keeping the face, pose, lighting, and background unchanged  ",
+     
+        "built_like_a_dancer": "refine the overall physique into an elegant dancer-like silhouette, emphasizing balanced proportions, graceful posture, natural muscle definition, and fluid body lines while maintaining realistic anatomy, keeping the face, pose, lighting, and background unchanged"
+
+    },
+    "athletic_and_fit": {
+      "lean_toned": "adjust body proportions to a lean lightly toned athletic physique with subtle muscle definition and healthy posture, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "fit_athletic": "adjust body proportions to a fit athletic build with well-defined arms, shoulders, and core, realistic anatomy and natural skin texture, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "muscular_defined": "adjust body proportions to a strong muscular physique with clearly defined sculpted muscle tone across shoulders, arms, and torso, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background ",
+      "broad_shoulders": "adjust body proportions to an athletic frame with broad structured shoulders and a tapered waist, strictly preserving exact facial identity, features, expression, pose, clothing style, lighting, and background "
+    },
+    "body_curves": {
+      "big_breasts_and_buttocks": "subtly enhance the size and fullness of both the breasts and buttocks while maintaining natural anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "curvy": "subtly enhance the overall curves of the body, emphasizing a more pronounced waist-to-hip ratio while preserving natural anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "fat_and_curvy": "subtly enhance the overall body size and curves, emphasizing a fuller figure while maintaining natural anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "full_figured": "create a naturally fuller overall silhouette with balanced proportions and soft body contours while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "hourglass_figure": "emphasize a balanced hourglass silhouette with a defined waist and naturally proportioned upper and lower body curves while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "pear_shaped": "create a naturally pear-shaped silhouette with proportionally fuller hips and thighs and a balanced upper body while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged"
+    },
+    "breast_shapes": {
+      "saggy_big_breasts": "adjust the breasts to a naturally fuller and heavier appearance with realistic downward contours, preserving natural anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+     "round_shape": "naturally rounded breast shape with balanced upper and lower fullness, maintaining realistic anatomy and proportions",
+
+    "teardrop_shape": "teardrop-shaped breasts with gently sloping upper contours and naturally fuller lower contours, maintaining realistic anatomy and proportions",
+
+    "bell_shape": "bell-shaped breasts with a narrower upper contour and fuller lower contour, maintaining realistic anatomy and proportions",
+
+    "east_west_shape": "breasts with naturally outward-facing contours and a wider lateral appearance, maintaining realistic anatomy and proportions",
+
+    "wide_set_breasts": "breasts positioned naturally farther apart with balanced proportions and realistic chest anatomy",
+
+    "close_set_breasts": "breasts positioned naturally closer together with realistic spacing and chest anatomy",
+
+    "asymmetrical_breasts": "subtle natural differences in breast size and shape, preserving realistic anatomical asymmetry",
+
+    "shallow_breasts": "breasts with a wider base and relatively shallow forward projection, maintaining natural anatomical proportions",
+
+    "projected_breasts": "breasts with a more pronounced forward projection and naturally rounded contours, maintaining realistic anatomy",
+
+    "pendulous_breasts": "naturally hanging breast shape with soft downward contours and realistic anatomical proportions",
+
+    "wide_base_breasts": "breasts with a naturally wider attachment across the chest and smooth, balanced contours",
+
+    "narrow_base_breasts": "breasts with a naturally narrower attachment across the chest and proportionate forward projection",
+
+    "natural_asymmetry": "preserve subtle differences between the two breasts in size, position, and contour for a realistic natural appearance",
+
+    "soft_rounded_shape": "softly rounded breast contours with gentle transitions and balanced natural proportions",
+      "erect_nipples": "adjust the nipples to a more prominent appearance while preserving natural anatomical proportions, keeping the face, pose, lighting, and background unchanged"
+    },
+    "buttocks_shapes": {
+      "bubble_buttocks": "enhance the buttocks with a rounder, fuller, bubble-shaped appearance, emphasizing smooth natural contours while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "upside_down_heart_buttocks": "shape the buttocks into an upside-down heart silhouette, with fuller upper curves and a naturally tapered lower contour, maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "apple_shape_buttocks": "enhance the buttocks with a rounded, apple-shaped silhouette, emphasizing balanced fullness and smooth curved contours while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged"
+
+    },
+    "physique_and_build": {
+      "built_like_a_dancer": "create an elegant dancer-like physique, emphasizing graceful posture, balanced proportions, natural muscle definition, and fluid body lines while maintaining realistic anatomy, keeping the face, pose, lighting, and background unchanged",
+      "athletic_build": "emphasize a naturally athletic physique with balanced proportions and subtle muscle definition while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "slim_and_toned": "create a naturally defined physique with balanced proportions and subtle muscle definition while preserving the original anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "muscular_build": "emphasize naturally developed muscle definition and balanced body proportions while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged",
+      "soft_curves": "emphasize gentle, rounded body contours and naturally balanced curves while maintaining realistic anatomy and posture, keeping the face, pose, lighting, and background unchanged"
+    },
+      "overall_silhouette": {
+      "hourglass": "naturally balanced hourglass silhouette with a defined waist and proportionate upper and lower body contours",
+      "pear_shape": "pear-shaped silhouette with fuller hips and thighs and a proportionately narrower upper body",
+      "apple_shape": "rounded central body silhouette with naturally balanced upper and lower body proportions",
+      "rectangle_shape": "straight body silhouette with relatively balanced shoulder, waist, and hip proportions",
+      "inverted_triangle": "silhouette with broader shoulders and a proportionately narrower waist and hips",
+      "diamond_shape": "silhouette with fuller central contours and naturally balanced shoulders and hips",
+      "oval_shape": "softly rounded overall silhouette with smooth, continuous body contours"
+    },
+
+    "waist_and_torso": {
+      "defined_waist": "naturally defined waistline with smooth transitions into the ribcage and hips",
+      "straight_waist": "relatively straight waistline with subtle natural body contours",
+      "long_torso": "naturally elongated torso with balanced proportions",
+      "short_torso": "compact torso with naturally proportioned ribcage and waist",
+      "curved_torso": "gently curved torso with smooth natural waist and abdominal contours",
+      "athletic_core": "naturally developed abdominal and core definition with realistic muscle contours"
+    },
+
+    "hips_and_pelvis": {
+      "wide_hips": "naturally wider hip structure with balanced pelvic proportions",
+      "narrow_hips": "relatively narrow hip structure with proportionate body contours",
+      "rounded_hips": "smoothly rounded hip contours with balanced proportions",
+      "high_hip_structure": "prominent upper hip contours with naturally defined waist transitions",
+      "straight_hips": "relatively straight hip contours with subtle natural curves",
+      "flared_hips": "gently outward-flaring hip contours with balanced body proportions"
+    },
+
+    "legs_and_thighs": {
+      "long_legs": "elongated legs with naturally balanced proportions relative to the torso",
+      "shorter_legs": "compact leg proportions with a naturally balanced overall silhouette",
+      "athletic_legs": "naturally developed leg muscles with balanced definition",
+      "muscular_thighs": "well-developed thigh muscles with smooth, realistic contours",
+      "full_thighs": "naturally fuller thighs with rounded, proportionate contours",
+      "slender_legs": "naturally slender legs with subtle anatomical definition",
+      "strong_calves": "well-developed calf muscles with realistic definition",
+      "balanced_legs": "harmoniously proportioned legs with natural muscle contours"
+    },
+
+    "shoulders_and_upper_body": {
+      "broad_shoulders": "naturally broad shoulder structure with balanced upper-body proportions",
+      "narrow_shoulders": "relatively narrow shoulder structure with natural anatomical proportions",
+      "athletic_shoulders": "defined shoulder contours with subtle natural muscle development",
+      "rounded_shoulders": "smoothly rounded shoulder contours with natural transitions",
+      "slender_arms": "naturally proportioned arms with subtle muscle definition",
+      "toned_arms": "balanced arm contours with realistic muscle definition",
+      "strong_arms": "naturally developed arm muscles with realistic proportions"
+    },
+
+    "physique_and_build": {
+      "dancer_physique": "elegant physique with graceful posture, balanced proportions, and natural muscle definition",
+      "athletic_build": "naturally athletic physique with balanced muscular development",
+      "lean_build": "lean physique with subtle anatomical definition and balanced proportions",
+      "muscular_build": "well-developed musculature with realistic body proportions",
+      "soft_build": "soft natural body contours with gentle transitions between body regions",
+      "robust_build": "solid physique with naturally broad and balanced body proportions",
+      "petite_frame": "compact body frame with naturally proportioned anatomy",
+      "tall_frame": "elongated body frame with naturally balanced proportions",
+      "voluptuous_build": "fuller body silhouette with rounded contours and balanced proportions",
+      "curvy_athletic": "athletic physique combining natural muscle definition with rounded body contours"
+    },
+
+    "posture_and_body_lines": {
+      "graceful_posture": "naturally graceful posture with balanced alignment and relaxed body positioning",
+      "upright_posture": "upright body alignment with naturally balanced shoulders and spine",
+      "elegant_body_lines": "smooth, flowing body lines with balanced anatomical proportions",
+      "relaxed_posture": "natural relaxed posture with realistic body positioning",
+      "dancer_alignment": "balanced body alignment with graceful posture and controlled movement"
     }
   },
 "camera_angles": {
@@ -227,7 +423,12 @@
       "side_profile": "clean side profile shot, camera positioned 90 degrees to the side of the subject ",
       "back_view": "back view shot, camera positioned directly behind the subject looking at their back and shoulders, natural perspective ",
       "close_up_portrait": "tight close-up portrait shot, framing head and shoulders, 85mm lens shallow depth of field ",
-      "wide_angle_full_body": "wide-angle full-body shot, 24mm lens showing the entire subject and surrounding environment "
+      "wide_angle_full_body": "wide-angle full-body shot, 24mm lens showing the entire subject and surrounding environment ",
+      "full_body": "full-body shot, camera positioned to capture the entire subject from head to toe, natural perspective and proportions ",
+      "medium_shot": "medium shot, framing the subject from waist up, balanced composition and natural perspective ",
+      "long_shot": "long shot, camera positioned at a distance to capture the subject in full context with the surrounding environment, natural perspective ",  
+      "overhead": "overhead shot, camera positioned directly above the subject looking straight down, flat perspective and clear composition "
+
     },
     "low_angle": {
       "default": "low-angle shot looking slightly upward at the subject, dramatic confident perspective ",
@@ -771,6 +972,52 @@
       "latex_with_corset_and_cutouts_and_belly_showing": "dress the subject in a glossy latex dress with corset detailing, strategic cutouts, and midriff exposure, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   " ,
       "cage_dress_with_cutouts": "dress the subject in a glossy latex cage dress with strategic cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   "
     }
+  },
+  "pose_and_interaction_presets": {
+    "animal_interactions": {
+      "snake_wrapped_around_body": "a large non-venomous snake loosely draped around the subject's shoulders and torso, natural relaxed posture, realistic animal anatomy",
+      "snake_around_neck": "a snake gently resting around the shoulders and neck, natural interaction and realistic proportions",
+      "snake_in_hands": "the subject gently holding a snake with both hands, natural arm positioning and realistic interaction",
+      "snake_over_shoulders": "a snake draped naturally across both shoulders, with its body hanging loosely along the upper torso",
+      "reptile_on_shoulder": "a large friendly reptile resting naturally on one shoulder, realistic scales and anatomical details",
+      "lizard_on_arm": "a large lizard resting naturally along the subject's forearm, realistic animal proportions",
+      "parrot_on_shoulder": "a colorful parrot perched naturally on one shoulder, detailed feathers and realistic positioning",
+      "bird_on_hand": "a beautiful bird perched on the subject's outstretched hand, natural interaction",
+      "butterfly_on_hand": "a delicate butterfly resting on the subject's fingertips, detailed wings",
+      "cat_in_arms": "the subject gently holding a cat in their arms, relaxed natural posture",
+      "dog_by_side": "a friendly dog standing naturally beside the subject"
+    },
+
+    "object_interactions": {
+      "holding_flower": "the subject gently holding a flower in one hand",
+      "holding_bouquet": "the subject holding a beautiful bouquet of flowers",
+      "holding_handbag": "the subject naturally holding an elegant handbag",
+      "holding_umbrella": "the subject holding an open umbrella with a relaxed natural posture",
+      "holding_coffee": "the subject holding a coffee cup casually",
+      "reading_book": "the subject holding and reading an open book",
+      "holding_phone": "the subject holding a smartphone naturally",
+      "leaning_on_wall": "the subject casually leaning against a wall with relaxed posture",
+      "sitting_on_chair": "the subject sitting naturally on an elegant chair",
+      "holding_hat": "the subject holding a stylish hat in one hand"
+    },
+
+    "environment_interactions": {
+      "standing_in_rain": "the subject standing outdoors in gentle rainfall, natural interaction with the environment",
+      "walking_in_water": "the subject walking through shallow water, realistic water movement and reflections",
+      "standing_by_window": "the subject standing beside a large window with soft natural light",
+      "leaning_on_railing": "the subject casually leaning against an architectural railing",
+      "sitting_on_steps": "the subject sitting naturally on outdoor architectural steps",
+      "walking_through_garden": "the subject walking along a garden pathway surrounded by flowers and greenery",
+      "standing_under_tree": "the subject standing beneath a large tree with natural foliage surrounding them"
+    },
+
+    "social_interactions": {
+      "holding_hands": "two subjects naturally holding hands",
+      "side_by_side": "two subjects standing comfortably beside each other",
+      "friendly_side_hug": "two subjects sharing a friendly side embrace",
+      "group_conversation": "a group of subjects standing naturally in a conversational arrangement"
+    }
   }
+
 }
 

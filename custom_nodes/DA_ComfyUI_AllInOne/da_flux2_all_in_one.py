@@ -229,6 +229,7 @@ class Flux2AllInOneNode:
         clothes_keys = _get_preset_keys("clothes", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
+        pose_and_interaction_presets_keys = _get_preset_keys("pose_and_interaction_presets", ["none"])
         body_shape_keys = _get_preset_keys("body_shape", ["none"])
         lighting_keys = _get_preset_keys("lighting", ["none"])
 
@@ -339,6 +340,11 @@ class Flux2AllInOneNode:
                 "lighting_preset": (
                     lighting_keys,
                     {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
+                ),
+
+                "pose_and_interaction_presets": (
+                    pose_and_interaction_presets_keys,
+                    {"default": "none" if "none" in pose_and_interaction_presets_keys else pose_and_interaction_presets_keys[0]},
                 ),
 
                 "body_shape": (
@@ -786,6 +792,7 @@ class Flux2AllInOneNode:
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
             ("lighting", lighting_preset),
+            ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
         ):
            if value != "none":
