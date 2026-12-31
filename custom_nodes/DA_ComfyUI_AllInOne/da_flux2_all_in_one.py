@@ -229,6 +229,7 @@ class Flux2AllInOneNode:
         clothes_keys = _get_preset_keys("clothes", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
+        lighting_keys = _get_preset_keys("lighting", ["none"])
 
         return {
             "required": {
@@ -329,9 +330,14 @@ class Flux2AllInOneNode:
                     {"default": "none" if "none" in aurora_keys else aurora_keys[0]},
                 ),
 
-                "background_preset": (
+               "background_preset": (
                     background_keys,
                     {"default": "none" if "none" in background_keys else background_keys[0]},
+                ),
+
+                "lighting_preset": (
+                    lighting_keys,
+                    {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
                 ),
 
                 # --- Prompt ---
@@ -724,6 +730,7 @@ class Flux2AllInOneNode:
         clothes_preset,
         aurora_preset,
         background_preset,
+        lighting_preset,
         prompt,
         size_mode,
         scale,
@@ -771,8 +778,9 @@ class Flux2AllInOneNode:
             ("clothes", clothes_preset),
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
+            ("lighting", lighting_preset),
         ):
-            if value != "none":
+           if value != "none":
                 text = _get_preset_text(category, value)
                 if text:
                     prefixes.append(text.strip())
@@ -794,7 +802,8 @@ class Flux2AllInOneNode:
             f"[DA_FLUX2] Presets: img2_role={image_2_role}, retouch={retouch_preset}, "
             f"style={style_preset}, style_mode={style_mode}, cam={camera_angle}, "
             f"rot={subject_rotation}, hair={hair_style}, piercing={body_piercing}, "
-            f"clothes={clothes_preset}, aurora={aurora_preset}, background={background_preset}"
+            f"clothes={clothes_preset}, aurora={aurora_preset}, background={background_preset}, "
+            f"lighting={lighting_preset}"
         )
         print(
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "

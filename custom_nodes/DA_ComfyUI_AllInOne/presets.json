@@ -350,6 +350,34 @@
     "abaya_overhead_jilbab": "dress the subject in a full overhead jilbab abaya draping cleanly over the head, shoulders, and torso with wide flowing sleeves and smooth matte modest fabric, crisp realistic folds, keeping the face, lighting, and background unchanged ",
     "niqab_lace_trim": "add a delicate modest face veil and matching headscarf with subtle tonal lace edging along the upper border, soft matte lightweight fabric with natural drape, keeping the eyes, lighting, and background unchanged "
   },
+  "lighting": {
+    "none": "",
+    "temperature_and_tone": {
+      "warm_golden": "warm golden lighting, rich amber and soft honey highlights, cozy inviting color temperature, natural skin warmth ",
+      "cold_blue": "cool cold blue lighting, crisp icy cyan and slate-blue shadows, brisk low color temperature, clean modern tone ",
+      "neutral_daylight": "balanced neutral daylight lighting, accurate true-to-life white balance, clean natural colors ",
+      "moody_warm_shadows": "warm tungsten key light with deep rich amber shadows, intimate cinematic color grading ",
+      "moody_teal_orange": "cinematic teal and orange color grading, cool cyan shadows contrasting with warm golden skin tones ",
+      "desaturated_muted": "muted desaturated editorial color tone, soft filmic contrast, understated natural palette ",
+      "vibrant_high_contrast": "vibrant punchy color grading, crisp deep blacks, bright clean highlights, rich saturation "
+    },
+    "natural_time_of_day": {
+      "golden_hour": "warm golden hour sunlight low on the horizon, long soft shadows, glowing rim light on hair and shoulders ",
+      "blue_hour": "serene blue hour twilight lighting, deep cool indigo ambient light with subtle soft evening glow ",
+      "soft_overcast": "soft diffused overcast daylight, even shadowless illumination, gentle natural skin tones ",
+      "harsh_midday_sun": "bright direct midday sunlight, crisp defined shadows, high-contrast natural outdoor exposure ",
+      "sunrise_pastel": "delicate early morning sunrise light, soft pastel pink and warm peach atmospheric glow ",
+      "moonlight_night": "cool silvery moonlight illumination, deep dark night shadows, subtle blue rim highlights "
+    },
+    "studio_and_cinematic": {
+      "soft_studio": "soft diffused studio key lighting, smooth even illumination, gentle natural falloff, flattering portrait shadows ",
+      "rim_light_backlight": "dramatic backlighting with a crisp luminous rim light tracing the hair and shoulders, soft fill on the face ",
+      "rembrandt_chiaroscuro": "classic Rembrandt chiaroscuro lighting, single directional key light creating dramatic light and shadow contrast on the face ",
+      "high_key_bright": "bright high-key studio lighting, airy minimal shadows, clean luminous white-toned exposure ",
+      "low_key_dark": "moody low-key lighting, deep dark shadows, focused spotlight illuminating only the subject ",
+      "neon_cyberpunk": "vibrant dual-tone neon lighting in electric magenta and cyan, colorful reflections across skin and surfaces "
+    }
+  },
   "body_piercing": {
     "none": "",
     "nose_stud": "add a small subtle realistic metallic nose stud piercing on the side of the nostril, naturally matching skin lighting and shadows ",
@@ -453,6 +481,7 @@
     },
 
     "tops_and_blouses": {
+      "under_boobs_tee_shirt":"dreess the subject in under boobs teeshirt",
       "tshirt_classic_crew": "dress the subject in a clean well-fitted classic crew-neck cotton t-shirt with short sleeves and natural fabric folds",
       "tshirt_oversized_street": "dress the subject in a relaxed oversized graphic-free streetwear cotton t-shirt with dropped shoulders and soft heavyweight drape",
       "tshirt_crop_short": "dress the subject in a fitted short cropped cotton t-shirt with clean short sleeves and soft natural jersey folds",
@@ -508,7 +537,27 @@
       "towel_wrap_with_hair_towel": "dress the subject in a towel wrap with a matching hair towel, soft absorbent texture and natural folds, keeping the face, lighting, and background unchanged    ",
       "short towel_wrap": "dress the subject in a short towel wrap with a snug fit, soft absorbent texture and natural folds, keeping the face, lighting, and background unchanged   "
     },
+    "night_ware": {
+      "lingerie": "sheer lingerie",
+      "nightgown_silk": "dress the subject in a flowing silk nightgown with soft sheen, delicate straps and natural drape",
+      "nightshirt_cotton": "dress the subject in a relaxed cotton nightshirt with short sleeves and comfortable loose fit",
+      "nightdress_lace_trim": "dress the subject in an elegant nightdress with lace trim detailing, soft fabric and graceful drape",
+      "nightwear_pajama_set": "dress the subject in a classic pajama set with a button-down top and matching relaxed trousers",
+      "nightwear_chemise": "dress the subject in a delicate chemise nightwear with thin straps, soft fabric and natural folds",
+      "open_cupped_bra": "dress the subject in an open-cupped bra with delicate lace detailing, adjustable straps and realistic fabric texture, keeping the face, lighting, and background unchanged  ",
+      "open_cupped_bra_with_cleavage": "dress the subject in an open-cupped bra with delicate lace detailing, adjustable straps and realistic fabric texture that enhances the bust and reveals cleavage, keeping the face, lighting, and background unchanged  ",
+      "open_cupped_bra_with_belly_showing": "dress the subject in an open-cupped bra with delicate lace detailing, adjustable straps and realistic fabric texture that enhances the bust and reveals the midriff, keeping the face, lighting, and background unchanged  ",
+      "shelf_bra": "dress the subject in a shelf bra with delicate lace detailing, adjustable straps and realistic fabric texture that enhances the bust while providing minimal coverage, keeping the face, lighting, and background unchanged  ",
+      "shelf_bra_with_cleavage": "dress the subject in a shelf bra with delicate lace detailing, adjustable straps and realistic fabric texture that enhances the bust and reveals cleavage, keeping the face, lighting, and background unchanged  ",
+      "nipple_pasties": "dress the subject in subtle nipple pasties with delicate lace detailing, realistic fabric texture and minimal coverage, keeping the face, lighting, and background unchanged  ",
+      "nipple_pasties_with_cleavage": "dress the subject in subtle nipple pasties with delicate lace detailing, realistic fabric texture that enhances the bust and reveals cleavage, keeping the face, lighting, and background unchanged  ",
+      "npple_patties_star_shaped": "dress the subject in star-shaped nipple pasties with delicate lace detailing, realistic fabric texture and minimal coverage, keeping the face, lighting, and background unchanged  ",
+      "nipple_pasties_with_heart_shaped_design": "dress the subject in heart-shaped nipple pasties with delicate lace detailing, realistic fabric texture and minimal coverage, keeping the face, lighting, and background unchanged  ",
+      "sheer_bra": "dress the subject in a sheer bra with delicate lace detailing, adjustable straps and realistic fabric texture that enhances the bust while providing minimal coverage, keeping the face, lighting, and background unchanged  ",
+      "chain_and_pendant_nipple_jewelry":"nipple jewelry with chain",
+      "underboobs_top":"under boobs top wear"
 
+    },
     "casual_and_streetwear": {
       "casual_streetwear": "dress the subject in contemporary casual streetwear with relaxed fit, modern fabrics and coordinated accessories",
       "casual_streetwear_hoodie": "dress the subject in a modern oversized streetwear hoodie with realistic fleece texture, drawstrings and soft shadows",
@@ -677,7 +726,11 @@
       "belly_showing_latex_dress": "dress the subject in a glossy latex dress with a midriff cutout, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
       "latex_with_corset": "dress the subject in a glossy latex dress with corset detailing, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
       "latex_with_corset_and_cutouts": "dress the subject in a glossy latex dress with corset detailing and strategic cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
-      "latex_with_cleavages_and_belly_showing": "dress the subject in a glossy latex dress with cleavage and midriff cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged    "
+      "latex_with_cleavages_and_belly_showing": "dress the subject in a glossy latex dress with cleavage and midriff cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged    ",
+      "corset-front minis":"dress the subject in a glossy latex mini dress with corset front detailing, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "O-ring garter dresse": "dress the subject in a glossy latex mini dress with O-ring garter detailing, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   ",
+      "latex_with_corset_and_cutouts_and_belly_showing": "dress the subject in a glossy latex dress with corset detailing, strategic cutouts, and midriff exposure, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   " ,
+      "cage_dress_with_cutouts": "dress the subject in a glossy latex cage dress with strategic cutouts, fitted silhouette, and realistic reflective highlights, keeping the face, lighting, and background unchanged   "
     }
   }
 }
