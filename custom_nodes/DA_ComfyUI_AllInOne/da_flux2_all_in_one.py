@@ -198,9 +198,9 @@ class Flux2AllInOneNode:
 
     DESCRIPTION = (
         "DA_FLUX2 text-to-image, image editing, face/hair/makeup reference swapping, "
-        "skin retouching, styles, style modes, camera angles, subject rotation, "
-        "hair styles, piercings, clothes, aurora, backgrounds, lighting, poses, and "
-        "body shape (via presets.json)."
+        "inpainting, outpainting, skin retouching, styles, style modes, camera angles, "
+        "subject rotation, hair styles, piercings, clothes, aurora, backgrounds, lighting, "
+        "poses, and body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -279,7 +279,7 @@ class Flux2AllInOneNode:
 
                 # --- Operation & Presets (All above prompt) ---
                 "operation": (
-                    ["text2img", "generate_edit", "outpaint", "inpaint", "resize", "crop_resize"],
+                    ["text2img", "generate_edit", "swap", "outpaint", "inpaint", "resize", "crop_resize"],
                     {"default": "generate_edit"},
                 ),
 
@@ -826,7 +826,6 @@ class Flux2AllInOneNode:
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "
             f"sampler={sampler_name} | scheduler={scheduler} | seed={seed} | lora={lora_name}"
         )
-        print(f"[DA_FLUX2] Final prompt ({len(prompt)} chars): {prompt[:200]}{'...' if len(prompt) > 200 else ''}")
 
         if operation not in ("generate_edit", "text2img") and image_1 is None:
             raise ValueError(f"Connect image_1 for operation '{operation}'.")
@@ -870,8 +869,16 @@ class Flux2AllInOneNode:
             x = {"left": 0, "right": width - src_w}.get(anchor, (width - src_w) // 2)
             y = {"top": 0, "bottom": height - src_h}.get(anchor, (height - src_h) // 2)
 
-            canvas = src.new_full((1, height, width, 3), 0.5)
-            canvas[:, y:y + src_h, x:x + src_w, :] = src
+            # Implicit edge-replicate padding so border colors/limbs extend naturally
+            pad_left = x
+            pad_right = width - src_w - x
+            pad_top = y
+            pad_bottom = height - src_h - y
+            canvas = F.pad(
+                src.movedim(-1, 1),
+                (pad_left, pad_right, pad_top, pad_bottom),
+                mode="replicate",
+            ).movedim(1, -1)
 
             # 1 = outer zoom-out area to generate, 0 = original subject area
             px_mask = torch.ones((1, height, width), device=src.device, dtype=torch.float32)
@@ -886,7 +893,10 @@ class Flux2AllInOneNode:
                 "disabled",
             ).squeeze(1)
 
-            print(f"[DA_FLUX2] Outpaint canvas={width}x{height}, src={src_w}x{src_h} at ({x},{y}), latent_mask={tuple(latent_mask.shape)}")
+            print(
+                f"[DA_FLUX2] Outpaint canvas={width}x{height} (replicate pad), "
+                f"src={src_w}x{src_h} at ({x},{y}), latent_mask={tuple(latent_mask.shape)}"
+            )
 
             outpaint_ctx = (src, x, y, src_w, src_h, soft_mask)
             zoom_prefix = (
@@ -895,6 +905,42 @@ class Flux2AllInOneNode:
             )
             if zoom_prefix.lower() not in prompt.lower():
                 prompt = f"{zoom_prefix} {prompt}".strip()
+
+        elif operation == "swap":
+            if image_1 is None or image_2 is None:
+                raise ValueError("Connect both image_1 (target) and image_2 (source reference) for 'swap'.")
+            if image_2_role == "general_reference":
+                swap_prefix = (
+                    "Seamlessly swap the specified element from image 2 onto image 1 "
+                    "while strictly preserving image 1's pose, framing, lighting, and background."
+                )
+                if swap_prefix.lower() not in prompt.lower():
+                    prompt = f"{swap_prefix} {prompt}".strip()
+
+            if mask is not None:
+                if image_1.shape[0] != 1 or batch_size != 1:
+                    raise ValueError("Masked swap currently supports one image at a time.")
+
+                base_img = self._prepare_reference_image(image_1)
+                if base_img.shape[1] != height or base_img.shape[2] != width:
+                    base_img = comfy.utils.common_upscale(
+                        base_img.movedim(-1, 1), width, height, "bicubic", "disabled"
+                    ).movedim(1, -1)
+
+                px_mask = _prepare_mask_2d(mask, height, width, base_img.device)
+                soft_mask = _feather_mask_2d(px_mask, radius=8)
+                if float(soft_mask.mean().item()) < 0.001:
+                    raise ValueError("Swap mask is completely empty. Paint over the area to swap.")
+
+                latent_mask = comfy.utils.common_upscale(
+                    soft_mask.unsqueeze(1),
+                    width // 16,
+                    height // 16,
+                    "bilinear",
+                    "disabled",
+                ).squeeze(1)
+
+                inpaint_ctx = (base_img, soft_mask)
 
         elif operation == "inpaint":
             if mask is None:
@@ -935,6 +981,8 @@ class Flux2AllInOneNode:
 
             inpaint_ctx = (base_img, soft_mask)
 
+        print(f"[DA_FLUX2] Final prompt ({len(prompt)} chars): {prompt[:200]}{'...' if len(prompt) > 200 else ''}")
+
         model = self._load_unet(unet_name, weight_dtype)
         clip = self._load_clip(clip_name)
         vae = self._load_vae(vae_name)
@@ -959,7 +1007,7 @@ class Flux2AllInOneNode:
             reference_latents = []
         elif inpaint_ctx is not None:
             # Skip anchoring masked area to original image_1; keep image_2 if connected
-            print("[DA_FLUX2] Inpaint mode: skipping image_1 reference_latents (using image_2 only if provided)")
+            print("[DA_FLUX2] Inpaint/Masked-swap mode: skipping image_1 reference_latents (using image_2 only if provided)")
             reference_latents = self._encode_references(vae, image_1=None, image_2=image_2)
         else:
             reference_latents = self._encode_references(vae, image_1=image_1, image_2=image_2)
@@ -1016,7 +1064,7 @@ class Flux2AllInOneNode:
             base_img, soft_mask = inpaint_ctx
             m = soft_mask.unsqueeze(-1).to(decoded.device)
             decoded = (decoded * m + base_img.to(decoded) * (1.0 - m)).clamp(0.0, 1.0)
-            print("[DA_FLUX2] Inpaint soft-mask blend applied.")
+            print("[DA_FLUX2] Inpaint/Swap soft-mask blend applied.")
 
         print("[DA_FLUX2] === DONE ===")
         return (decoded,)
