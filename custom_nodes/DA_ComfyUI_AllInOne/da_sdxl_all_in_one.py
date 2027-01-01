@@ -146,8 +146,8 @@ class SDXLAllInOneNode:
     DESCRIPTION = (
         "DA_SDXL image generation, img2img, inpainting, and outpainting "
         "using standard SDXL checkpoints with optional VAE override, LoRA, "
-        "styles, style modes, clothes, aurora, backgrounds, lighting, poses, "
-        "and body shape (via presets.json)."
+        "styles, style modes, hair color, skin tone, clothes, aurora, "
+        "backgrounds, lighting, poses, and body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -182,6 +182,8 @@ class SDXLAllInOneNode:
         clothes_keys = _get_preset_keys("clothes", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
+        hair_color_keys = _get_preset_keys("hair_color", ["none"])
+        skin_tone_keys = _get_preset_keys("skin_tone", ["none"])
         pose_and_interaction_presets_keys = _get_preset_keys("pose_and_interaction_presets", ["none"])
         body_shape_keys = _get_preset_keys("body_shape", ["none"])
         lighting_keys = _get_preset_keys("lighting", ["none"])
@@ -274,6 +276,16 @@ class SDXLAllInOneNode:
                 "lighting_preset": (
                     lighting_keys,
                     {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
+                ),
+
+                "hair_color": (
+                    hair_color_keys,
+                    {"default": "none" if "none" in hair_color_keys else hair_color_keys[0]},
+                ),
+
+                "skin_tone": (
+                    skin_tone_keys,
+                    {"default": "none" if "none" in skin_tone_keys else skin_tone_keys[0]},
                 ),
 
                 "pose_and_interaction_presets": (
@@ -564,6 +576,8 @@ class SDXLAllInOneNode:
         aurora_preset,
         background_preset,
         lighting_preset,
+        hair_color,
+        skin_tone,
         pose_and_interaction_presets,
         body_shape,
         prompt,
@@ -606,6 +620,8 @@ class SDXLAllInOneNode:
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
             ("lighting", lighting_preset),
+            ("hair_color", hair_color),
+            ("skin_tone", skin_tone),
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
         ):
@@ -629,8 +645,9 @@ class SDXLAllInOneNode:
         print(
             f"[DA_SDXL] Presets: retouch={retouch_preset}, style={style_preset}, "
             f"style_mode={style_mode}, cam={camera_angle}, rot={subject_rotation}, "
-            f"hair={hair_style}, piercing={body_piercing}, clothes={clothes_preset}, "
-            f"aurora={aurora_preset}, background={background_preset}, lighting={lighting_preset}, "
+            f"hair={hair_style}, hair_color={hair_color}, skin_tone={skin_tone}, "
+            f"piercing={body_piercing}, clothes={clothes_preset}, aurora={aurora_preset}, "
+            f"background={background_preset}, lighting={lighting_preset}, "
             f"pose={pose_and_interaction_presets}, body_shape={body_shape}"
         )
         print(
@@ -746,8 +763,16 @@ class SDXLAllInOneNode:
             x = {"left": 0, "right": width - src_w}.get(anchor, (width - src_w) // 2)
             y = {"top": 0, "bottom": height - src_h}.get(anchor, (height - src_h) // 2)
 
-            canvas = src.new_full((1, height, width, 3), 0.5)
-            canvas[:, y:y + src_h, x:x + src_w, :] = src
+            # Implicit edge-replicate padding so border colors/limbs extend naturally
+            pad_left = x
+            pad_right = width - src_w - x
+            pad_top = y
+            pad_bottom = height - src_h - y
+            canvas = F.pad(
+                src.movedim(-1, 1),
+                (pad_left, pad_right, pad_top, pad_bottom),
+                mode="replicate",
+            ).movedim(1, -1)
 
             # 1 = outer area to generate, 0 = original image area
             px_mask = torch.ones((1, height, width), device=src.device, dtype=torch.float32)
@@ -762,8 +787,8 @@ class SDXLAllInOneNode:
                 "disabled",
             ).squeeze(1)
             print(
-                f"[DA_SDXL] Outpaint canvas={width}x{height}, src={src_w}x{src_h} at ({x},{y}), "
-                f"latent_mask={tuple(latent_mask.shape)}"
+                f"[DA_SDXL] Outpaint canvas={width}x{height} (replicate pad), "
+                f"src={src_w}x{src_h} at ({x},{y}), latent_mask={tuple(latent_mask.shape)}"
             )
 
             latent_dict = {

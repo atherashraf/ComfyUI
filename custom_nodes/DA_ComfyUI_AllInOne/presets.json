@@ -552,44 +552,121 @@
     "body_clothing_style_adjustment": "subtly adjust the style and appearance of clothing on the body for a more cohesive or fashionable look while maintaining natural anatomy and proportions, keeping the face, pose, lighting, and background unchanged  " ,
     "body_clothing_color_adjustment": "subtly adjust the color and tone of clothing on the body for a more harmonious or visually appealing look while maintaining natural anatomy and proportions, keeping the face, pose, lighting, and background unchanged   "
   },
+  "skin_tone": {
+    "none": "",
+    "natural": {
+      "porcelain_fair": "adjust the subject's skin tone to very fair porcelain skin with subtle natural pink undertones and realistic pores, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "light_ivory": "adjust the subject's skin tone to light ivory skin with soft neutral undertones and natural skin texture, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "light_warm": "adjust the subject's skin tone to light warm beige skin with gentle golden undertones and realistic texture, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "medium_neutral": "adjust the subject's skin tone to medium neutral skin with balanced natural warmth and authentic texture, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "olive": "adjust the subject's skin tone to natural medium olive skin with subtle warm-green undertones and realistic pores, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "tan_golden": "adjust the subject's skin tone to warm sun-kissed golden tan skin with natural luminous depth and realistic texture, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "caramel_bronze": "adjust the subject's skin tone to rich warm caramel bronze skin with natural sheen and authentic skin texture, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "medium_deep_brown": "adjust the subject's skin tone to rich medium-deep brown skin with warm neutral undertones and realistic pores, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "deep_mahogany": "adjust the subject's skin tone to deep mahogany brown skin with warm rich undertones and natural specular highlights, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "deep_ebony": "adjust the subject's skin tone to deep rich ebony skin with smooth realistic light reflections and natural texture, keeping the facial identity, hair, clothes, lighting, and background unchanged "
+    },
+    "undertones_and_finish": {
+      "sun_kissed_glow": "give the subject's skin a subtle warm sun-kissed glow with natural depth while preserving their underlying ethnicity, facial identity, hair, clothes, lighting, and background ",
+      "dewy_luminous": "give the subject's skin a healthy hydrated dewy finish with soft natural highlights and realistic pores, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "matte_velvet": "give the subject's skin a smooth natural matte velvet finish with reduced shine while preserving realistic pores, facial identity, hair, clothes, lighting, and background ",
+      "cool_rosy_undertone": "slightly shift the subject's skin toward a cool rosy undertone with natural realistic warmth, keeping the facial identity, hair, clothes, lighting, and background unchanged ",
+      "warm_golden_undertone": "slightly shift the subject's skin toward a warm golden undertone with balanced natural contrast, keeping the facial identity, hair, clothes, lighting, and background unchanged "
+    }
+  },
+  "hair_color": {
+    "none": "",
+    "natural": {
+      "jet_black": "change hair color to deep glossy jet black with natural light reflections, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "dark_brown": "change hair color to rich dark espresso brown with natural depth and shine, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "chocolate_brown": "change hair color to warm medium chocolate brown with soft natural dimension, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "chestnut_brown": "change hair color to warm chestnut brown with subtle reddish undertones in the light, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "ash_brown": "change hair color to cool-toned muted ash brown with natural matte-gloss balance, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "auburn_copper": "change hair color to vibrant natural copper auburn with warm ginger highlights, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "honey_blonde": "change hair color to warm golden honey blonde with soft natural lowlights, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "platinum_blonde": "change hair color to bright icy platinum blonde with cool silver-white sheen, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "dirty_blonde": "change hair color to natural sandy dirty blonde with slightly darker roots, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "salt_and_pepper": "change hair color to natural salt-and-pepper gray blended with dark charcoal strands, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "silver_gray": "change hair color to sleek luminous silver gray with natural tonal variation, keeping the face, hairstyle shape, clothes, lighting, and background unchanged "
+    },
+    "highlights_and_styles": {
+      "balayage_caramel": "add soft seamless caramel balayage highlights blended naturally through the mid-lengths and ends over dark brown hair, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "ombre_blonde": "change hair color to a smooth dark-to-blonde ombre gradient transitioning naturally from dark roots to warm blonde ends, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "money_piece_blonde": "add bright blonde face-framing money-piece highlights at the front strands blended into the existing base hair color, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "babylights_golden": "add fine delicate sun-kissed golden babylights woven subtly throughout the hair for natural dimension, keeping the face, hairstyle shape, clothes, lighting, and background unchanged "
+    },
+    "fashion": {
+      "burgundy_wine": "change hair color to deep rich burgundy wine red with glossy plum undertones, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "cherry_red": "change hair color to bold vibrant cherry red with realistic dyed sheen, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "rose_gold": "change hair color to soft metallic rose gold blending warm pink and blonde tones, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "pastel_pink": "change hair color to soft muted pastel pink with subtle root shadow and natural shine, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "lavender_purple": "change hair color to soft smoky lavender purple with delicate tonal depth, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "midnight_blue": "change hair color to deep midnight navy blue that catches vivid blue sheen in the light, keeping the face, hairstyle shape, clothes, lighting, and background unchanged ",
+      "emerald_green": "change hair color to rich dark emerald green with glossy jewel-toned highlights, keeping the face, hairstyle shape, clothes, lighting, and background unchanged "
+    }
+  },
+  
   "hair_styles": {
     "none": "",
-    "long_straight": "change hairstyle to long sleek straight hair falling smoothly past the shoulders, keeping the face, lighting, and background unchanged ",
-    "wavy_loose": "change hairstyle to natural loose flowing waves with soft volume and realistic strands, keeping the face, lighting, and background unchanged ",
-    "high_bun": "change hairstyle to a neat high bun pulled up cleanly with natural baby hairs and realistic texture, keeping the face, lighting, and background unchanged ",
-    "messy_bun": "change hairstyle to a relaxed messy low bun with a few loose face-framing strands, keeping the face, lighting, and background unchanged ",
-    "braided_single": "change hairstyle to a single long neat classic braid draped over the shoulder with realistic woven texture, keeping the face, lighting, and background unchanged ",
-    "twin_braids": "change hairstyle to twin symmetrical braids falling on both sides with natural hair texture, keeping the face, lighting, and background unchanged ",
-    "french_braid": "change hairstyle to a tight, detailed French braid woven cleanly from the crown down the back, keeping the face, lighting, and background unchanged ",
-    "ponytail_high": "change hairstyle to a sleek high ponytail with natural hair volume and clean hairline, keeping the face, lighting, and background unchanged ",
-    "bob_cut": "change hairstyle to a clean chin-length bob cut with natural movement and soft edges, keeping the face, lighting, and background unchanged ",
-    "pixie_cut": "change hairstyle to a short textured pixie cut with natural layering, keeping the face, lighting, and background unchanged ",
-    "curly_volume": "change hairstyle to voluminous natural curls with defined realistic ringlets, keeping the face, lighting, and background unchanged ",
-    "updo_elegant": "change hairstyle to an elegant formal updo with softly pinned twists and volume, keeping the face, lighting, and background unchanged ",
-    "hat_wide_brim": "add a stylish wide-brim felt hat resting naturally on the head over the hair, with realistic fabric texture and subtle shadow on the forehead, keeping the face, lighting, and background unchanged ",
-    "hat_fedora": "add a classic structured fedora hat tilted slightly on the head with a clean ribbon band and realistic wool texture, keeping the face, lighting, and background unchanged ",
-    "hat_beret": "add a soft classic French beret worn slightly angled on the head with natural wool felt texture, keeping the face, lighting, and background unchanged ",
-    "hat_beanie": "add a cozy knit beanie hat pulled comfortably over the crown and hairline with realistic ribbed yarn texture, keeping the face, lighting, and background unchanged ",
-    "hat_baseball_cap": "add a clean fitted casual baseball cap worn naturally on the head with a curved brim casting a soft realistic shadow, keeping the face, lighting, and background unchanged ",
-    "hat_straw_sun": "add a woven natural straw sun hat with a wide airy brim and subtle woven texture, keeping the face, lighting, and background unchanged ",
-    "scarf_headscarf_classic": "add a soft opaque fabric headscarf draped neatly over the head and shoulders with natural folds and realistic matte texture, framing the face cleanly while keeping the face, lighting, and background unchanged ",
-    "scarf_silk_headwrap": "add an elegant smooth silk headscarf wrapped gracefully around the head with subtle sheen, crisp folds, and draped ends, keeping the face, lighting, and background unchanged ",
-    "scarf_sheer_chiffon": "add a delicate translucent sheer chiffon scarf draped loosely and gracefully over the hair and shoulders, allowing soft hints of hair and skin underneath to show through the lightweight flowing fabric with realistic transparency and folds, keeping the face, lighting, and background unchanged ",
-    "scarf_sheer_organza": "add an ethereal sheer organza veil scarf lightly covering the hair and framing the face, crisp semi-transparent fabric catching soft edge highlights with delicate airy folds, keeping the face, lighting, and background unchanged ",
-    "scarf_loose_draped": "add a casually draped lightweight shawl scarf loosely framing the hair and resting across the neck and shoulders with natural airy creases, keeping the face, lighting, and background unchanged ",
-    "scarf_turban_wrap": "add a sleek textured fabric turban headwrap twisted neatly at the front over the hair, realistic woven folds and tailored fit, keeping the face, lighting, and background unchanged ",
-    "scarf_bandana": "add a folded patterned cotton bandana tied neatly over the top of the head with natural fabric creases and casual fit, keeping the face, lighting, and background unchanged ",
-    "scarf_neck_wrap": "add a soft woven scarf wrapped comfortably around the neck and lower shoulders while leaving the hair natural, realistic fabric texture and folds, keeping the face, lighting, and background unchanged ",
-    "dupatta_lace_sheer": "add a delicate sheer lace dupatta draped gracefully over the head and shoulders, intricate floral lace embroidery along the scalloped borders, semi-transparent lightweight fabric letting soft hints of hair and skin show through with realistic airy folds, keeping the face, lighting, and background unchanged ",
-    "dupatta_lace_bridal": "add a heavily embroidered bridal net lace dupatta draped elegantly over the head, fine threadwork and delicate sequin highlights along the scalloped lace border, soft translucent folds framing the face, keeping the face, lighting, and background unchanged ",
-    "dupatta_lace_draped_shoulder": "add a lightweight sheer lace dupatta resting loosely across one shoulder and the back of the head with intricate scalloped lace edging and soft natural drape, keeping the face, lighting, and background unchanged ",
-    "abaya_lace_classic": "dress the subject in an elegant flowing modest abaya crafted with intricate floral lace panels along the sleeves and front hem, rich soft matte crepe base fabric with realistic folds and graceful drape, keeping the face, lighting, and background unchanged ",
-    "abaya_lace_sheer_overlay": "dress the subject in a layered modest abaya featuring a delicate semi-transparent floral lace overlay over a smooth opaque lining, refined scalloped lace cuffs and soft flowing silhouette, keeping the face, lighting, and background unchanged ",
-    "abaya_head_khimar": "dress the subject in a traditional flowing head abaya (khimar) that drapes smoothly from the crown of the head down past the shoulders and chest in one continuous graceful piece, opaque soft crepe fabric with clean natural folds, framing the face modestly while keeping the face, lighting, and background unchanged ",
-    "abaya_head_lace_trim": "dress the subject in a graceful flowing head abaya (overhead khimar) edged with delicate tonal floral lace trim around the face opening and lower hem, smooth lightweight fabric with natural drape and soft shadows, keeping the face, lighting, and background unchanged ",
-    "abaya_overhead_jilbab": "dress the subject in a full overhead jilbab abaya draping cleanly over the head, shoulders, and torso with wide flowing sleeves and smooth matte modest fabric, crisp realistic folds, keeping the face, lighting, and background unchanged ",
-    "niqab_lace_trim": "add a delicate modest face veil and matching headscarf with subtle tonal lace edging along the upper border, soft matte lightweight fabric with natural drape, keeping the eyes, lighting, and background unchanged "
+    "hair": {
+      "long_straight": "change hairstyle to long sleek straight hair falling smoothly past the shoulders, keeping the face, clothes, lighting, and background unchanged ",
+      "wavy_loose": "change hairstyle to natural loose flowing waves with soft volume and realistic strands, keeping the face, clothes, lighting, and background unchanged ",
+      "high_bun": "change hairstyle to a neat high bun pulled up cleanly with natural baby hairs and realistic texture, keeping the face, clothes, lighting, and background unchanged ",
+      "messy_bun": "change hairstyle to a relaxed messy low bun with a few loose face-framing strands, keeping the face, clothes, lighting, and background unchanged ",
+      "braided_single": "change hairstyle to a single long neat classic braid draped over the shoulder with realistic woven texture, keeping the face, clothes, lighting, and background unchanged ",
+      "twin_braids": "change hairstyle to twin symmetrical braids falling on both sides with natural hair texture, keeping the face, clothes, lighting, and background unchanged ",
+      "french_braid": "change hairstyle to a tight, detailed French braid woven cleanly from the crown down the back, keeping the face, clothes, lighting, and background unchanged ",
+      "ponytail_high": "change hairstyle to a sleek high ponytail with natural hair volume and clean hairline, keeping the face, clothes, lighting, and background unchanged ",
+      "bob_cut": "change hairstyle to a clean chin-length bob cut with natural movement and soft edges, keeping the face, clothes, lighting, and background unchanged ",
+      "pixie_cut": "change hairstyle to a short textured pixie cut with natural layering, keeping the face, clothes, lighting, and background unchanged ",
+      "curly_volume": "change hairstyle to voluminous natural curls with defined realistic ringlets, keeping the face, clothes, lighting, and background unchanged ",
+      "updo_elegant": "change hairstyle to an elegant formal updo with softly pinned twists and volume, keeping the face, clothes, lighting, and background unchanged "
+    },
+    "curls": {
+      "curly_volume": "change hairstyle to voluminous natural curls with defined realistic ringlets, keeping the face, clothes, lighting, and background unchanged ",
+      "soft_beach_waves": "change hairstyle to effortless loose beach waves with natural movement, slight texture, and airy volume, keeping the face, clothes, lighting, and background unchanged ",
+      "hollywood_glam_waves": "change hairstyle to polished vintage Hollywood S-waves with glossy smooth shine and side-parted structure, keeping the face, clothes, lighting, and background unchanged ",
+      "bouncy_blowout_curls": "change hairstyle to a voluminous salon blowout with large bouncy curled ends and lifted roots, keeping the face, clothes, lighting, and background unchanged ",
+      "spiral_ringlets": "change hairstyle to long cascading spiral ringlets with crisp defined corkscrew curls and natural shine, keeping the face, clothes, lighting, and background unchanged ",
+      "bottleneck_curls": "change hairstyle to medium-tight springy bottleneck curls with soft natural frizz and realistic volume, keeping the face, clothes, lighting, and background unchanged ",
+      "tight_coils_afro": "change hairstyle to dense, well-defined tight coils (4A/4B texture) forming a rounded natural afro with rich realistic texture, keeping the face, clothes, lighting, and background unchanged ",
+      "curly_shag_layers": "change hairstyle to a trendy layered curly shag with textured curtain bangs and playful bouncy curls around the face, keeping the face, clothes, lighting, and background unchanged ",
+      "curly_bob": "change hairstyle to a chin-length curly bob with full bouncy curls framing the jawline and soft volume, keeping the face, clothes, lighting, and background unchanged ",
+      "wet_look_curls": "change hairstyle to sleek damp wet-look defined curls with glossy strands and crisp sculpted texture, keeping the face, clothes, lighting, and background unchanged ",
+      "half_up_curls": "change hairstyle to a half-up half-down style with the top section pulled back neatly and long voluminous curls cascading over the shoulders, keeping the face, clothes, lighting, and background unchanged ",
+      "pineapple_curly_updo": "change hairstyle to a high pineapple updo gathering voluminous loose curls neatly at the crown with soft curly tendrils framing the face, keeping the face, clothes, lighting, and background unchanged ",
+      "curly_high_ponytail": "change hairstyle to a sleek high ponytail bursting with thick, bouncy, well-defined curls and realistic baby hairs along the hairline, keeping the face, clothes, lighting, and background unchanged "
+    },
+    
+    "hats": {
+      "hat_wide_brim": "add a stylish wide-brim felt hat resting naturally on the head over the hair, with realistic fabric texture and subtle shadow on the forehead, keeping the face, clothes, lighting, and background unchanged ",
+      "hat_fedora": "add a classic structured fedora hat tilted slightly on the head with a clean ribbon band and realistic wool texture, keeping the face, clothes, lighting, and background unchanged ",
+      "hat_beret": "add a soft classic French beret worn slightly angled on the head with natural wool felt texture, keeping the face, clothes, lighting, and background unchanged ",
+      "hat_beanie": "add a cozy knit beanie hat pulled comfortably over the crown and hairline with realistic ribbed yarn texture, keeping the face, clothes, lighting, and background unchanged ",
+      "hat_baseball_cap": "add a clean fitted casual baseball cap worn naturally on the head with a curved brim casting a soft realistic shadow, keeping the face, clothes, lighting, and background unchanged ",
+      "hat_straw_sun": "add a woven natural straw sun hat with a wide airy brim and subtle woven texture, keeping the face, clothes, lighting, and background unchanged "
+    },
+    "scarves": {
+      "scarf_headscarf_classic": "add a soft opaque fabric headscarf draped neatly over the head and neck with natural folds and realistic matte texture, framing the face cleanly while keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_silk_headwrap": "add an elegant smooth silk headscarf wrapped gracefully around the head with subtle sheen, crisp folds, and draped ends, keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_sheer_chiffon": "add a delicate translucent sheer chiffon scarf draped loosely and gracefully over the hair and shoulders, allowing soft hints of hair and skin underneath to show through the lightweight flowing fabric with realistic transparency and folds, keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_sheer_organza": "add an ethereal sheer organza veil scarf lightly covering the hair and framing the face, crisp semi-transparent fabric catching soft edge highlights with delicate airy folds, keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_loose_draped": "add a casually draped lightweight shawl scarf loosely framing the hair and resting across the neck and shoulders with natural airy creases, keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_turban_wrap": "add a sleek textured fabric turban headwrap twisted neatly at the front over the hair, realistic woven folds and tailored fit, keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_bandana": "add a folded patterned cotton bandana tied neatly over the top of the head with natural fabric creases and casual fit, keeping the existing clothes, face, lighting, and background unchanged ",
+      "scarf_neck_wrap": "add a soft woven scarf wrapped comfortably around the neck and lower shoulders while leaving the hair natural, realistic fabric texture and folds, keeping the existing clothes, face, lighting, and background unchanged "
+    },
+    "headwear_modest": {
+      "dupatta_lace_sheer": "add a delicate sheer lace dupatta draped gracefully over the head, intricate floral lace embroidery along the scalloped borders, semi-transparent lightweight fabric letting soft hints of hair show through with realistic airy folds, keeping the existing clothes, face, lighting, and background unchanged ",
+      "dupatta_lace_bridal": "add a heavily embroidered bridal net lace dupatta draped elegantly over the head, fine threadwork and delicate sequin highlights along the scalloped lace border, soft translucent folds framing the face, keeping the existing clothes, face, lighting, and background unchanged ",
+      "dupatta_lace_draped_shoulder": "add a lightweight sheer lace dupatta resting loosely over the back of the head and draped across one shoulder with intricate scalloped lace edging and soft natural folds, keeping the existing clothes, face, lighting, and background unchanged ",
+      "khimar_head_cover": "add a traditional flowing head covering (khimar) that drapes smoothly over the head and neck down to the upper chest, opaque soft crepe fabric with clean natural folds, framing the face modestly while keeping the existing clothes, face, lighting, and background unchanged ",
+      "khimar_lace_trim": "add a graceful flowing head covering (khimar) edged with delicate tonal floral lace trim around the face opening, smooth lightweight fabric with natural drape and soft shadows, keeping the existing clothes, face, lighting, and background unchanged ",
+      "niqab_lace_trim": "add a delicate modest face veil and matching headscarf with subtle tonal lace edging along the upper border, soft matte lightweight fabric with natural drape, keeping the existing clothes, eyes, lighting, and background unchanged ",
+      "abaya_flowing": "add a traditional flowing abaya covering the body from shoulders to ankles, soft matte fabric with natural drape and subtle folds, keeping the existing face, eyes, lighting, and background unchanged "
+    }
   },
+
   "lighting": {
     "none": "",
     "temperature_and_tone": {

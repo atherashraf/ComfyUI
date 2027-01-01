@@ -13,6 +13,8 @@ import comfy.model_management
 import nodes
 import node_helpers
 
+from .da_align_utils import align_image2_to_image1, harmonize_color_to_target
+
 
 # ---------------------------------------------------------------------------
 # presets.json loader (with automatic hot-reload on file edit)
@@ -190,8 +192,8 @@ def _feather_mask_2d(mask: torch.Tensor, radius: int = 12) -> torch.Tensor:
 # ---------------------------------------------------------------------------
 class Flux2AllInOneNode:
 
-    RETURN_TYPES = ("IMAGE",)
-    RETURN_NAMES = ("image",)
+    RETURN_TYPES = ("IMAGE", "IMAGE")
+    RETURN_NAMES = ("image", "aligned_image_2")
 
     FUNCTION = "generate"
     CATEGORY = "DA_FLUX2"
@@ -199,8 +201,8 @@ class Flux2AllInOneNode:
     DESCRIPTION = (
         "DA_FLUX2 text-to-image, image editing, face/hair/makeup reference swapping, "
         "inpainting, outpainting, skin retouching, styles, style modes, camera angles, "
-        "subject rotation, hair styles, piercings, clothes, aurora, backgrounds, lighting, "
-        "poses, and body shape (via presets.json)."
+        "subject rotation, hair styles, hair color, skin tone, piercings, clothes, aurora, "
+        "backgrounds, lighting, poses, and body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -230,6 +232,8 @@ class Flux2AllInOneNode:
         clothes_keys = _get_preset_keys("clothes", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
+        hair_color_keys = _get_preset_keys("hair_color", ["none"])
+        skin_tone_keys = _get_preset_keys("skin_tone", ["none"])
         pose_and_interaction_presets_keys = _get_preset_keys("pose_and_interaction_presets", ["none"])
         body_shape_keys = _get_preset_keys("body_shape", ["none"])
         lighting_keys = _get_preset_keys("lighting", ["none"])
@@ -341,6 +345,16 @@ class Flux2AllInOneNode:
                 "lighting_preset": (
                     lighting_keys,
                     {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
+                ),
+
+                "hair_color": (
+                    hair_color_keys,
+                    {"default": "none" if "none" in hair_color_keys else hair_color_keys[0]},
+                ),
+
+                "skin_tone": (
+                    skin_tone_keys,
+                    {"default": "none" if "none" in skin_tone_keys else skin_tone_keys[0]},
                 ),
 
                 "pose_and_interaction_presets": (
@@ -744,6 +758,8 @@ class Flux2AllInOneNode:
         aurora_preset,
         background_preset,
         lighting_preset,
+        hair_color,
+        skin_tone,
         pose_and_interaction_presets,
         body_shape,
         prompt,
@@ -794,6 +810,8 @@ class Flux2AllInOneNode:
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
             ("lighting", lighting_preset),
+            ("hair_color", hair_color),
+            ("skin_tone", skin_tone),
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
         ):
@@ -818,8 +836,9 @@ class Flux2AllInOneNode:
         print(
             f"[DA_FLUX2] Presets: img2_role={image_2_role}, retouch={retouch_preset}, "
             f"style={style_preset}, style_mode={style_mode}, cam={camera_angle}, "
-            f"rot={subject_rotation}, hair={hair_style}, piercing={body_piercing}, "
-            f"clothes={clothes_preset}, aurora={aurora_preset}, background={background_preset}, "
+            f"rot={subject_rotation}, hair={hair_style}, hair_color={hair_color}, "
+            f"skin_tone={skin_tone}, piercing={body_piercing}, clothes={clothes_preset}, "
+            f"aurora={aurora_preset}, background={background_preset}, "
             f"lighting={lighting_preset}, pose={pose_and_interaction_presets}, body_shape={body_shape}"
         )
         print(
@@ -837,8 +856,26 @@ class Flux2AllInOneNode:
                 height,
                 "bicubic",
                 "center" if operation == "crop_resize" else "disabled",
+            ).movedim(1, -1).clamp(0, 1)
+            return (result, result)
+
+        # Default fallback for aligned_image_2 output when image_2 is absent
+        aligned_image_2_out = None
+
+        # Align & harmonize image_2 (size, face, eyes, and color tone) to image_1
+        if operation != "text2img" and image_1 is not None and image_2 is not None:
+            image_2, align_method = align_image2_to_image1(
+                image_1=image_1,
+                image_2=image_2,
+                target_w=width,
+                target_h=height,
+            )
+            tgt_for_color = comfy.utils.common_upscale(
+                image_1[..., :3].movedim(-1, 1), width, height, "bicubic", "center"
             ).movedim(1, -1)
-            return (result.clamp(0, 1),)
+            image_2 = harmonize_color_to_target(image_2, tgt_for_color, strength=0.7)
+            aligned_image_2_out = image_2
+            print(f"[DA_FLUX2] Aligned & harmonized image_2 -> image_1 via method='{align_method}'")
 
         outpaint_ctx = None
         inpaint_ctx = None
@@ -1066,5 +1103,8 @@ class Flux2AllInOneNode:
             decoded = (decoded * m + base_img.to(decoded) * (1.0 - m)).clamp(0.0, 1.0)
             print("[DA_FLUX2] Inpaint/Swap soft-mask blend applied.")
 
+        if aligned_image_2_out is None:
+            aligned_image_2_out = torch.zeros_like(decoded)
+
         print("[DA_FLUX2] === DONE ===")
-        return (decoded,)
+        return (decoded, aligned_image_2_out)
