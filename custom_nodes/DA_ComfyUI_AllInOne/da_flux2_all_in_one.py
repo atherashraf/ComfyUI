@@ -73,15 +73,11 @@ def _get_preset_text(category: str, key: str) -> str:
 def _safe_filename_list(*folder_types: str) -> list[str]:
     """Collect unique model filenames from registered folders."""
     filenames = set()
-
     for folder_type in folder_types:
         try:
-            filenames.update(
-                folder_paths.get_filename_list(folder_type)
-            )
+            filenames.update(folder_paths.get_filename_list(folder_type))
         except KeyError:
             continue
-
     return sorted(filenames) or ["none"]
 
 
@@ -104,45 +100,30 @@ def _lora_choices():
     return (choices, {"default": "none"})
 
 
-def _resolve_model_path(
-    filename: str,
-    *folder_types: str,
-) -> str:
+def _resolve_model_path(filename: str, *folder_types: str) -> str:
     """Resolve a model filename from registered model folders."""
-
     if not filename or filename == "none":
         raise ValueError("No valid model selected.")
 
     for folder_type in folder_types:
         try:
-            path = folder_paths.get_full_path(
-                folder_type,
-                filename,
-            )
-
+            path = folder_paths.get_full_path(folder_type, filename)
             if path:
                 return path
-
         except KeyError:
             continue
 
-    raise FileNotFoundError(
-        f"Model '{filename}' not found in {folder_types}."
-    )
+    raise FileNotFoundError(f"Model '{filename}' not found in {folder_types}.")
 
 
 def _get_registered_node(node_name: str):
     """Instantiate an existing ComfyUI node."""
-
     node_class = nodes.NODE_CLASS_MAPPINGS.get(node_name)
-
     if node_class is None:
         raise RuntimeError(
-            f"Required ComfyUI node '{node_name}' "
-            "is not registered. Install or update "
-            "ComfyUI-GGUF and restart ComfyUI."
+            f"Required ComfyUI node '{node_name}' is not registered. "
+            "Install or update ComfyUI-GGUF and restart ComfyUI."
         )
-
     return node_class()
 
 
@@ -154,7 +135,10 @@ def _snap_to_16(value: float, min_val: int = 16, max_val: int = 8192) -> int:
 
 def _prepare_mask_2d(mask: torch.Tensor, target_h: int, target_w: int, device) -> torch.Tensor:
     """Normalize a ComfyUI MASK tensor to shape [1, H, W] on target device."""
-    print(f"[DA_FLUX2] Raw mask shape={tuple(mask.shape)}, dtype={mask.dtype}, min={float(mask.min()):.4f}, max={float(mask.max()):.4f}")
+    print(
+        f"[DA_FLUX2] Raw mask shape={tuple(mask.shape)}, dtype={mask.dtype}, "
+        f"min={float(mask.min()):.4f}, max={float(mask.max()):.4f}"
+    )
     if mask.ndim == 2:
         m = mask.unsqueeze(0)
     elif mask.ndim == 3:
@@ -202,7 +186,8 @@ class Flux2AllInOneNode:
         "DA_FLUX2 text-to-image, image editing, face/hair/makeup reference swapping, "
         "inpainting, outpainting, skin retouching, styles, style modes, camera angles, "
         "subject rotation, hair styles, hair color, skin tone, piercings, clothes, "
-        "shoes & footwear, aurora, backgrounds, lighting, poses, and body shape (via presets.json)."
+        "clothes top/bottom, shoes & footwear, aurora, backgrounds, lighting, poses, "
+        "and body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -232,6 +217,8 @@ class Flux2AllInOneNode:
         skin_tone_keys = _get_preset_keys("skin_tone", ["none"])
         piercing_keys = _get_preset_keys("body_piercing", ["none"])
         clothes_keys = _get_preset_keys("clothes", ["none"])
+        clothes_top_keys = _get_preset_keys("clothes_top", ["none"])
+        clothes_bottom_keys = _get_preset_keys("clothes_bottom", ["none"])
         shoes_and_footwear_keys = _get_preset_keys("shoes_and_footwear", ["none"])
         aurora_keys = _get_preset_keys("aurora", ["none"])
         background_keys = _get_preset_keys("backgrounds", ["none"])
@@ -244,19 +231,23 @@ class Flux2AllInOneNode:
                 # --- Core Models ---
                 "unet_name": _model_choices(
                     "flux-2-klein-4b-fp8.safetensors",
-                    "diffusion_models", "unet", "unet_gguf"),
+                    "diffusion_models",
+                    "unet",
+                    "unet_gguf",
+                ),
 
                 "weight_dtype": (
-                    [
-                        "default",
-                        "fp8_e4m3fn",
-                        "fp8_e4m3fn_fast",
-                        "fp8_e5m2",
-                    ],
+                    ["default", "fp8_e4m3fn", "fp8_e4m3fn_fast", "fp8_e5m2"],
+                    {"default": "default"},
                 ),
 
                 "clip_name": _model_choices(
-                    "qwen3-4b-abl-q4_0.gguf", "text_encoders", "clip", "clip_gguf"),
+                    "qwen3-4b-abl-q4_0.gguf",
+                    "text_encoders",
+                    "clip",
+                    "clip_gguf",
+                ),
+
                 "vae_name": _model_choices("flux2-vae.safetensors", "vae"),
 
                 # --- LoRA ---
@@ -341,6 +332,16 @@ class Flux2AllInOneNode:
                 "clothes_preset": (
                     clothes_keys,
                     {"default": clothes_keys[0]},
+                ),
+
+                "clothes_top": (
+                    clothes_top_keys,
+                    {"default": "none" if "none" in clothes_top_keys else clothes_top_keys[0]},
+                ),
+
+                "clothes_bottom": (
+                    clothes_bottom_keys,
+                    {"default": "none" if "none" in clothes_bottom_keys else clothes_bottom_keys[0]},
                 ),
 
                 "shoes_and_footwear": (
@@ -519,9 +520,7 @@ class Flux2AllInOneNode:
             return _snap_to_16(width), _snap_to_16(height)
 
         if not has_img1:
-            raise ValueError(
-                f"Connect image_1 when size_mode is '{size_mode}'."
-            )
+            raise ValueError(f"Connect image_1 when size_mode is '{size_mode}'.")
 
         if size_mode == "auto":
             return _snap_to_16(img1_w), _snap_to_16(img1_h)
@@ -763,6 +762,8 @@ class Flux2AllInOneNode:
         skin_tone,
         body_piercing,
         clothes_preset,
+        clothes_top,
+        clothes_bottom,
         shoes_and_footwear,
         aurora_preset,
         background_preset,
@@ -816,6 +817,8 @@ class Flux2AllInOneNode:
             ("skin_tone", skin_tone),
             ("body_piercing", body_piercing),
             ("clothes", clothes_preset),
+            ("clothes_top", clothes_top),
+            ("clothes_bottom", clothes_bottom),
             ("shoes_and_footwear", shoes_and_footwear),
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
@@ -846,8 +849,10 @@ class Flux2AllInOneNode:
             f"style={style_preset}, style_mode={style_mode}, cam={camera_angle}, "
             f"rot={subject_rotation}, hair={hair_style}, hair_color={hair_color}, "
             f"skin_tone={skin_tone}, piercing={body_piercing}, clothes={clothes_preset}, "
-            f"shoes={shoes_and_footwear}, aurora={aurora_preset}, background={background_preset}, "
-            f"lighting={lighting_preset}, pose={pose_and_interaction_presets}, body_shape={body_shape}"
+            f"top={clothes_top}, bottom={clothes_bottom}, shoes={shoes_and_footwear}, "
+            f"aurora={aurora_preset}, background={background_preset}, "
+            f"lighting={lighting_preset}, pose={pose_and_interaction_presets}, "
+            f"body_shape={body_shape}"
         )
         print(
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "
@@ -865,6 +870,7 @@ class Flux2AllInOneNode:
                 "bicubic",
                 "center" if operation == "crop_resize" else "disabled",
             ).movedim(1, -1).clamp(0, 1)
+            print("[DA_FLUX2] === DONE (resize) ===")
             return (result, result)
 
         # Default fallback for aligned_image_2 output when image_2 is absent
@@ -1022,7 +1028,10 @@ class Flux2AllInOneNode:
                 "bilinear",
                 "disabled",
             ).squeeze(1)
-            print(f"[DA_FLUX2] Inpaint latent_mask shape={tuple(latent_mask.shape)}, min={float(latent_mask.min()):.3f}, max={float(latent_mask.max()):.3f}")
+            print(
+                f"[DA_FLUX2] Inpaint latent_mask shape={tuple(latent_mask.shape)}, "
+                f"min={float(latent_mask.min()):.3f}, max={float(latent_mask.max()):.3f}"
+            )
 
             inpaint_ctx = (base_img, soft_mask)
 
@@ -1051,7 +1060,6 @@ class Flux2AllInOneNode:
             print("[DA_FLUX2] text2img mode: ignoring image_1/image_2 reference_latents")
             reference_latents = []
         elif inpaint_ctx is not None:
-            # Skip anchoring masked area to original image_1; keep image_2 if connected
             print("[DA_FLUX2] Inpaint/Masked-swap mode: skipping image_1 reference_latents (using image_2 only if provided)")
             reference_latents = self._encode_references(vae, image_1=None, image_2=image_2)
         else:
@@ -1078,7 +1086,10 @@ class Flux2AllInOneNode:
                 batch_size=batch_size,
             )
 
-        print(f"[DA_FLUX2] Sampling... latent shape={tuple(latent_dict['samples'].shape)}, has_noise_mask={'noise_mask' in latent_dict}")
+        print(
+            f"[DA_FLUX2] Sampling... latent shape={tuple(latent_dict['samples'].shape)}, "
+            f"has_noise_mask={'noise_mask' in latent_dict}"
+        )
         sampled_latent = nodes.common_ksampler(
             model,
             seed,
