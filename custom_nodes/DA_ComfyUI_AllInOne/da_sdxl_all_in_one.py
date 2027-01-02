@@ -146,8 +146,8 @@ class SDXLAllInOneNode:
     DESCRIPTION = (
         "DA_SDXL image generation, img2img, inpainting, and outpainting "
         "using standard SDXL checkpoints with optional VAE override, LoRA, "
-        "styles, style modes, hair color, skin tone, clothes, aurora, "
-        "backgrounds, lighting, poses, and body shape (via presets.json)."
+        "styles, style modes, hair color, skin tone, clothes, clothes top/bottom, "
+        "shoes & footwear, aurora, backgrounds, lighting, poses, and body shape (via presets.json)."
     )
 
     def __init__(self):
@@ -178,15 +178,18 @@ class SDXLAllInOneNode:
         camera_keys = _get_preset_keys("camera_angles", ["none"])
         rotation_keys = _get_preset_keys("subject_rotation", ["none"])
         hair_keys = _get_preset_keys("hair_styles", ["none"])
-        piercing_keys = _get_preset_keys("body_piercing", ["none"])
-        clothes_keys = _get_preset_keys("clothes", ["none"])
-        aurora_keys = _get_preset_keys("aurora", ["none"])
-        background_keys = _get_preset_keys("backgrounds", ["none"])
         hair_color_keys = _get_preset_keys("hair_color", ["none"])
         skin_tone_keys = _get_preset_keys("skin_tone", ["none"])
+        piercing_keys = _get_preset_keys("body_piercing", ["none"])
+        clothes_keys = _get_preset_keys("clothes", ["none"])
+        clothes_top_keys = _get_preset_keys("clothes_top", ["none"])
+        clothes_bottom_keys = _get_preset_keys("clothes_bottom", ["none"])
+        shoes_and_footwear_keys = _get_preset_keys("shoes_and_footwear", ["none"])
+        aurora_keys = _get_preset_keys("aurora", ["none"])
+        background_keys = _get_preset_keys("backgrounds", ["none"])
+        lighting_keys = _get_preset_keys("lighting", ["none"])
         pose_and_interaction_presets_keys = _get_preset_keys("pose_and_interaction_presets", ["none"])
         body_shape_keys = _get_preset_keys("body_shape", ["none"])
-        lighting_keys = _get_preset_keys("lighting", ["none"])
 
         return {
             "required": {
@@ -253,6 +256,16 @@ class SDXLAllInOneNode:
                     {"default": hair_keys[0]},
                 ),
 
+                "hair_color": (
+                    hair_color_keys,
+                    {"default": "none" if "none" in hair_color_keys else hair_color_keys[0]},
+                ),
+
+                "skin_tone": (
+                    skin_tone_keys,
+                    {"default": "none" if "none" in skin_tone_keys else skin_tone_keys[0]},
+                ),
+
                 "body_piercing": (
                     piercing_keys,
                     {"default": piercing_keys[0]},
@@ -261,6 +274,21 @@ class SDXLAllInOneNode:
                 "clothes_preset": (
                     clothes_keys,
                     {"default": clothes_keys[0]},
+                ),
+
+                "clothes_top": (
+                    clothes_top_keys,
+                    {"default": "none" if "none" in clothes_top_keys else clothes_top_keys[0]},
+                ),
+
+                "clothes_bottom": (
+                    clothes_bottom_keys,
+                    {"default": "none" if "none" in clothes_bottom_keys else clothes_bottom_keys[0]},
+                ),
+
+                "shoes_and_footwear": (
+                    shoes_and_footwear_keys,
+                    {"default": "none" if "none" in shoes_and_footwear_keys else shoes_and_footwear_keys[0]},
                 ),
 
                 "aurora_preset": (
@@ -276,16 +304,6 @@ class SDXLAllInOneNode:
                 "lighting_preset": (
                     lighting_keys,
                     {"default": "none" if "none" in lighting_keys else lighting_keys[0]},
-                ),
-
-                "hair_color": (
-                    hair_color_keys,
-                    {"default": "none" if "none" in hair_color_keys else hair_color_keys[0]},
-                ),
-
-                "skin_tone": (
-                    skin_tone_keys,
-                    {"default": "none" if "none" in skin_tone_keys else skin_tone_keys[0]},
                 ),
 
                 "pose_and_interaction_presets": (
@@ -571,13 +589,16 @@ class SDXLAllInOneNode:
         camera_angle,
         subject_rotation,
         hair_style,
+        hair_color,
+        skin_tone,
         body_piercing,
         clothes_preset,
+        clothes_top,
+        clothes_bottom,
+        shoes_and_footwear,
         aurora_preset,
         background_preset,
         lighting_preset,
-        hair_color,
-        skin_tone,
         pose_and_interaction_presets,
         body_shape,
         prompt,
@@ -615,13 +636,16 @@ class SDXLAllInOneNode:
             ("camera_angles", camera_angle),
             ("subject_rotation", subject_rotation),
             ("hair_styles", hair_style),
+            ("hair_color", hair_color),
+            ("skin_tone", skin_tone),
             ("body_piercing", body_piercing),
             ("clothes", clothes_preset),
+            ("clothes_top", clothes_top),
+            ("clothes_bottom", clothes_bottom),
+            ("shoes_and_footwear", shoes_and_footwear),
             ("aurora", aurora_preset),
             ("backgrounds", background_preset),
             ("lighting", lighting_preset),
-            ("hair_color", hair_color),
-            ("skin_tone", skin_tone),
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
         ):
@@ -646,7 +670,8 @@ class SDXLAllInOneNode:
             f"[DA_SDXL] Presets: retouch={retouch_preset}, style={style_preset}, "
             f"style_mode={style_mode}, cam={camera_angle}, rot={subject_rotation}, "
             f"hair={hair_style}, hair_color={hair_color}, skin_tone={skin_tone}, "
-            f"piercing={body_piercing}, clothes={clothes_preset}, aurora={aurora_preset}, "
+            f"piercing={body_piercing}, clothes={clothes_preset}, top={clothes_top}, "
+            f"bottom={clothes_bottom}, shoes={shoes_and_footwear}, aurora={aurora_preset}, "
             f"background={background_preset}, lighting={lighting_preset}, "
             f"pose={pose_and_interaction_presets}, body_shape={body_shape}"
         )
