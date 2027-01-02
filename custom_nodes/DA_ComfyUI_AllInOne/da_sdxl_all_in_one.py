@@ -190,6 +190,7 @@ class SDXLAllInOneNode:
         lighting_keys = _get_preset_keys("lighting", ["none"])
         pose_and_interaction_presets_keys = _get_preset_keys("pose_and_interaction_presets", ["none"])
         body_shape_keys = _get_preset_keys("body_shape", ["none"])
+        makup_presets_keys = _get_preset_keys("makeup", ["none"])
 
         return {
             "required": {
@@ -314,6 +315,11 @@ class SDXLAllInOneNode:
                 "body_shape": (
                     body_shape_keys,
                     {"default": "none" if "none" in body_shape_keys else body_shape_keys[0]},
+                ),
+
+                "makup_presets": (
+                    makup_presets_keys,
+                    {"default": "none" if "none" in makup_presets_keys else makup_presets_keys[0]},
                 ),
 
                 # --- Prompt ---
@@ -601,6 +607,7 @@ class SDXLAllInOneNode:
         lighting_preset,
         pose_and_interaction_presets,
         body_shape,
+        makup_presets,
         prompt,
         size_mode,
         scale,
@@ -648,6 +655,7 @@ class SDXLAllInOneNode:
             ("lighting", lighting_preset),
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
+            ("makeup", makup_presets),
         ):
             if value != "none":
                 text = _get_preset_text(category, value)
@@ -673,7 +681,7 @@ class SDXLAllInOneNode:
             f"piercing={body_piercing}, clothes={clothes_preset}, top={clothes_top}, "
             f"bottom={clothes_bottom}, shoes={shoes_and_footwear}, aurora={aurora_preset}, "
             f"background={background_preset}, lighting={lighting_preset}, "
-            f"pose={pose_and_interaction_presets}, body_shape={body_shape}"
+            f"pose={pose_and_interaction_presets}, body_shape={body_shape}, makeup={makup_presets}"
         )
         print(
             f"[DA_SDXL] Params: steps={steps} | cfg={cfg} | denoise={denoise} | "

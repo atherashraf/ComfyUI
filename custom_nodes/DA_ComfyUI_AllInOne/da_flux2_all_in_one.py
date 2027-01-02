@@ -225,6 +225,7 @@ class Flux2AllInOneNode:
         lighting_keys = _get_preset_keys("lighting", ["none"])
         pose_and_interaction_presets_keys = _get_preset_keys("pose_and_interaction_presets", ["none"])
         body_shape_keys = _get_preset_keys("body_shape", ["none"])
+        makup_presets_keys = _get_preset_keys("makeup", ["none"])
 
         return {
             "required": {
@@ -372,6 +373,11 @@ class Flux2AllInOneNode:
                 "body_shape": (
                     body_shape_keys,
                     {"default": "none" if "none" in body_shape_keys else body_shape_keys[0]},
+                ),
+
+                "makup_presets": (
+                    makup_presets_keys,
+                    {"default": "none" if "none" in makup_presets_keys else makup_presets_keys[0]},
                 ),
 
                 # --- Prompt ---
@@ -770,6 +776,7 @@ class Flux2AllInOneNode:
         lighting_preset,
         pose_and_interaction_presets,
         body_shape,
+        makup_presets,
         prompt,
         size_mode,
         scale,
@@ -825,6 +832,7 @@ class Flux2AllInOneNode:
             ("lighting", lighting_preset),
             ("pose_and_interaction_presets", pose_and_interaction_presets),
             ("body_shape", body_shape),
+            ("makeup", makup_presets),
         ):
             if value != "none":
                 text = _get_preset_text(category, value)
@@ -852,7 +860,7 @@ class Flux2AllInOneNode:
             f"top={clothes_top}, bottom={clothes_bottom}, shoes={shoes_and_footwear}, "
             f"aurora={aurora_preset}, background={background_preset}, "
             f"lighting={lighting_preset}, pose={pose_and_interaction_presets}, "
-            f"body_shape={body_shape}"
+            f"body_shape={body_shape}, makeup={makup_presets}"
         )
         print(
             f"[DA_FLUX2] Params: steps={steps} | guidance={guidance} | cfg={cfg} | "

@@ -885,6 +885,64 @@
     "side_bare_buttocks": "subject turned slightly to the side with a view of the bare buttocks, maintaining a natural pose and facial expression " 
   },
 
+  "clothes_top": {
+    "none": "",
+    "tshirts_and_basics": {
+      "tshirt_classic_crew": "change only the subject's upper-body top to a clean well-fitted classic crew-neck cotton t-shirt with short sleeves and natural fabric folds, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "tshirt_oversized_street": "change only the subject's upper-body top to a relaxed oversized graphic-free streetwear cotton t-shirt with dropped shoulders and heavyweight drape, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "tshirt_crop_short": "change only the subject's upper-body top to a fitted short cropped cotton t-shirt ending above the waist with clean short sleeves and soft jersey folds, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "tshirt_crop_oversized": "change only the subject's upper-body top to a boxy loose short cropped t-shirt with relaxed sleeves and matte cotton texture, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "tank_top_ribbed": "change only the subject's upper-body top to a simple fitted ribbed cotton tank top undershirt with clean wide straps and soft natural texture, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "camisole_basic": "change only the subject's upper-body top to a simple fitted basic cotton camisole top with thin straps and smooth matte folds, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "long_sleeve_fitted": "change only the subject's upper-body top to a sleek fitted long-sleeve cotton jersey top with clean neckline and natural creases, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged "
+    },
+    "blouses_and_shirts": {
+      "button_down_white": "change only the subject's upper-body top to a crisp tailored white cotton button-down shirt with rolled cuffs and realistic collar structure, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "silk_blouse_draped": "change only the subject's upper-body top to an elegant draped silk blouse with soft glossy sheen and flowing fabric folds, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "off_shoulder_top": "change only the subject's upper-body top to a stylish off-the-shoulder fitted top with subtle ruffled or clean folded neckline, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "corset_bodice_top": "change only the subject's upper-body top to a structured corset-style top with subtle boning seams and tailored fit, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "velvet_wrap_top": "change only the subject's upper-body top to a plush velvet wrap blouse with deep light-absorbing texture and soft sheen along the folds, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "latex_glossy_top": "change only the subject's upper-body top to a sleek high-gloss fitted latex top with crisp specular reflections and smooth taut creases, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged "
+    },
+    "outerwear_and_traditional": {
+      "hoodie_oversized": "change only the subject's upper-body top to a cozy heavyweight oversized cotton hoodie with realistic fleece texture and draped hood, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "denim_jacket": "change only the subject's upper-body top to a classic vintage blue denim jacket worn over a simple inner layer with visible stitching and metallic buttons, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "leather_biker_jacket": "change only the subject's upper-body top to a sleek black leather biker jacket with metallic zippers, lapels, and realistic grain sheen, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "knit_sweater_cozy": "change only the subject's upper-body top to a soft chunky-knit wool sweater with textured ribbed cuffs and relaxed fit, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "blazer_tailored": "change only the subject's upper-body top to a sharp tailored single-breasted blazer jacket with clean lapels and structured shoulders, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "kurti_tunic_embroidered": "change only the subject's upper-body top to a traditional embroidered cotton-silk kurti tunic with fine neckline threadwork and side slits, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged ",
+      "saree_blouse_fitted": "change only the subject's upper-body top to a fitted traditional tailored blouse with neat border trim and crisp fabric creases, keeping the existing bottom garment, face, hair, pose, lighting, and background unchanged "
+    }
+  },
+  "clothes_bottom": {
+    "none": "",
+    "jeans_and_pants": {
+      "shredded_jeans_ripped": "change only the subject's lower-body garment to distressed shredded denim jeans with heavy frayed rips across the knees and thighs and loose cotton threads, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "shredded_jeans_baggy": "change only the subject's lower-body garment to relaxed-fit baggy ripped denim jeans featuring torn knee cutouts and vintage blue denim grain, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "high_waist_skinny_jeans": "change only the subject's lower-body garment to fitted high-waisted dark blue skinny jeans with clean stitching and realistic stretch denim folds, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "wide_leg_trousers": "change only the subject's lower-body garment to tailored high-waisted wide-leg trousers with crisp front pleats and flowing fabric drape, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "cargo_pants_street": "change only the subject's lower-body garment to relaxed utility cargo pants with flap side pockets and durable matte cotton twill texture, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "leather_pants_fitted": "change only the subject's lower-body garment to sleek fitted black leather pants with soft satin specular highlights and natural knee creases, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "latex_glossy_leggings": "change only the subject's lower-body garment to form-fitting high-gloss latex leggings with mirror-like specular reflections and crisp contour highlights, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "joggers_sweatpants": "change only the subject's lower-body garment to comfortable relaxed cotton fleece joggers with elastic ankle cuffs and natural soft folds, keeping the existing top garment, face, hair, pose, lighting, and background unchanged "
+    },
+    "shorts": {
+      "shorts_denim_cutoffs": "change only the subject's lower-body garment to casual high-waisted denim cutoff shorts with frayed hems and subtle distressing, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "shorts_cotton_athletic": "change only the subject's lower-body garment to comfortable casual cotton athletic shorts with an elastic drawstring waistband and relaxed fit, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "shorts_tailored_linen": "change only the subject's lower-body garment to crisp tailored high-waisted linen shorts with subtle pleats and breathable woven texture, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "shorts_biker_fitted": "change only the subject's lower-body garment to sleek fitted mid-thigh biker shorts in matte stretch jersey fabric, keeping the existing top garment, face, hair, pose, lighting, and background unchanged "
+    },
+    "skirts_and_traditional": {
+      "mini_skirt_pleated": "change only the subject's lower-body garment to a crisp pleated mini skirt with structured folds and natural fabric movement, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "midi_skirt_satin": "change only the subject's lower-body garment to a flowing bias-cut satin midi skirt with soft glossy sheen and delicate drape, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "pencil_skirt_fitted": "change only the subject's lower-body garment to a tailored knee-length fitted pencil skirt with clean waist seams and smooth suiting fabric texture, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "maxi_skirt_flowy": "change only the subject's lower-body garment to a floor-length flowy maxi skirt with soft gathered pleats and airy lightweight movement, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "velvet_midi_skirt": "change only the subject's lower-body garment to a rich plush velvet midi skirt with deep light-absorbing folds and subtle sheen along the ridges, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "shalwar_loose_traditional": "change only the subject's lower-body garment to traditional loose pleated shalwar trousers in crisp cotton-silk fabric with natural gathered folds at the ankles, keeping the existing top garment, face, hair, pose, lighting, and background unchanged ",
+      "lehenga_embroidered_skirt": "change only the subject's lower-body garment to a voluminous traditional embroidered lehenga skirt with intricate zari border work and rich pleated drape, keeping the existing top garment, face, hair, pose, lighting, and background unchanged "
+    }
+  },
+
   "clothes": {
     "none": "",
 
@@ -1259,15 +1317,6 @@
       "theme_punk_attire": "dress the subject in punk-inspired attire with distressed fabrics, decorative studs and bold accessories"
     },
 
-    "footwear": {
-      "shoes_classic_pumps": "add elegant classic pointed-toe pumps with refined leather texture and polished finish",
-      "shoes_ankle_boots": "add stylish leather ankle boots with structured shape and realistic stitching",
-      "shoes_knee_high_boots": "add elegant knee-high boots with smooth leather texture and natural folds",
-      "shoes_sneakers": "add clean modern casual sneakers with realistic materials and detailed construction",
-      "shoes_loafers": "add classic leather loafers with refined stitching and polished detailing",
-      "shoes_strappy_sandals": "add elegant strappy sandals with delicate straps and realistic footwear proportions",
-      "shoes_ballet_flats": "add simple elegant ballet flats with soft leather texture and rounded toe design"
-    },
 
     "accessories": {
       "accessory_silk_scarf": "add an elegant silk scarf with delicate patterns and natural flowing folds",
@@ -1616,6 +1665,16 @@
       "suede_loafers": "change the subject's footwear to tailored soft suede penny loafers with natural texture and low stacked soles, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
       "leather_slip_ons": "change the subject's footwear to minimalist sleek leather slip-on casual shoes, keeping the face, hair, clothes, pose, lighting, and background unchanged "
     },
+    "bathroom_and_slippers": {
+      "fuzzy_slippers": "change the subject's footwear to cozy plush fuzzy slippers with soft texture and cushioned soles, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
+      "bathroom_slippers": "change the subject's footwear to simple rubber bathroom slippers with textured soles for grip, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
+      "spa_slippers": "change the subject's footwear to lightweight spa slippers with soft fabric and cushioned footbeds, keeping the face, hair, clothes, pose, lighting, and background unchanged "
+    },
+    "plastic_and_rubber": {
+      "clear_plastic_sandals": "change the subject's footwear to transparent clear plastic sandals with molded soles and straps, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
+      "rubber_slip_ons": "change the subject's footwear to simple rubber slip-on shoes with textured soles for grip, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
+      "jelly_sandals": "change the subject's footwear to colorful jelly sandals with flexible plastic straps and cushioned soles, keeping the face, hair, clothes, pose, lighting, and background unchanged "
+    },
     "heels_and_dress": {
       "stiletto_pumps_black": "change the subject's footwear to classic glossy black pointed-toe stiletto pumps with slender high heels, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
       "stiletto_pumps_nude": "change the subject's footwear to elegant nude patent leather pointed-toe stiletto pumps, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
@@ -1641,6 +1700,52 @@
       "arabic_leather_sandals": "change the subject's footwear to traditional handcrafted Arabic leather sandals (na'al) with stitched leather straps and cushioned soles, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
       "embroidered_khussa": "change the subject's footwear to traditional South Asian embroidered khussa / mojari flat shoes with intricate gold threadwork, keeping the face, hair, clothes, pose, lighting, and background unchanged ",
       "barefoot": "make the subject barefoot with natural realistic feet and toes resting naturally on the ground surface, keeping the face, hair, clothes, pose, lighting, and background unchanged "
+    }
+  },
+  "makeup": {
+    "none": "",
+    "gothic_and_dark": {
+      "gothic_classic": "apply classic gothic makeup to the subject's face: pale matte complexion, dark smoky black and charcoal eyeshadow with sharp winged eyeliner, defined dark arched eyebrows, and deep matte black-plum or burgundy lipstick, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "gothic_soft_romantic": "apply soft romantic gothic makeup: diffused smoky plum-and-black eyeshadow, subtle smudged dark kohl eyeliner, soft cool-toned contour, and rich dark wine-red velvety lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "gothic_vampy_glam": "apply dramatic vampy gothic glam makeup: sharp sculpted cheekbones, heavy dark winged graphic eyeliner, long dramatic lashes, shimmering dark crimson inner-eye accents, and glossy deep oxblood-red lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "gothic_cyber_punk": "apply edgy dark cyber-goth makeup: bold black graphic eyeliner wings, metallic silver inner-corner highlight, smudged lower lash line, sharp contour, and dark matte black lipstick, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "emo_grunge_smudged": "apply 2000s grunge emo makeup: heavily smudged matte black pencil eyeliner around the eyes, lived-in smoky dark lids, natural skin texture, and muted dark berry or bare lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged "
+    },
+    "natural_and_everyday": {
+      "no_makeup_natural": "apply subtle 'no-makeup' natural makeup: light sheer skin tint, gently groomed brows, soft curled lashes with light brown mascara, a hint of warm rosy blush, and hydrated nude-pink tinted lip balm, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "soft_clean_girl": "apply fresh clean-girl makeup: dewy luminous skin, brushed-up feathered eyebrows, soft neutral taupe wash on the eyelids, delicate rosy cream blush, subtle highlighter on cheekbones, and glossy clear-pink lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "warm_bronze_everyday": "apply warm sun-kissed everyday makeup: soft bronze eyeshadow, thin brown tightline eyeliner, sculpted warm bronzer on cheeks and temples, delicate golden highlight, and satin peach-nude lipstick, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged "
+    },
+    "glam_and_bridal": {
+      "soft_glam_evening": "apply polished soft glam evening makeup: blended warm brown and champagne shimmer eyeshadow, crisp thin winged black eyeliner, wispy voluminous lashes, smooth sculpted contour, rosy blush, and matte mauve-nude lipstick, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "classic_red_lip_hollywood": "apply timeless Old Hollywood glam makeup: luminous satin skin, clean lifted winged black cat-eye eyeliner, curled full lashes, soft neutral sculpted lids, groomed brows, and bold classic matte crimson red lipstick, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "arabic_kohl_glam": "apply dramatic Arabic glam eye makeup: rich intense matte black kohl lining the upper and lower waterlines extending into a sharp elongated wing, blended warm bronze and gold shimmer lids, bold sculpted brows, radiant highlight, and satin nude-rose lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "bridal_glow_traditional": "apply elegant bridal makeup: flawless luminous radiant skin, soft champagne-gold and rosewood smoky eyeshadow, crisp winged eyeliner with full natural-looking lashes, soft pink blush, refined nose and cheekbone highlight, and rich satin rose-berry lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged "
+    },
+    "editorial_and_creative": {
+      "cyber_neon_editorial": "apply high-fashion editorial makeup with sleek sharp graphic black eyeliner accented by subtle iridescent metallic shimmer along the crease and inner corners, glass-skin highlighter, and glossy neutral lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "y2k_frosted_glam": "apply early-2000s Y2K makeup: frosted icy silver-blue shimmering eyeshadow, thin sculpted eyebrows, crisp dark lip liner blended into high-gloss pink lips, and luminous highlighted cheekbones, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged ",
+      "monochrome_berry": "apply cohesive monochrome berry editorial makeup: soft matte plum-berry wash across the eyelids, matching berry-tinted flushed cheeks, light mascara, and blurred satin blackberry lips, keeping the facial identity, hair, clothes, pose, lighting, and background unchanged "
+    },
+    "lipstick": {
+      "black_matte": "change only the subject's lips to a rich opaque jet-black matte lipstick with crisp clean lip edges and natural velvet texture, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "deep_plum_matte": "change only the subject's lips to a deep dark plum-purple matte lipstick with smooth even pigment and sharp natural contour, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "oxblood_burgundy": "change only the subject's lips to a dramatic dark oxblood burgundy lipstick with rich satin finish and clean defined borders, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "vampire_crimson_gloss": "change only the subject's lips to a deep blood-red crimson high-gloss lipstick with crisp specular highlights and sharp lip line, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "dark_espresso_brown": "change only the subject's lips to a moody dark espresso-brown matte lipstick with soft velvety texture and crisp edges, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "classic_red_matte": "change only the subject's lips to a timeless bold classic red matte lipstick with crisp defined edges and smooth opaque finish, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "cherry_red_satin": "change only the subject's lips to a vibrant cherry-red satin lipstick with soft natural sheen and clean lip contours, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "wine_berry_matte": "change only the subject's lips to a rich wine-berry matte lipstick with natural velvet texture and crisp edges, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "raspberry_stained": "change only the subject's lips to a softly blurred raspberry-red lip stain with natural sheer-to-medium color depth, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "nude_beige_matte": "change only the subject's lips to a soft warm beige-nude matte lipstick with smooth natural texture and subtle defined lip liner, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "mauve_rose_satin": "change only the subject's lips to an everyday muted mauve-rose satin lipstick with gentle healthy sheen and clean contours, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "dusty_pink_matte": "change only the subject's lips to a soft dusty-pink matte lipstick with smooth even coverage and natural lip texture, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "peach_coral_tint": "change only the subject's lips to a fresh warm peach-coral lipstick with creamy satin finish and soft natural radiance, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "pink_gloss_y2k": "change only the subject's lips to a glossy baby-pink lip gloss with subtle darker pink lip liner and mirror-like specular highlights, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "clear_glass_gloss": "change only the subject's lips to a crystal-clear high-shine glass lip gloss over natural lip color with realistic wet specular highlights, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "metallic_copper": "change only the subject's lips to a bold metallic bronze-copper lipstick with shimmering reflective sheen and defined lip edges, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "metallic_plum_shimmer": "change only the subject's lips to a dark metallic plum lipstick with subtle fine iridescent shimmer and crisp contours, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged ",
+      "ombre_dark_liner_nude": "change only the subject's lips to a 90s ombre lip with defined dark brown lip liner seamlessly blended into a warm glossy nude center, keeping the eyes, skin, facial identity, hair, clothes, lighting, and background unchanged "
     }
   }
 
